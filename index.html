@@ -681,7 +681,8 @@
   .end-btn.solid { background: var(--coral-soft); border: 1.5px solid rgba(232, 106, 74, 0.3); color: var(--coral-deep); }
 
   body.view-result .hero, body.view-result .privacy { display: none; }
-  body.view-result .steps { display: none; }
+  body.view-result .steps { margin-top: 10px; }
+  body.view-result .steps-hint { display: none; }
   body.view-result .top { padding-top: 0; }
   body.view-result #result, body.view-result #myResult { margin-top: 12px; }
 
@@ -717,14 +718,17 @@
     .q-opt .qs { font-size: 10px; }
   }
 
-  /* ───────── v2.3 · 2단계 흐름 (STEP 1 내 스타일 → STEP 2 상대방·케미) ───────── */
+  /* ───────── v2.4 · 좌우 스와이프 자유 탭 (내 스타일 ↔ 상대방 스타일) ───────── */
   .steps { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
   .step-pill {
-    flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 7px;
+    flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 7px;
     padding: 9px 10px; border-radius: 15px; background: var(--paper);
     border: 1.5px solid var(--line); box-shadow: var(--shadow-sm);
-    opacity: 0.58; transition: opacity 0.2s ease, border-color 0.2s ease;
+    text-align: left; opacity: 0.58; cursor: pointer;
+    transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
   }
+  .step-pill:active { transform: scale(0.98); }
+  .step-pill:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
   .step-pill .sp-no {
     flex: none; width: 22px; height: 22px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
@@ -739,7 +743,28 @@
   .step-pill.done { opacity: 1; border-color: var(--sage-line); background: var(--sage-soft); }
   .step-pill.done .sp-no { background: var(--sage); color: #fff; }
   .step-pill.done .sp-txt b::after { content: " ✓"; color: var(--sage-deep); }
+  .step-pill.active.done { border-color: rgba(232, 106, 74, 0.42); background: linear-gradient(135deg, var(--coral-tint), #FFF8EE); box-shadow: 0 6px 16px rgba(232, 106, 74, 0.12); }
+  .step-pill.active.done .sp-no { background: var(--coral); }
+  .step-pill.active.done .sp-txt b::after { color: var(--coral-deep); }
   .step-arrow { flex: none; font-size: 13px; color: var(--muted-2); font-weight: 800; }
+  .steps-hint { margin: 8px 2px 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+
+  /* 두 입력 패널을 가로 스크롤 스냅 컨테이너에 나란히 배치 (세로 스크롤은 페이지가 담당) */
+  .pane-scroller {
+    display: flex; align-items: flex-start;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+    touch-action: pan-x pan-y;
+    padding-bottom: 2px;
+  }
+  .pane-scroller::-webkit-scrollbar { display: none; }
+  .pane-scroller > .step-panel {
+    flex: 0 0 100%; width: 100%; min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
 
   .panel-head { margin-top: 14px; padding: 2px 4px 0; }
   .panel-head .ph-step {
@@ -813,32 +838,34 @@
 
     <div class="privacy" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1F5C42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.6"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.3" fill="#1F5C42"/></svg>
-      <span>이 앱은 <b>사진·생년월일 등 입력하신 정보를 서버에 절대 저장하거나 전송하지 않아요.</b> 내 기기 안에서만 계산하고 창을 닫으면 바로 사라져요. 얼굴·체형은 보지 않아요.</span>
+      <span>이 앱은 <b>사진·생년월일 등 입력하신 정보를 서버에 절대 저장하거나 전송하지 않아요.</b> 내 기기 안에서만 계산하고 창을 닫으면 바로 사라져요. <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></span>
     </div>
   </header>
 
-  <!-- ═════════ 진행 단계 · 2단계 흐름 ═════════ -->
-  <nav class="steps" id="stepsBar" aria-label="진행 단계">
-    <div class="step-pill active" id="pillStep1">
+  <!-- ═════════ 진행 탭 · 내 스타일 ↔ 상대방 스타일 (순서 자유 · 좌우 스와이프) ═════════ -->
+  <nav class="steps" id="stepsBar" role="tablist" aria-label="내 스타일 / 상대방 스타일 탭">
+    <button type="button" class="step-pill active" id="pillStep1" role="tab" aria-selected="true" aria-controls="panelStep1">
       <span class="sp-no">1</span>
       <span class="sp-txt"><b>내 스타일</b><small>내 사진 · 내 취향</small></span>
-    </div>
-    <span class="step-arrow" aria-hidden="true">→</span>
-    <div class="step-pill" id="pillStep2">
+    </button>
+    <span class="step-arrow" aria-hidden="true">↔</span>
+    <button type="button" class="step-pill" id="pillStep2" role="tab" aria-selected="false" aria-controls="panelStep2">
       <span class="sp-no">2</span>
       <span class="sp-txt"><b>상대방 스타일</b><small>상대방 사진 · 케미</small></span>
-    </div>
+    </button>
   </nav>
+  <p class="steps-hint" id="stepsHint">↔️ 좌우로 밀거나 탭해서 순서를 자유롭게 바꿔요</p>
 
   <!-- ═════════ 입력 폼 ═════════ -->
   <form id="form" novalidate autocomplete="off">
+   <div class="pane-scroller" id="paneScroller">
 
     <!-- ═══════ STEP 1 · 내 스타일 ═══════ -->
-    <div class="step-panel" id="panelStep1">
+    <div class="step-panel" id="panelStep1" role="tabpanel" aria-labelledby="pillStep1">
       <div class="panel-head">
         <span class="ph-step">STEP 1</span>
         <h2 class="ph-title">내 스타일</h2>
-        <p class="ph-sub">내 사진과 취향만 넣으면 바로 <b>내 스타일 결과</b>가 나와요. 상대방은 그다음에 넣어도 OK!</p>
+        <p class="ph-sub">내 사진과 취향만 넣으면 바로 <b>내 스타일 결과</b>가 나와요. 상대방 먼저 넣어도 OK!</p>
       </div>
 
       <!-- STEP 1-1. 내 사진 -->
@@ -847,13 +874,13 @@
           <span class="sec-no">1</span>
           <h2 class="sec-title" id="tPhoto">내 사진</h2>
         </div>
-        <p class="sec-hint">전신이 보이고 <b>잘 나온 사진</b>일수록 색감이 잘 읽혀요. 사진은 기기 밖으로 나가지 않아요.</p>
+        <p class="sec-hint"><b>전신이든 얼굴·상반신 사진이든 상관없어요!</b> 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
 
         <div class="photo-pair single">
           <div class="slot-wrap">
             <div class="slot sage" id="slotMe" role="button" tabindex="0" aria-label="내 사진 넣기">
               <span class="ph-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 11a5 5 0 1 1 5 5c0 2-1.6 2.6-1.6 4.4V24"/><path d="M32 24 9 41c-2 1.4-1 4.6 2 4.6h42c3 0 4-3.2 2-4.6L32 24z"/></svg>
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="13" width="46" height="38" rx="7"/><circle cx="22" cy="26" r="4.2"/><path d="M11 44l13-11 10 8 7-6 13 11"/></svg>
               </span>
               <img class="photo" id="imgMe" alt="내 사진 미리보기" hidden>
               <span class="slot-cta">📷 사진 넣기</span>
@@ -867,7 +894,7 @@
           </div>
         </div>
 
-        <p class="priv-inline">🔒 <b>이 앱은 사진·생년월일 등 입력하신 정보를 서버에 절대 저장하거나 전송하지 않아요.</b> 내 기기 안에서만 계산하고 창을 닫으면 바로 사라져요.</p>
+        <p class="priv-inline">🔒 <b>이 앱은 사진·생년월일 등 입력하신 정보를 서버에 절대 저장하거나 전송하지 않아요.</b> 내 기기 안에서만 계산하고 창을 닫으면 바로 사라져요. <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
 
         <div class="photo-foot">
           <span class="tip">대표 색 3가지와 웜·쿨 톤을<br>기기 안에서 읽어요.</span>
@@ -977,16 +1004,16 @@
 
       <div class="cta-wrap">
         <button type="submit" class="cta" id="btnGoMy"><span class="ic">✨</span> 내 스타일 결과 보기</button>
-        <p class="cta-sub">내 사진 한 장 + 터치 3문항이면 바로 나와요 · 상대방은 그다음에 넣어도 OK</p>
+        <p class="cta-sub">내 사진 한 장 + 터치 3문항이면 바로 나와요 · 상대방은 나중에 넣어도 OK</p>
       </div>
     </div>
 
     <!-- ═══════ STEP 2 · 상대방(이상형) 스타일 ═══════ -->
-    <div class="step-panel" id="panelStep2" hidden>
+    <div class="step-panel" id="panelStep2" role="tabpanel" aria-labelledby="pillStep2">
       <div class="panel-head">
         <span class="ph-step">STEP 2</span>
         <h2 class="ph-title">상대방(이상형) 스타일</h2>
-        <p class="ph-sub">상대방 사진 한 장이면 충분해요. 넣으면 <b>상대방·케미 결과</b>가 열려요.</p>
+        <p class="ph-sub">상대방 사진 한 장이면 <b>상대방 스타일 결과</b>가 바로 열려요. 내 스타일까지 넣으면 <b>케미 결과</b>까지!</p>
       </div>
 
       <!-- STEP 2-1. 상대방(이상형) 사진 -->
@@ -995,13 +1022,13 @@
           <span class="sec-no">1</span>
           <h2 class="sec-title" id="tPhotoCrush">상대방(이상형) 사진</h2>
         </div>
-        <p class="sec-hint">주선자한테 받은 사진 한 장이면 충분해요. <b>잘 나온 사진</b>일수록 색감이 잘 읽혀요. 사진은 기기 밖으로 나가지 않아요.</p>
+        <p class="sec-hint"><b>얼굴 사진이든 전신 사진이든 상관없어요!</b> 주선자한테 받은 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
 
         <div class="photo-pair single">
           <div class="slot-wrap">
             <div class="slot" id="slotCrush" role="button" tabindex="0" aria-label="상대방 사진 넣기">
               <span class="ph-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 11a5 5 0 1 1 5 5c0 2-1.6 2.6-1.6 4.4V24"/><path d="M32 24 9 41c-2 1.4-1 4.6 2 4.6h42c3 0 4-3.2 2-4.6L32 24z"/></svg>
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="13" width="46" height="38" rx="7"/><circle cx="22" cy="26" r="4.2"/><path d="M11 44l13-11 10 8 7-6 13 11"/></svg>
               </span>
               <img class="photo" id="imgCrush" alt="상대방 사진 미리보기" hidden>
               <span class="slot-cta">📷 사진 넣기</span>
@@ -1015,7 +1042,7 @@
           </div>
         </div>
 
-        <p class="priv-inline">🔒 <b>상대방 사진도 서버에 저장·전송되지 않아요.</b> 내 기기 안에서만 색감을 읽고, 창을 닫으면 바로 사라져요.</p>
+        <p class="priv-inline">🔒 <b>상대방 사진도 서버에 저장·전송되지 않아요.</b> 내 기기 안에서만 색감을 읽고, 창을 닫으면 바로 사라져요. <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
 
         <div class="photo-foot">
           <span class="tip">대표 색 3가지와 웜·쿨 톤을<br>기기 안에서 읽어요.</span>
@@ -1102,11 +1129,12 @@
       </section>
 
       <div class="cta-wrap">
-        <button type="submit" class="cta" id="btnGoMatch"><span class="ic">💘</span> 상대방·케미 결과 보기</button>
-        <p class="cta-sub">상대방 사진 한 장이면 충분해요 · 프로필은 선택 입력</p>
-        <button type="button" class="cta-ghost" id="btnToMyResult">← 내 스타일 결과 다시 보기</button>
+        <button type="submit" class="cta" id="btnGoMatch"><span class="ic">✨</span> 상대방 스타일 결과 보기</button>
+        <p class="cta-sub" id="btnGoMatchSub">내 스타일 없이도 <b>상대방 사진 한 장</b>으로 바로 볼 수 있어요 · 프로필은 선택 입력</p>
+        <button type="button" class="cta-ghost" id="btnToMyResult">← 내 스타일로 가기</button>
       </div>
     </div>
+   </div><!-- /#paneScroller -->
   </form>
 
   <!-- ═════════ STEP 1 결과 · 내 스타일 ═════════ -->
@@ -1125,7 +1153,27 @@
 
     <p class="foot">
       <b>clover lab 3호</b> · 나랑 잘 맞는 사람 테스트<br>
-      ※ 재미로 보는 스타일·색감 참고 테스트입니다. 사진·생년월일은 서버에 저장·전송되지 않아요. © 클로버 랩
+      ※ 재미로 보는 스타일·색감 참고 테스트입니다. 사진·생년월일은 서버에 저장·전송되지 않아요. 외모·얼굴 평가 없이 색감·분위기만 봐요. © 클로버 랩
+    </p>
+  </section>
+
+  <!-- ═════════ 상대방 스타일 결과 · 단독 (내 스타일 없이 먼저 볼 때) ═════════ -->
+  <section id="crushResult" hidden aria-live="polite">
+    <div class="result-top">
+      <button type="button" class="back-btn" id="btnCrushBack">← 상대방 입력 수정</button>
+      <span class="result-stamp">PARTNER STYLE</span>
+    </div>
+
+    <div id="crushResultBody"></div>
+
+    <div class="end-actions">
+      <button type="button" class="end-btn ghost" id="btnCrushEdit">✏️ 상대방 입력 수정</button>
+      <button type="button" class="end-btn solid" id="btnCrushNext">💘 내 스타일 넣고 케미 보기</button>
+    </div>
+
+    <p class="foot">
+      <b>clover lab 3호</b> · 나랑 잘 맞는 사람 테스트<br>
+      ※ 재미로 보는 스타일·색감 참고 테스트입니다. 사진·생년월일은 서버에 저장·전송되지 않아요. 외모·얼굴 평가 없이 색감·분위기만 봐요. © 클로버 랩
     </p>
   </section>
 
@@ -1146,7 +1194,7 @@
 
     <p class="foot">
       <b>clover lab 3호</b> · 나랑 잘 맞는 사람 테스트<br>
-      ※ 재미로 보는 스타일·색감 참고 테스트입니다. 사진·생년월일은 서버에 저장·전송되지 않아요. © 클로버 랩
+      ※ 재미로 보는 스타일·색감 참고 테스트입니다. 사진·생년월일은 서버에 저장·전송되지 않아요. 외모·얼굴 평가 없이 색감·분위기만 봐요. © 클로버 랩
     </p>
   </section>
 
@@ -1166,7 +1214,7 @@
 /* ══════════════════════════════════════════════════════════════════
    clover lab 3호 · 나랑 잘 맞는 사람 테스트 (date-match)
    - 100% 브라우저(기기 안)에서만 동작. 사진은 어디에도 전송하지 않는다.
-   - 얼굴·체형 점수 없음. 옷과 사진의 "색"만 읽는다.
+   - 외모·얼굴 평가·점수 없음. 사진과 옷의 "색감·분위기"만 읽는다.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   const $ = (s, el) => (el || document).querySelector(s);
@@ -1186,6 +1234,7 @@
     answers: { mood: null, hair: null, place: null },
     profile: { me: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, context: '소개팅', memo: '' },
     myResult: null,
+    crushResult: null,
     result: null,
     unlocked: false,
     reportOpen: false,
@@ -1724,6 +1773,37 @@
     const reply = normReply(me.reply);
     const z = zodiacInfoOf(me.year);
     const t = buildTaste(me);
+    const tasteCount = TASTE_KEYS.reduce((n, k) => n + (t[k] ? 1 : 0), 0) + (t.foodSub.length ? 1 : 0);
+    const count = [nick, z ? '1' : '', blood, mbti, reply].filter(Boolean).length + tasteCount;
+    const entered = count > 0;
+    const lines = [];
+    if (blood) lines.push({ cls: 'blood', icon: '🩸', k: '혈액형', html: '<b>' + blood + '형</b> — ' + BLOOD_DESC[blood] });
+    if (z) lines.push({ cls: 'zodiac', icon: z.emoji, k: '띠', html: '<b>' + z.name + '</b> — ' + z.year + '년생(' + z.band + ')' });
+    if (mbti) lines.push({ cls: 'mbti', icon: '🧩', k: 'MBTI', html: '<b>' + mbti + '</b> — ' + MBTI_DESC[mbti] });
+    if (reply) lines.push({ cls: 'reply', icon: '💬', k: '연락 스타일', html: '<b>' + reply + '</b> — ' + REPLY_DESC[reply] + '이에요.' });
+    const tags = [];
+    if (t.drink) tags.push('<b>' + esc(t.drink) + (t.drinkCap ? ' · ' + esc(t.drinkCap) : '') + '</b>');
+    if (t.smoke) tags.push('<b>' + esc(t.smoke) + '</b>');
+    if (t.coffee) tags.push('<b>' + esc(t.coffee) + '</b>');
+    if (t.food) tags.push('<b>' + esc(t.food) + (t.foodSub.length ? '(' + esc(t.foodSub.join(', ')) + ')' : '') + '</b>');
+    if (t.foodPoint) tags.push('<b>' + esc(t.foodPoint) + '</b>');
+    if (t.animal) tags.push('<b>' + esc(t.animal) + '</b>');
+    if (t.religion) tags.push('<b>' + esc(t.religion) + '</b>');
+    if (tags.length) lines.push({ cls: 'food', icon: '🎯', k: '라이프스타일 취향', html: tags.join(' · ') });
+    return { nick, name, blood, mbti, reply, z, taste: t, entered, lines, count };
+  }
+
+  /* ───────────── 상대방 스타일 프로필 (STEP 2 · 단일 인물) ───────────── */
+  function buildCrushProfile(prof) {
+    const p = prof || state.profile;
+    const c = p.crush;
+    const nick = String(c.nick || '').trim();
+    const name = nick || '상대방';
+    const blood = normBlood(c.blood);
+    const mbti = normMbti(c.mbti);
+    const reply = normReply(c.reply);
+    const z = zodiacInfoOf(c.year);
+    const t = buildTaste(c);
     const tasteCount = TASTE_KEYS.reduce((n, k) => n + (t[k] ? 1 : 0), 0) + (t.foodSub.length ? 1 : 0);
     const count = [nick, z ? '1' : '', blood, mbti, reply].filter(Boolean).length + tasteCount;
     const entered = count > 0;
@@ -2304,6 +2384,29 @@
     };
   }
 
+  /* ───────────── 상대방 스타일 결과 (내 스타일 없이 먼저 볼 때) 계산 ───────────── */
+  function computeCrushResult(crushPhoto, prof) {
+    const B = crushPhoto.stats;
+    const profileInfo = buildCrushProfile(prof || state.profile);
+    const doms = B.palette.map(c => c.name).join(' · ');
+    const tune = B.brightLabel + ' · ' + B.satLabel;
+    let l1;
+    if (B.tone === 'warm') l1 = '사진 속 스타일은 <b>웜톤</b> · <b>' + tune + '</b> — 노란빛이 도는 따뜻한 색이 얼굴을 부드럽게 살려줘요. 대표 컬러는 <b>' + doms + '</b>.';
+    else if (B.tone === 'cool') l1 = '사진 속 스타일은 <b>쿨톤</b> · <b>' + tune + '</b> — 맑고 차분한 색이 깔끔한 인상을 만들어요. 대표 컬러는 <b>' + doms + '</b>.';
+    else l1 = '사진 속 스타일은 <b>뉴트럴</b> · <b>' + tune + '</b> — 어떤 색과도 부딪히지 않는 담백한 톤이에요. 대표 컬러는 <b>' + doms + '</b>.';
+    const guess = VIBE_GUESS[B.vibe];
+    const l2 = '무드로는 ' + VIBE_ME_LINE[B.vibe] + ' <b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요.';
+    const kinds = profileInfo.lines.map(x => x.k).filter(Boolean).join(' · ');
+    const l3 = profileInfo.entered
+      ? '프로필에 <b>' + esc(kinds) + '</b> 정보가 들어와 있어요 — 자세한 내용은 아래 <b>상대방 프로필</b> 카드에서 확인하고, <b>내 스타일</b>까지 넣으면 두 사람의 <b>케미 결과</b>까지 열려요.'
+      : '상대방 별명·생년월일(띠)·혈액형·MBTI·취향을 넣으면 성향 힌트가 더 구체적으로 나와요. <b>내 스타일</b>까지 넣으면 두 사람의 <b>케미 결과</b>도 열려요.';
+    const headline = TONE_WORD[B.tone] + ' ' + B.toneLabel + '의 ' + B.vibeName + ' 스타일';
+    return {
+      photo: crushPhoto, headline, blurb: MY_BLURB[B.vibe], lines: [l1, l2, l3],
+      profileInfo, name: profileInfo.name, nick: profileInfo.nick, toneLabel: B.toneLabel
+    };
+  }
+
   /* ══════════════════════════════════════════════════════════════════
      사진 넣기 · 슬롯 렌더
      ══════════════════════════════════════════════════════════════════ */
@@ -2346,6 +2449,7 @@
       st.textContent = '사진 없음';
       st.classList.remove('on');
     }
+    if (typeof syncCtas === 'function') { syncCtas(); syncTabs(state.view); }
   }
   function removePhoto(kind) {
     state.photos[kind] = null;
@@ -2371,6 +2475,7 @@
      ══════════════════════════════════════════════════════════════════ */
   function renderAnswers() {
     $$('.q-opt').forEach(b => b.setAttribute('aria-pressed', String(state.answers[b.dataset.q] === b.dataset.v)));
+    if (typeof syncCtas === 'function') { syncCtas(); syncTabs(state.view); }
   }
   function flashInvalid(el, msg) {
     if (el) {
@@ -2387,8 +2492,11 @@
     }
     return true;
   }
+  function myReady() {
+    return !!(state.photos.me && state.answers.mood && state.answers.hair && state.answers.place);
+  }
+  function crushReady() { return !!state.photos.crush; }
   function validateCrush() {
-    if (!state.photos.me || !state.answers.mood || !state.answers.hair || !state.answers.place) return flashInvalid(null, '내 스타일을 먼저 완성해 주세요 ✨');
     if (!state.photos.crush) return flashInvalid($('#slotCrush'), '상대방(이상형) 사진을 넣어주세요 📷');
     return true;
   }
@@ -2431,6 +2539,22 @@
     }
   }
 
+  async function runCrushAnalysis() {
+    if (state.busy) return;
+    state.busy = true;
+    try {
+      const r = computeCrushResult(state.photos.crush, state.profile);
+      state.crushResult = r;
+      showAnalyzing('상대방 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 상대방 스타일 무드 정리');
+      await sleep(900);
+      $('#analyzing').hidden = true;
+      renderCrushResult(r);
+      showView('crushresult');
+    } finally {
+      state.busy = false;
+    }
+  }
+
   async function fillSampleMe() {
     if (state.busy) return;
     state.busy = true;
@@ -2449,16 +2573,18 @@
 
   async function fillSampleCrush() {
     if (state.busy) return;
+    const chemistry = myReady();
     state.busy = true;
     try {
       gcEvent('click/sample-date', '상대방 사진 샘플로 채우기');
       await setPhoto('crush', makeSamplePhoto('crush'));
-      toast('샘플 상대방 사진을 채웠어요 — 바로 케미 결과 보여드릴게요');
+      toast(chemistry ? '샘플 상대방 사진을 채웠어요 — 바로 케미 결과 보여드릴게요' : '샘플 상대방 사진을 채웠어요 — 바로 상대방 스타일 결과 보여드릴게요');
       await sleep(380);
     } finally {
       state.busy = false;
     }
-    await runMatchAnalysis();
+    if (chemistry) await runMatchAnalysis();
+    else await runCrushAnalysis();
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -2708,11 +2834,77 @@
       '</div>' +
 
       '<div class="next-step">' +
-        '<div class="ns-title">💘 이제 상대방(이상형) 스타일 차례!</div>' +
-        '<p class="ns-desc">상대방 사진 한 장만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요.</p>' +
+        (crushReady()
+          ? '<div class="ns-title">💘 상대방 사진도 이미 들어와 있어요!</div>' +
+            '<p class="ns-desc">아래 <b>💘 케미 결과 보기</b>를 누르면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 바로 열려요.</p>'
+          : '<div class="ns-title">💘 이제 상대방(이상형) 스타일 차례!</div>' +
+            '<p class="ns-desc">상대방 사진 한 장만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요.</p>') +
       '</div>';
 
     $('#myResultBody').innerHTML = html;
+    syncCtas();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     상대방 스타일 결과 (단독 · 내 스타일 없이 먼저 봤을 때) 화면 렌더
+     ══════════════════════════════════════════════════════════════════ */
+  function crushProfileCardHtml(r) {
+    const p = r.profileInfo;
+    if (!p || !p.entered) {
+      return '<section class="rcard">' +
+        '<div class="rcard-head"><h3 class="rcard-title">🪪 상대방 프로필</h3><span class="tag">선택 입력</span></div>' +
+        '<p class="rcard-sub">상대방 별명·생년월일(띠)·혈액형·MBTI·연락 스타일·라이프스타일 취향을 넣으면 여기에 상대방 프로필이 정리돼요. <b>안 넣어도 결과는 그대로 나와요.</b></p>' +
+      '</section>';
+    }
+    const list = p.lines.map(ln =>
+      '<div class="pchem">' +
+        '<span class="pi ' + ln.cls + '" aria-hidden="true">' + ln.icon + '</span>' +
+        '<span class="pb"><span class="pk">' + ln.k + '</span><span class="pt">' + ln.html + '</span></span>' +
+      '</div>').join('');
+    return '<section class="rcard">' +
+      '<div class="rcard-head"><h3 class="rcard-title">🪪 상대방 프로필</h3><span class="tag">선택 입력 반영</span></div>' +
+      '<p class="rcard-sub">' + esc(p.name) + '님 프로필이에요. 재미·참고용으로만 봐 주세요.</p>' +
+      '<div class="pchem-list">' + list + '</div>' +
+    '</section>';
+  }
+
+  function renderCrushResult(r) {
+    const B = r.photo.stats;
+    const p = r.profileInfo;
+    const html =
+      '<section class="hero-card">' +
+        '<div class="pair-row"><div class="pair-avatar sage-ring"><img src="' + r.photo.src + '" alt="상대방 사진"></div></div>' +
+        '<div class="pair-names"><span>' + esc(p.name) + ' · <b>' + esc(r.toneLabel) + '</b></span></div>' +
+        '<div class="score-badge">' + B.vibeEmoji + ' ' + esc(B.vibeName) + ' 스타일</div>' +
+        '<div class="past-label">PARTNER STYLE RESULT</div>' +
+        '<div class="past-title">“' + esc(r.headline).replace(esc(B.vibeName), '<span style="white-space:nowrap">' + esc(B.vibeName) + '</span>') + '”</div>' +
+        '<p class="past-blurb">' + esc(r.blurb) + '</p>' +
+        '<div class="pal-stats center"><span class="pstat ' + B.tone + '">' + B.toneLabel + '</span><span class="pstat">' + B.brightLabel + '</span><span class="pstat">' + B.satLabel + '</span></div>' +
+      '</section>' +
+
+      '<section class="rcard">' +
+        '<div class="rcard-head"><h3 class="rcard-title">💬 상대방 스타일 3줄 분석</h3><span class="tag">상대방 사진 색감</span></div>' +
+        '<div class="lines">' + r.lines.map((ln, i) => '<div class="line-item"><span class="line-num">' + (i + 1) + '</span><span>' + ln + '</span></div>').join('') + '</div>' +
+      '</section>' +
+
+      '<section class="rcard">' +
+        '<div class="rcard-head"><h3 class="rcard-title">🎨 상대방 대표 3색 팔레트</h3><span class="tag">사진 속 대표 3색</span></div>' +
+        '<div class="pal-grid single">' + palColHtml(p.name, r.photo) + '</div>' +
+      '</section>' +
+
+      crushProfileCardHtml(r) +
+
+      '<div class="share-row single">' +
+        '<button type="button" class="btn btn-light" data-cract="share">🔗 상대방 스타일 결과 공유</button>' +
+      '</div>' +
+
+      '<div class="next-step">' +
+        '<div class="ns-title">💘 내 스타일까지 넣으면 케미가 열려요!</div>' +
+        '<p class="ns-desc">내 사진 한 장 + 취향 3문항만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요. 외모·얼굴 평가 없이 <b>색감·분위기</b>만 봐요.</p>' +
+      '</div>';
+
+    $('#crushResultBody').innerHTML = html;
+    syncCtas();
   }
 
   function animateNum(el, target, dur) {
@@ -3405,6 +3597,18 @@
     const ok = await copyText(text);
     toast(ok ? '공유 문구를 복사했어요 — 붙여넣기만 하면 돼요' : '주소를 길게 눌러 복사해 주세요: ' + SHARE_URL);
   }
+  async function shareCrushResult() {
+    const r = state.crushResult;
+    if (!r) return;
+    const B = r.photo.stats;
+    const text = '상대방 스타일 결과 — ' + r.headline + ' (' + B.toneLabel + ' · ' + B.vibeName + ')\n나랑 잘 맞는 사람 테스트 👉 ' + SHARE_URL;
+    if (navigator.share) {
+      try { await navigator.share({ title: '나랑 잘 맞는 사람 테스트', text, url: SHARE_URL }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const ok = await copyText(text);
+    toast(ok ? '공유 문구를 복사했어요 — 붙여넣기만 하면 돼요' : '주소를 길게 눌러 복사해 주세요: ' + SHARE_URL);
+  }
   async function copyInviteLink() {
     const ok = await copyText(SHARE_URL);
     toast(ok ? '‘나도 해보기’ 링크를 복사했어요 🔗' : '주소를 길게 눌러 복사해 주세요: ' + SHARE_URL);
@@ -3545,27 +3749,127 @@
     toast(who === 'me' ? '내 프로필 예시를 채웠어요' : '상대방 프로필 예시를 채웠어요');
   }
 
-  /* ───────────── 뷰 전환: step1 → myresult → step2 → match ───────────── */
-  function showView(view) {
+  /* ───────────── 뷰 전환: [입력 step1 ↔ step2 · 좌우 스와이프] · myresult · crushresult · match ───────────── */
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function syncTabs(activeView) {
+    const active = (activeView === 'step2' || activeView === 'crushresult' || activeView === 'match') ? 'step2' : 'step1';
+    const p1 = $('#pillStep1'), p2 = $('#pillStep2');
+    p1.classList.toggle('active', active === 'step1');
+    p2.classList.toggle('active', active === 'step2');
+    p1.classList.toggle('done', myReady());
+    p2.classList.toggle('done', crushReady());
+    p1.setAttribute('aria-selected', active === 'step1' ? 'true' : 'false');
+    p2.setAttribute('aria-selected', active === 'step2' ? 'true' : 'false');
+  }
+  function syncCtas() {
+    const myOk = myReady(), crOk = crushReady();
+    const goMatch = $('#btnGoMatch');
+    if (goMatch) goMatch.innerHTML = '<span class="ic">' + (myOk ? '💘' : '✨') + '</span> ' + (myOk ? '상대방·케미 결과 보기' : '상대방 스타일 결과 보기');
+    const goMatchSub = $('#btnGoMatchSub');
+    if (goMatchSub) goMatchSub.innerHTML = myOk
+      ? '내 스타일 준비 완료 — 상대방 사진 한 장이면 <b>두 사람 케미</b>가 열려요'
+      : '내 스타일 없이도 <b>상대방 사진 한 장</b>으로 바로 볼 수 있어요 · 프로필은 선택 입력';
+    const goStep2 = $('#btnGoStep2');
+    if (goStep2) goStep2.innerHTML = crOk ? '💘 케미 결과 보기' : '💘 상대방 스타일 넣기';
+    const crushNext = $('#btnCrushNext');
+    if (crushNext) crushNext.innerHTML = myOk ? '💘 케미 결과 보기' : '💘 내 스타일 넣고 케미 보기';
+    const toMy = $('#btnToMyResult');
+    if (toMy) toMy.innerHTML = state.myResult ? '← 내 스타일 결과 다시 보기' : '← 내 스타일로 가기';
+  }
+  let progUntil = 0;   // 탭 클릭으로 부드럽게 스크롤하는 동안에는 scroll 리스너가 탭을 되돌리지 않게
+  function paneIndexOf() {
+    const sc = $('#paneScroller');
+    if (!sc || !sc.clientWidth) return 0;
+    return Math.round(sc.scrollLeft / sc.clientWidth) >= 1 ? 1 : 0;
+  }
+  function showView(view, opts) {
+    const o = opts || {};
     state.view = view;
     const isForm = view === 'step1' || view === 'step2';
     document.body.classList.toggle('view-result', !isForm);
     $('#form').hidden = !isForm;
-    $('#panelStep1').hidden = view !== 'step1';
-    $('#panelStep2').hidden = view !== 'step2';
     $('#myResult').hidden = view !== 'myresult';
+    $('#crushResult').hidden = view !== 'crushresult';
     $('#result').hidden = view !== 'match';
-    const step2Active = view === 'step2' || view === 'match';
-    $('#pillStep1').classList.toggle('active', !step2Active);
-    $('#pillStep1').classList.toggle('done', step2Active);
-    $('#pillStep2').classList.toggle('active', step2Active);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (isForm) {
+      const sc = $('#paneScroller');
+      const left = (view === 'step2' ? 1 : 0) * sc.clientWidth;
+      if (o.smooth && !reduceMotion()) { progUntil = performance.now() + 520; sc.scrollTo({ left, behavior: 'smooth' }); }
+      else { progUntil = 0; sc.scrollLeft = left; }
+    } else {
+      progUntil = 0;
+    }
+    syncTabs(view);
+    syncCtas();
+    if (!o.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function onTabClick(view) {
+    const inForm = state.view === 'step1' || state.view === 'step2';
+    if (inForm && (paneIndexOf() === 1 ? 'step2' : 'step1') === view) { showView(view, { keepScroll: true }); return; }
+    gcEvent('click/tab-date', view === 'step2' ? '상대방 스타일 탭' : '내 스타일 탭');
+    showView(view, { smooth: inForm });
+  }
+  function initPaneScroller() {
+    const sc = $('#paneScroller');
+    if (!sc) return;
+    let settle = null;
+    sc.addEventListener('scroll', () => {
+      if (state.view !== 'step1' && state.view !== 'step2') return;
+      if (performance.now() < progUntil) return;
+      const v = paneIndexOf() === 1 ? 'step2' : 'step1';
+      if (state.view !== v) { state.view = v; syncTabs(v); }
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (state.view === 'step1' || state.view === 'step2') syncTabs(state.view);
+      }, 110);
+    }, { passive: true });
+    // 좌우 스와이프 보조: 스크롤 영역 밖(히어로·탭 아래 안내 등)에서 가로로 밀어도 탭이 넘어가도록
+    const EDGE = 28, MIN_DX = 65, SLOPE = 1.5;
+    const IGNORE_SEL = 'input, select, textarea, button, a, [contenteditable]';
+    let sx = 0, sy = 0, tid = null, skipSwipe = false;
+    document.addEventListener('touchstart', e => {
+      tid = null; skipSwipe = false;
+      if (state.view !== 'step1' && state.view !== 'step2') { skipSwipe = true; return; }
+      if (!e.touches || e.touches.length !== 1) { skipSwipe = true; return; }
+      const t = e.touches[0];
+      if (t.clientX < EDGE || t.clientX > window.innerWidth - EDGE) { skipSwipe = true; return; }
+      const el = e.target;
+      if (el && el.closest && (el.closest(IGNORE_SEL) || el.closest('#paneScroller'))) { skipSwipe = true; return; }
+      sx = t.clientX; sy = t.clientY; tid = t.identifier;
+    }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (skipSwipe || tid === null) { tid = null; skipSwipe = false; return; }
+      const id = tid; tid = null;
+      let t = null;
+      for (let i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === id) { t = e.changedTouches[i]; break; }
+      if (!t || (state.view !== 'step1' && state.view !== 'step2')) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < MIN_DX || Math.abs(dx) <= Math.abs(dy) * SLOPE) return;
+      if (dx < 0 && state.view === 'step1') onTabClick('step2');
+      else if (dx > 0 && state.view === 'step2') onTabClick('step1');
+    }, { passive: true });
+    document.addEventListener('touchcancel', () => { tid = null; skipSwipe = false; }, { passive: true });
+    let rz = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => {
+        if (state.view === 'step1' || state.view === 'step2') {
+          sc.scrollLeft = (state.view === 'step2' ? 1 : 0) * sc.clientWidth;
+        }
+      }, 120);
+    });
+    $('#stepsBar').addEventListener('keydown', e => {
+      if (!e.target.closest || !e.target.closest('.step-pill')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); onTabClick('step2'); $('#pillStep2').focus(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); onTabClick('step1'); $('#pillStep1').focus(); }
+    });
   }
   function resetAll() {
     state.photos = { me: null, crush: null };
     state.answers = { mood: null, hair: null, place: null };
     state.profile = newProfile();
     state.myResult = null;
+    state.crushResult = null;
     state.result = null;
     [
       { body: $('#profileBodyMe'), card: $('#cardProfileMe') },
@@ -3697,14 +4001,23 @@
 
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (state.view === 'step1') {
+      const sub = e.submitter;
+      let which;
+      if (sub && sub.id === 'btnGoMatch') which = 'step2';
+      else if (sub && sub.id === 'btnGoMy') which = 'step1';
+      else which = paneIndexOf() === 1 ? 'step2' : 'step1';
+      if (which === 'step1') {
         if (!validateMy()) return;
         runMyAnalysis();
-      } else if (state.view === 'step2') {
+      } else {
         if (!validateCrush()) return;
-        runMatchAnalysis();
+        if (myReady()) runMatchAnalysis();
+        else runCrushAnalysis();
       }
     });
+
+    $('#pillStep1').addEventListener('click', () => onTabClick('step1'));
+    $('#pillStep2').addEventListener('click', () => onTabClick('step2'));
 
     $('#btnBack').addEventListener('click', () => showView('step2'));
     $('#btnEdit').addEventListener('click', () => showView('step2'));
@@ -3713,13 +4026,29 @@
 
     $('#btnMyBack').addEventListener('click', () => showView('step1'));
     $('#btnMyEdit').addEventListener('click', () => showView('step1'));
-    $('#btnGoStep2').addEventListener('click', () => showView('step2'));
+    $('#btnGoStep2').addEventListener('click', () => {
+      if (crushReady() && myReady()) runMatchAnalysis();
+      else showView('step2');
+    });
     $('#btnToMyResult').addEventListener('click', () => { if (state.myResult) showView('myresult'); else showView('step1'); });
+
+    $('#btnCrushBack').addEventListener('click', () => showView('step2'));
+    $('#btnCrushEdit').addEventListener('click', () => showView('step2'));
+    $('#btnCrushNext').addEventListener('click', () => {
+      if (myReady() && crushReady()) runMatchAnalysis();
+      else showView('step1');
+    });
 
     $('#myResult').addEventListener('click', e => {
       const btn = e.target.closest('[data-myact]');
       if (!btn) return;
       if (btn.dataset.myact === 'share') shareMyResult();
+    });
+
+    $('#crushResult').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cract]');
+      if (!btn) return;
+      if (btn.dataset.cract === 'share') shareCrushResult();
     });
 
     $('#result').addEventListener('click', e => {
@@ -3744,6 +4073,7 @@
     syncProfileUI();
     renderAnswers();
     bindEvents();
+    initPaneScroller();
     showView('step1');
     window.addEventListener('load', () => {
       setTimeout(() => gcEvent('click/date-match-view', 'date-match 홈 진입'), 400);
@@ -3753,7 +4083,7 @@
   else init();
 
   // 디버그·검증용 (읽기 전용)
-  window.__dm = { analyzeImage, computeResult, computeMyResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildMyProfile, buildTasteRoute, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX, TASTE_OPTS, FOOD_SUBS };
+  window.__dm = { analyzeImage, computeResult, computeMyResult, computeCrushResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildMyProfile, buildCrushProfile, myReady, crushReady, buildTasteRoute, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX, TASTE_OPTS, FOOD_SUBS };
 })();
 </script>
 <script data-goatcounter="https://saju2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
