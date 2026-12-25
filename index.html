@@ -634,6 +634,15 @@
   .chip.taste-chip { flex: 0 1 auto; height: 36px; padding: 0 6px; border-radius: 11px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; }
   .chip.taste-chip.chip-skip { flex: 0 1 auto; padding: 0 6px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
   .chip.taste-chip.chip-skip[aria-pressed="true"] { background: var(--cream-2); border-color: var(--line-strong); color: var(--esp-2); box-shadow: none; }
+  .taste-block .p-lbl small { font-size: 10px; font-weight: 600; color: var(--muted-2); white-space: nowrap; }
+  .chip.sub-chip { flex: 0 1 auto; height: 34px; padding: 0 9px; border-radius: 11px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; background: #FFFDF9; border-color: var(--line-strong); }
+  .chip.sub-chip[aria-pressed="true"] { background: var(--sage-soft); border-color: var(--sage-deep); color: var(--sage-deep); box-shadow: 0 3px 10px rgba(46, 125, 91, 0.14); }
+  .chip.sub-chip[disabled] { opacity: 0.42; text-decoration: line-through; }
+  .taste-sub { margin-top: 7px; padding: 8px 8px 9px; border-radius: 12px; background: #FFFDF9; border: 1.5px dashed var(--sage-line); }
+  .taste-sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 0 1px 6px; font-size: 11px; font-weight: 800; color: var(--sage-deep); }
+  .taste-sub-head small { font-size: 10px; font-weight: 700; color: var(--muted-2); white-space: nowrap; }
+  .taste-sub-chips { gap: 4px; }
+  .taste-sub-note { margin: 6px 1px 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
 
   /* 프로필 케미 보너스 · 크로스링크 */
   .pchem-list { margin-top: 12px; display: grid; gap: 9px; }
@@ -644,6 +653,7 @@
   .pchem .pi.mbti { background: var(--sage-soft); }
   .pchem .pi.reply { background: #EEF0FF; }
   .pchem .pi.drink { background: #FFE9E4; }
+  .pchem .pi.smoke { background: #ECEFF4; }
   .pchem .pi.coffee { background: #EFE3D2; }
   .pchem .pi.food { background: #FFEEDF; }
   .pchem .pi.animal { background: var(--sage-soft); }
@@ -829,7 +839,7 @@
         <span class="sec-no">3</span>
         <h2 class="sec-title" id="tProfile">기본 프로필 더 넣기</h2>
       </div>
-      <p class="sec-hint"><b>선택 입력 · 안 넣어도 OK!</b> 이름·별명, 생년월일(띠), 혈액형, MBTI, 만난 상황에 라이프스타일 취향(술·커피·식성·동물·종교)까지 넣으면 케미와 데이트 동선이 더 구체적으로 나와요.</p>
+      <p class="sec-hint"><b>선택 입력 · 안 넣어도 OK!</b> 이름·별명, 생년월일(띠), 혈액형, MBTI, 만난 상황에 라이프스타일 취향(술 빈도·주량·흡연·커피·식성 메뉴·동물·종교)까지 넣으면 케미와 데이트 동선이 더 구체적으로 나와요.</p>
 
       <button type="button" class="profile-toggle" id="btnProfileToggle" aria-expanded="false" aria-controls="profileBody">
         <span class="pt-ic" aria-hidden="true">✨</span>
@@ -923,107 +933,9 @@
 
         <div class="taste-sec" id="tasteSec">
           <div class="taste-head"><span class="taste-title">🎯 라이프스타일 취향</span><small>선택 · 안 넣어도 OK</small></div>
-          <p class="taste-hint">넣은 만큼 술·커피·식성·동물·종교에 맞춰 <b>추천 데이트 동선</b>과 케미 한 줄이 더 구체적으로 바뀌어요.<br>모든 칩은 기본 <b>모름</b>이고, 다시 누르면 모름으로 돌아가요.</p>
-
-          <div class="taste-block">
-            <div class="taste-who"><span class="p-ava coral" aria-hidden="true">나</span><span class="taste-who-txt">나</span></div>
-            <div class="p-field">
-              <span class="p-lbl">음주</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="내 음주" data-ptaste="me" data-k="drink">
-                <button type="button" class="chip taste-chip" data-v="술 OK" aria-pressed="false">🍷 술 OK</button>
-                <button type="button" class="chip taste-chip" data-v="안 마심" aria-pressed="false">🚫 안 마심</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">커피·음료</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="내 커피·음료" data-ptaste="me" data-k="coffee">
-                <button type="button" class="chip taste-chip" data-v="커피 러버" aria-pressed="false">☕ 커피 러버</button>
-                <button type="button" class="chip taste-chip" data-v="차·논커피" aria-pressed="false">🍵 차·논커피</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">식성</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="내 식성" data-ptaste="me" data-k="food">
-                <button type="button" class="chip taste-chip" data-v="한식" aria-pressed="false">한식</button>
-                <button type="button" class="chip taste-chip" data-v="양식" aria-pressed="false">양식</button>
-                <button type="button" class="chip taste-chip" data-v="일식" aria-pressed="false">일식</button>
-                <button type="button" class="chip taste-chip" data-v="디저트·카페" aria-pressed="false">디저트·카페</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">동물 취향</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="내 동물 취향" data-ptaste="me" data-k="animal">
-                <button type="button" class="chip taste-chip" data-v="강아지" aria-pressed="false">🐶 강아지</button>
-                <button type="button" class="chip taste-chip" data-v="고양이" aria-pressed="false">🐱 고양이</button>
-                <button type="button" class="chip taste-chip" data-v="파충류·특수" aria-pressed="false">🦎 파충류·특수</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">종교</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="내 종교" data-ptaste="me" data-k="religion">
-                <button type="button" class="chip taste-chip" data-v="무교" aria-pressed="false">무교</button>
-                <button type="button" class="chip taste-chip" data-v="기독교" aria-pressed="false">기독교</button>
-                <button type="button" class="chip taste-chip" data-v="천주교" aria-pressed="false">천주교</button>
-                <button type="button" class="chip taste-chip" data-v="불교" aria-pressed="false">불교</button>
-                <button type="button" class="chip taste-chip" data-v="기타" aria-pressed="false">기타</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="taste-block">
-            <div class="taste-who"><span class="p-ava sage" aria-hidden="true">상</span><span class="taste-who-txt">상대</span></div>
-            <div class="p-field">
-              <span class="p-lbl">음주</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="상대 음주" data-ptaste="crush" data-k="drink">
-                <button type="button" class="chip taste-chip" data-v="술 OK" aria-pressed="false">🍷 술 OK</button>
-                <button type="button" class="chip taste-chip" data-v="안 마심" aria-pressed="false">🚫 안 마심</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">커피·음료</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="상대 커피·음료" data-ptaste="crush" data-k="coffee">
-                <button type="button" class="chip taste-chip" data-v="커피 러버" aria-pressed="false">☕ 커피 러버</button>
-                <button type="button" class="chip taste-chip" data-v="차·논커피" aria-pressed="false">🍵 차·논커피</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">식성</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="상대 식성" data-ptaste="crush" data-k="food">
-                <button type="button" class="chip taste-chip" data-v="한식" aria-pressed="false">한식</button>
-                <button type="button" class="chip taste-chip" data-v="양식" aria-pressed="false">양식</button>
-                <button type="button" class="chip taste-chip" data-v="일식" aria-pressed="false">일식</button>
-                <button type="button" class="chip taste-chip" data-v="디저트·카페" aria-pressed="false">디저트·카페</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">동물 취향</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="상대 동물 취향" data-ptaste="crush" data-k="animal">
-                <button type="button" class="chip taste-chip" data-v="강아지" aria-pressed="false">🐶 강아지</button>
-                <button type="button" class="chip taste-chip" data-v="고양이" aria-pressed="false">🐱 고양이</button>
-                <button type="button" class="chip taste-chip" data-v="파충류·특수" aria-pressed="false">🦎 파충류·특수</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-            <div class="p-field">
-              <span class="p-lbl">종교</span>
-              <div class="chip-row wrap taste-chips" role="group" aria-label="상대 종교" data-ptaste="crush" data-k="religion">
-                <button type="button" class="chip taste-chip" data-v="무교" aria-pressed="false">무교</button>
-                <button type="button" class="chip taste-chip" data-v="기독교" aria-pressed="false">기독교</button>
-                <button type="button" class="chip taste-chip" data-v="천주교" aria-pressed="false">천주교</button>
-                <button type="button" class="chip taste-chip" data-v="불교" aria-pressed="false">불교</button>
-                <button type="button" class="chip taste-chip" data-v="기타" aria-pressed="false">기타</button>
-                <button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>
-              </div>
-            </div>
-          </div>
+          <p class="taste-hint">넣은 만큼 <b>술 빈도·주량 · 흡연 · 커피 · 식성 메뉴 · 동물 · 종교</b>에 맞춰 <b>추천 데이트 동선</b>과 케미 한 줄이 더 구체적으로 바뀌어요.<br>모든 칩은 기본 <b>모름</b>이고, 다시 누르면 모름으로 돌아가요. 식성 카테고리를 누르면 <b>인기 메뉴</b>가 아래에 펼쳐져요 (최대 3개).</p>
+          <div class="taste-block" data-taste-block="me"></div>
+          <div class="taste-block" data-taste-block="crush"></div>
         </div>
 
         <div class="p-foot">
@@ -1093,7 +1005,7 @@
   const state = {
     photos: { me: null, crush: null },   // { src, img, stats }
     answers: { mood: null, hair: null, place: null },
-    profile: { me: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', coffee: '', food: '', animal: '', religion: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', coffee: '', food: '', animal: '', religion: '' }, context: '소개팅', memo: '' },
+    profile: { me: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, context: '소개팅', memo: '' },
     result: null,
     unlocked: false,
     reportOpen: false,
@@ -1227,30 +1139,72 @@
     '여유형': '생각을 정리해서 천천히 답하는 스타일'
   };
 
-  /* ── 라이프스타일 취향 5줄 (선택 · 기본 모름) ── */
+  /* ── 라이프스타일 취향 (선택 · 기본 모름 · v2.2 음주 빈도/주량·흡연·식성 메뉴) ── */
   const TASTE_OPTS = {
-    drink: ['술 OK', '안 마심'],
+    drink: ['안 마심', '가끔(한두 잔)', '주 1~2회', '주 3회+'],
+    drinkCap: ['반병↓', '1병 정도', '1.5병+'],
+    smoke: ['비흡연', '전자담배', '연초'],
     coffee: ['커피 러버', '차·논커피'],
-    food: ['한식', '양식', '일식', '디저트·카페'],
-    animal: ['강아지', '고양이', '파충류·특수'],
+    food: ['한식', '양식', '일식', '중식', '디저트·카페'],
+    foodPoint: ['맵찔이', '맵부심', '해산물·회 X', '가리는 거 없음'],
+    animal: ['강아지', '고양이', '특수동물'],
     religion: ['무교', '기독교', '천주교', '불교', '기타']
   };
-  const TASTE_KEYS = ['drink', 'coffee', 'food', 'animal', 'religion'];
+  const TASTE_KEYS = ['drink', 'drinkCap', 'smoke', 'coffee', 'food', 'foodPoint', 'animal', 'religion'];
   const normTaste = (k, v) => (TASTE_OPTS[k] && TASTE_OPTS[k].indexOf(v) >= 0 ? v : '');
-  const ANIMAL_EMOJI = { '강아지': '🐶', '고양이': '🐱', '파충류·특수': '🦎' };
-  const FOOD_SPOT = { '한식': '한정식·노포·시장 먹거리', '양식': '파스타·스테이크·브런치', '일식': '초밥·돈카쓰·라멘', '디저트·카페': '시그니처 디저트·베이커리 카페' };
+  // 예전 v2.1 값('술 OK')도 그대로 읽히도록 빈도로 바꿔 준다
+  const normDrinkFreq = v => { if (v === '술 OK') v = '가끔(한두 잔)'; return TASTE_OPTS.drink.indexOf(v) >= 0 ? v : ''; };
+  const isDrinker = v => !!v && v !== '안 마심';
+  const normDrinkCap = (freq, v) => (isDrinker(freq) && TASTE_OPTS.drinkCap.indexOf(v) >= 0 ? v : '');
+  const CAP_RANK = { '반병↓': 1, '1병 정도': 2, '1.5병+': 3 };
+  const ANIMAL_EMOJI = { '강아지': '🐶', '고양이': '🐱', '특수동물': '🦎' };
+  const FOOD_SUBS = {
+    '한식': ['비빔밥', '삼겹살·고기', '국밥·찌개', '냉면·국수', '한정식'],
+    '양식': ['파스타', '스테이크', '피자', '브런치', '수제버거'],
+    '일식': ['초밥·회', '라멘·우동', '돈가스', '덮밥', '이자카야'],
+    '중식': ['짜장·짬뽕', '마라탕·훠궈', '딤섬', '양꼬치', '탕수육·요리'],
+    '디저트·카페': ['케이크·베이커리', '빙수', '구움과자', '와플·크로플', '전통 떡·차']
+  };
+  const SEAFOOD_SUBS = ['초밥·회'];
+  const normFoodSubs = (food, arr) => {
+    const list = FOOD_SUBS[food] || [];
+    const src = Array.isArray(arr) ? arr : [];
+    return src.filter((v, i) => list.indexOf(v) >= 0 && src.indexOf(v) === i).slice(0, 3);
+  };
+  function buildTaste(src) {
+    const s = src || {};
+    const drink = normDrinkFreq(s.drink);
+    const food = TASTE_OPTS.food.indexOf(s.food) >= 0 ? s.food : '';
+    return {
+      drink: drink,
+      drinkCap: normDrinkCap(drink, s.drinkCap),
+      smoke: normTaste('smoke', s.smoke),
+      coffee: normTaste('coffee', s.coffee),
+      food: food,
+      foodSub: normFoodSubs(food, s.foodSub),
+      foodPoint: normTaste('foodPoint', s.foodPoint),
+      animal: normTaste('animal', s.animal),
+      religion: normTaste('religion', s.religion)
+    };
+  }
+  const FOOD_SPOT = { '한식': '한정식·노포·시장 먹거리', '양식': '파스타·스테이크·브런치', '일식': '초밥·돈가스·라멘', '중식': '짜장·짬뽕·마라탕·딤섬', '디저트·카페': '시그니처 디저트·베이커리 카페' };
   const FOOD_PAIR = {
     '디저트·카페×양식': '브런치 카페에서 식사하고 디저트까지 한 번에 — 한 곳에서 해결돼요.',
-    '디저트·카페×일식': '초밥·돈카쓰 뒤 말차·화과자 디저트 카페로 이어지는 코스가 좋아요.',
+    '디저트·카페×일식': '초밥·돈가스 뒤 말차·화과자 디저트 카페로 이어지는 코스가 좋아요.',
+    '디저트·카페×중식': '중식 뒤에는 디저트 카페로 — 진한 메뉴엔 시원한 빙수·차가 잘 어울려요.',
     '디저트·카페×한식': '든든한 한식 뒤 디저트 카페로 이어지는 코스 — 양 조절이 포인트예요.',
     '양식×일식': '파스타·초밥을 함께 내는 캐주얼 다이닝이 잘 맞아요.',
+    '양식×중식': '양식·중식 메뉴판이 넓은 푸드코트나 다이닝가에서 파스타·짜장을 각자 골라 먹기 좋아요.',
     '양식×한식': '퓨전 다이닝이나 메뉴판이 넓은 식당가에서 각자 취향대로 골라 먹기 좋아요.',
-    '일식×한식': '한식·일식 메뉴가 함께 있는 식당가나 백반·초밥집 조합이 편해요.'
+    '일식×중식': '중식·일식이 함께 있는 식당가에서 짬뽕·라멘처럼 국물 메뉴로 취향 비교하기 좋아요.',
+    '일식×한식': '한식·일식 메뉴가 함께 있는 식당가나 백반·초밥집 조합이 편해요.',
+    '중식×한식': '중식·한식 메뉴가 함께 있는 식당가나 퓨전 중식집이면 둘 다 만족해요.'
   };
   const FOOD_SAME = {
     '한식': '한정식·노포·시장 먹거리 투어가 찰떡! 메뉴 고민 없이 즐길 수 있어요.',
     '양식': '분위기 좋은 파스타·스테이크·브런치 맛집이 잘 맞아요.',
-    '일식': '초밥·돈카쓰·라멘 중 오늘 당기는 걸로! 카운터석이면 대화도 자연스러워요.',
+    '일식': '초밥·돈가스·라멘 중 오늘 당기는 걸로! 카운터석이면 대화도 자연스러워요.',
+    '중식': '짜장·짬뽕·탕수육에 마라탕·딤섬까지! 메뉴가 넓어 각자 당기는 걸 고르기 좋아요.',
     '디저트·카페': '디저트 맛집 투어! 시그니처를 하나씩 골라 나눠 먹으면 대화가 술술 풀려요.'
   };
   const REL_SCHEDULE = { '기독교': '일요일 예배 시간', '천주교': '주일 미사 시간', '불교': '법회·사찰 일정', '기타': '종교 행사 일정' };
@@ -1281,20 +1235,80 @@
   }
 
   /* ── 라이프스타일 취향 케미 한 줄 (입력된 항목만) ── */
-  function tasteDrinkLine(me, crush, meName, crushName) {
-    if (!me && !crush) return null;
-    if (me && crush) {
-      let t;
-      if (me === '술 OK' && crush === '술 OK') t = '둘 다 술 OK 🍷 — 가볍게 한 잔하며 분위기 타기 좋은 조합! 안주 맛집·분위기 좋은 바에서 즐기되 과음은 NO.';
-      else if (me === '안 마심' && crush === '안 마심') t = '둘 다 안 마심 🚫 — 무알콜이어도 분위기 좋은 스파클링·에이드 바나 야경 카페, 밤 산책 코스가 찰떡이에요.';
-      else t = '술자리 강요 NO! 분위기 좋은 논알콜·티 칵테일 바나 야경 카페로 가세요. 상대가 마시더라도 페이스는 각자!';
-      return { key: 'drink', cls: 'drink', icon: '🍷', k: '술 케미', html: '<b>' + esc(me) + ' × ' + esc(crush) + '</b> — ' + t };
+  function drinkCapTip(cMe, cCr) {
+    if (!cMe && !cCr) return '';
+    if (!cMe || !cCr) return '주량은 ' + (cMe || cCr) + ' — 잔은 각자 페이스대로 채워요.';
+    if (cMe === cCr) {
+      if (cMe === '반병↓') return '주량 반병↓ × 반병↓ — 가볍게 한 잔만 나눠 마셔도 분위기 충분! 안주 중심으로.';
+      if (cMe === '1병 정도') return '주량 1병 정도 × 1병 정도 — 한 병씩 천천히, 2차 전에 물 한 잔!';
+      return '주량 1.5병+ × 1.5병+ — 신나지만 과음 주의! 2차 전에 안주·물, 귀가 교통편 미리 정해 두기.';
     }
-    const who = me ? meName : crushName, v = me || crush;
-    const desc = v === '술 OK'
-      ? '가볍게 한 잔하며 분위기 타는 자리를 좋아할 확률이 높아요. 과음은 NO!'
-      : '술을 안 마시니 논알콜·티 칵테일 바나 카페 위주로 고르면 편해요.';
-    return { key: 'drink', cls: 'drink', icon: '🍷', k: '술', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + esc(v) + '</b> — ' + desc + ' 상대 술 성향까지 넣으면 케미 한 줄이 열려요.' };
+    const big = CAP_RANK[cMe] > CAP_RANK[cCr] ? cMe : cCr, small = CAP_RANK[cMe] > CAP_RANK[cCr] ? cCr : cMe;
+    return '주량 ' + big + ' × ' + small + ' — 양보다 페이스! 잔은 각자 채우고, 안주를 천천히 곁들여 상대 속도에 맞춰요.';
+  }
+  function drinkCapRoute(cMe, cCr) {
+    if (!cMe && !cCr) return '';
+    if (!cMe || !cCr) return '🍷 주량 ' + (cMe || cCr) + ' — 잔은 각자 페이스대로 채우고 안주를 천천히';
+    if (cMe === cCr) {
+      if (cMe === '반병↓') return '🍷 주량 반병↓ × 반병↓ — 가볍게 나눠 마시기 딱 좋은 조합';
+      if (cMe === '1병 정도') return '🍷 주량 1병 정도 × 1병 정도 — 한 병씩 천천히, 2차 전에 물 한 잔';
+      return '🍷 주량 1.5병+ × 1.5병+ — 2차 전에 물 한 잔, 귀가 교통편 미리 정해 두기';
+    }
+    const big = CAP_RANK[cMe] > CAP_RANK[cCr] ? cMe : cCr, small = CAP_RANK[cMe] > CAP_RANK[cCr] ? cCr : cMe;
+    return '🍷 주량 ' + big + ' × ' + small + ' — 양보다 페이스! 잔은 각자 채우고 안주를 천천히';
+  }
+  function tasteDrinkLine(tMe, tCr, meName, crushName) {
+    const fMe = tMe.drink, fCr = tCr.drink;
+    if (!fMe && !fCr) return null;
+    const lab = (f, c) => esc(f) + (c ? ' · ' + esc(c) : '');
+    if (fMe && fCr) {
+      const dMe = isDrinker(fMe), dCr = isDrinker(fCr);
+      let t;
+      if (!dMe && !dCr) {
+        t = '둘 다 안 마심 🚫 — 무알콜이어도 분위기 좋은 스파클링·에이드 바나 야경 카페, 밤 산책 코스가 찰떡이에요.';
+      } else if (dMe !== dCr) {
+        const drinkerF = dMe ? fMe : fCr;
+        if (drinkerF === '주 3회+') t = '한쪽은 주 3회+ 🍷, 한쪽은 안 마심 🚫 — 술 모임이 잦은 쪽은 이날만큼은 논알콜로 맞춰 주고, 낮 카페·맛집·산책 위주로 잡으면 부담이 없어요.';
+        else t = '술자리 강요 NO! 분위기 좋은 논알콜·티 칵테일 바나 야경 카페로 가세요. 마시는 쪽도 오늘은 한두 잔으로 상대 페이스에 맞추면 좋아요.';
+      } else {
+        const heavyN = [fMe, fCr].filter(f => f === '주 3회+').length;
+        let base;
+        if (fMe === '가끔(한두 잔)' && fCr === '가끔(한두 잔)') base = '둘 다 가끔 한두 잔 🍷 — 부담 없이 분위기 좋은 한 잔 코스가 찰떡! 안주 맛집에서 가볍게 시작해요.';
+        else if (heavyN === 2) base = '둘 다 주 3회+ 🍷 — 만나서까지 과음은 쉬고, 한두 잔 + 안주 중심으로 가볍게! 다음날 일정은 비워 두면 더 좋아요.';
+        else if (heavyN === 1) base = '한쪽은 주 3회+ 🍷 — 술자리가 잦은 쪽은 오늘만큼은 한두 잔으로 맞춰 주고, 상대 페이스에 따라가는 게 포인트예요.';
+        else if (fMe === '주 1~2회' && fCr === '주 1~2회') base = '주 1~2회 페이스가 잘 맞는 조합 🍷 — 안주 맛집에서 가볍게 한 잔, 마무리는 논알콜·카페로 바꿔도 좋아요.';
+        else base = '술 마시는 빈도가 조금 달라도 OK — 안주 맛집에서 가볍게 한 잔, 상대 빈도에 맞춰 페이스를 조절하면 좋아요.';
+        const capTip = drinkCapTip(tMe.drinkCap, tCr.drinkCap);
+        t = base + (capTip ? ' ' + capTip : '');
+      }
+      return { key: 'drink', cls: 'drink', icon: '🍷', k: '술 케미', html: '<b>' + lab(fMe, tMe.drinkCap) + ' × ' + lab(fCr, tCr.drinkCap) + '</b> — ' + t };
+    }
+    const who = fMe ? meName : crushName, f = fMe || fCr, c = fMe ? tMe.drinkCap : tCr.drinkCap;
+    const desc = f === '안 마심'
+      ? '술을 안 마시니 논알콜·티 칵테일 바나 카페 위주로 고르면 편해요.'
+      : (f === '주 3회+' ? '술자리가 잦은 편이니 오늘 데이트는 한두 잔으로 가볍게, 다음날 일정도 생각해 두면 좋아요.' : '가볍게 한두 잔하며 분위기 타는 자리를 좋아할 확률이 높아요.');
+    return { key: 'drink', cls: 'drink', icon: '🍷', k: '술', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + lab(f, c) + '</b> — ' + desc + ' 상대 술 빈도까지 넣으면 케미 한 줄이 열려요.' };
+  }
+
+  const SMOKE_ICON = { '비흡연': '🍃', '전자담배': '💨', '연초': '🚬' };
+  function tasteSmokeLine(tMe, tCr, meName, crushName) {
+    const me = tMe.smoke, cr = tCr.smoke;
+    if (!me && !cr) return null;
+    if (me && cr) {
+      let t;
+      if (me === '비흡연' && cr === '비흡연') t = '식당·카페 어디든 자리 걱정 없이 편하게 — 실내 좌석을 바로 잡아도 좋아요.';
+      else if ((me === '비흡연' && cr === '전자담배') || (me === '전자담배' && cr === '비흡연')) t = '전자담배 × 비흡연 — 식사 중엔 잠깐 참고, 야외·흡연 구역에서 짧게 한 모금이면 서로 편해요.';
+      else if ((me === '비흡연' && cr === '연초') || (me === '연초' && cr === '비흡연')) t = '카페·식당 고를 때 야외 테라스나 동선을 배려하고, 식사 후 자연스럽게 매너만 지키면 깔끔해요.';
+      else if (me === '전자담배' && cr === '전자담배') t = '야외 자리면 부담이 적어요. 실내 흡연 규정만 미리 확인!';
+      else if (me === '연초' && cr === '연초') t = '식사 후 한 대 피울 수 있는 야외 자리·흡연구역이 가까운 곳으로 잡으면 좋아요.';
+      else t = '전자담배 × 연초 — 식사 중엔 참고, 식후엔 테라스나 야외에서 짧게. 흡연구역이 있는 곳이면 더 편해요.';
+      return { key: 'smoke', cls: 'smoke', icon: SMOKE_ICON[me] || '🚬', k: '흡연 케미', html: '<b>' + esc(me) + ' × ' + esc(cr) + '</b> — ' + t };
+    }
+    const who = me ? meName : crushName, v = me || cr;
+    const desc = v === '비흡연'
+      ? '흡연 부담 없이 어디든 편하게 갈 수 있어요.'
+      : (v === '전자담배' ? '실내 흡연 규정과 야외 자리만 확인하면 편해요.' : '식사 후 피울 야외 자리·흡연구역이 가까운 곳이면 편해요.');
+    return { key: 'smoke', cls: 'smoke', icon: SMOKE_ICON[v] || '🚬', k: '흡연', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + esc(v) + '</b> — ' + desc + ' 상대 흡연 여부까지 넣으면 자리 팁이 열려요.' };
   }
 
   function tasteCoffeeLine(me, crush, meName, crushName) {
@@ -1311,14 +1325,61 @@
     return { key: 'coffee', cls: 'coffee', icon: '☕', k: '커피·음료', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + esc(v) + '</b> — ' + desc + ' 상대 커피·음료 취향까지 넣으면 케미 한 줄이 열려요.' };
   }
 
-  function tasteFoodLine(me, crush, meName, crushName) {
-    if (!me && !crush) return null;
-    if (me && crush) {
-      const t = (me === crush) ? FOOD_SAME[me] : FOOD_PAIR[[me, crush].sort().join('×')];
-      return { key: 'food', cls: 'food', icon: '🍽️', k: '식성 케미', html: '<b>' + esc(me) + ' × ' + esc(crush) + '</b> — ' + t };
+  function foodPointTip(pMe, pCr) {
+    if (!pMe && !pCr) return '';
+    const tips = [];
+    const isMapMe = pMe === '맵찔이', isMapCr = pCr === '맵찔이';
+    const isHotMe = pMe === '맵부심', isHotCr = pCr === '맵부심';
+    if ((isMapMe && isHotCr) || (isHotMe && isMapCr)) tips.push('맵찔이 × 맵부심 — 마라탕·불닭 대신 순한 메뉴도 있는 곳으로!');
+    else if (isMapMe && isMapCr) tips.push('둘 다 맵찔이 — 순한 메뉴 위주로, 매운 도전은 패스!');
+    else if (isHotMe && isHotCr) tips.push('둘 다 맵부심 — 매운맛 도전 코스 OK! 매운 단계는 미리 맞춰 두기!');
+    else if (isMapMe || isMapCr) tips.push('맵찔이 — 순한 메뉴도 있는 곳으로 고르면 안심!');
+    else if (isHotMe || isHotCr) tips.push('맵부심 — 매운맛 도전 코스도 좋아요!');
+    const seaMe = pMe === '해산물·회 X', seaCr = pCr === '해산물·회 X';
+    if (seaMe && seaCr) tips.push('둘 다 해산물·회 X — 초밥·횟집은 피하고 육류·면·밥 위주로!');
+    else if (seaMe || seaCr) tips.push('한쪽은 해산물·회 X — 초밥·횟집은 피하기!');
+    const anyMe = pMe === '가리는 거 없음', anyCr = pCr === '가리는 거 없음';
+    if (anyMe && anyCr) tips.push('둘 다 가리는 거 없음 — 메뉴 고민 없이 어디든 OK!');
+    else if (anyMe || anyCr) tips.push('가리는 거 없음 — 상대 취향에 맞춰 골라도 부담 없어요.');
+    return tips.join(' ');
+  }
+  function tasteFoodLine(tMe, tCr, meName, crushName) {
+    const fMe = tMe.food, fCr = tCr.food, pMe = tMe.foodPoint, pCr = tCr.foodPoint;
+    if (!fMe && !fCr && !pMe && !pCr) return null;
+    const excludeSeafood = pMe === '해산물·회 X' || pCr === '해산물·회 X';
+    const keep = s => !(excludeSeafood && SEAFOOD_SUBS.indexOf(s) >= 0);
+    const sMe = (tMe.foodSub || []).filter(keep), sCr = (tCr.foodSub || []).filter(keep);
+    const labOf = (f, subs) => esc(f) + (subs.length ? '(' + esc(subs.join(', ')) + ')' : '');
+    const pointTip = foodPointTip(pMe, pCr);
+    const tail = pointTip ? ' ' + pointTip : '';
+    if (fMe && fCr) {
+      const head = '<b>' + labOf(fMe, sMe) + ' × ' + labOf(fCr, sCr) + '</b>';
+      let base, subTip = '';
+      if (fMe === fCr) {
+        base = FOOD_SAME[fMe];
+        const common = sMe.filter(s => sCr.indexOf(s) >= 0);
+        if (common.length) subTip = '둘 다 ' + common.join('·') + ' 좋아하니 첫 코스는 바로 ' + common[0] + ' 맛집으로!';
+        else if (sMe.length && sCr.length) subTip = '한쪽은 ' + sMe.join('·') + ', 다른 쪽은 ' + sCr.join('·') + ' — 두 메뉴를 함께 파는 가게면 둘 다 만족!';
+        else if (sMe.length || sCr.length) subTip = (sMe.length ? sMe : sCr).join('·') + ' 메뉴가 있는 곳으로 먼저 찾아가 보세요.';
+      } else {
+        base = FOOD_PAIR[[fMe, fCr].sort().join('×')];
+        if (sMe.length && sCr.length) subTip = '첫 데이트라면 ' + sMe[0] + '·' + sCr[0] + '처럼 1순위 메뉴를 미리 하나씩 골라 두면 주문이 빨라요.';
+        else if (sMe.length) subTip = sMe.join('·') + ' 메뉴가 있는 ' + fMe + ' 쪽도 후보로!';
+        else if (sCr.length) subTip = sCr.join('·') + ' 메뉴가 있는 ' + fCr + ' 쪽도 후보로!';
+      }
+      const t = [base, subTip].filter(Boolean).join(' ') + tail;
+      return { key: 'food', cls: 'food', icon: '🍽️', k: '식성 케미', html: head + ' — ' + t };
     }
-    const who = me ? meName : crushName, v = me || crush;
-    return { key: 'food', cls: 'food', icon: '🍽️', k: '식성', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + esc(v) + '파</b> — ' + FOOD_SPOT[v] + ' 위주로 고르면 좋아요. 상대 식성까지 넣으면 궁합 코스가 짜여요.' };
+    if (fMe || fCr) {
+      const who = fMe ? meName : crushName, f = fMe || fCr, subs = fMe ? sMe : sCr;
+      const lab = '<b>' + esc(who) + josa(who, '은', '는') + ' ' + labOf(f, subs) + '파</b>';
+      const subTip = subs.length ? ' ' + subs.join('·') + ' 중 당기는 메뉴로 콕 집어 보세요.' : '';
+      return { key: 'food', cls: 'food', icon: '🍽️', k: '식성', html: lab + ' — ' + FOOD_SPOT[f] + ' 위주로 고르면 좋아요.' + subTip + tail + ' 상대 식성까지 넣으면 궁합 코스가 짜여요.' };
+    }
+    const who = pMe ? meName : crushName;
+    const pairTxt = (pMe && pCr) ? esc(pMe) + ' × ' + esc(pCr) : esc(pMe || pCr);
+    const whoTxt = (pMe && pCr) ? '' : ' ' + esc(who) + josa(who, '은', '는') + ' 이 취향이에요.';
+    return { key: 'food', cls: 'food', icon: '🍽️', k: '식성 포인트', html: '<b>' + pairTxt + '</b> — ' + pointTip + whoTxt + ((pMe && pCr) ? '' : ' 상대 포인트까지 넣으면 메뉴 팁이 열려요.') };
   }
 
   function tasteAnimalLine(me, crush, meName, crushName) {
@@ -1328,12 +1389,12 @@
       if (me === crush) {
         if (me === '강아지') t = '강아지파 × 강아지파 🐶 — 길 가다 댕댕이만 보면 대화가 저절로 이어져요! 애견 동반 카페나 공원 산책 코스로 잡아 보세요.';
         else if (me === '고양이') t = '고양이파 × 고양이파 🐱 — 집사 자랑 배틀로 금세 친해져요. 고양이 카페나 조용한 카페에서 냥이 얘기 꽃피우기.';
-        else t = '파충류·특수 × 파충류·특수 🦎 — 둘 다 특수동물 덕후! 사육 이야기와 희귀 파충류 전시·체험 카페로 바로 통하는 독보적 케미예요.';
+        else t = '특수동물 × 특수동물 🦎 — 둘 다 특수동물 덕후! 사육 이야기와 희귀 특수동물 전시·체험 카페로 바로 통하는 독보적 케미예요.';
       } else {
         const k = [me, crush].sort().join('×');
         if (k === '강아지×고양이') t = '강아지파 × 고양이파 🐶×🐱 — ‘댕댕이 vs 냥이’ 취향 대결로 티키타카! 서로의 최애 자랑을 들어 주는 게 포인트예요.';
-        else if (k === '강아지×파충류·특수') t = '강아지파 × 파충류·특수 🐶×🦎 — “파충류 좋아하는 사람도 있더라” 싶은 독보적 취향! 편견 없이 “뭐 키워요?” 한마디면 대화가 특별해져요.';
-        else t = '고양이파 × 파충류·특수 🐱×🦎 — 고양이와 도마뱀을 같이 키우는 집도 있어요! “어떤 애들 좋아해요?”로 취향 이야기를 열어 보세요.';
+        else if (k === '강아지×특수동물') t = '강아지파 × 특수동물 🐶×🦎 — “특수동물 좋아하는 사람도 있더라” 싶은 독보적 취향! 편견 없이 “뭐 키워요?” 한마디면 대화가 특별해져요.';
+        else t = '고양이파 × 특수동물 🐱×🦎 — 고양이와 특수동물을 함께 키우는 집사도 있어요! “어떤 애들 좋아해요?”로 취향 이야기를 열어 보세요.';
       }
       return { key: 'animal', cls: 'animal', icon: ANIMAL_EMOJI[me] || '🐾', k: '동물 취향 케미', html: '<b>' + esc(me) + ' × ' + esc(crush) + '</b> — ' + t, petLink: true };
     }
@@ -1383,10 +1444,10 @@
     const meZ = zodiacInfoOf(p.me.year), crushZ = zodiacInfoOf(p.crush.year);
     const context = CONTEXTS[p.context] ? p.context : DEFAULT_CONTEXT;
     const memo = String(p.memo || '').trim();
-    const tasteMe = {}, tasteCrush = {};
-    TASTE_KEYS.forEach(k => { tasteMe[k] = normTaste(k, p.me[k]); tasteCrush[k] = normTaste(k, p.crush[k]); });
-    const tasteCount = TASTE_KEYS.reduce((n, k) => n + (tasteMe[k] ? 1 : 0) + (tasteCrush[k] ? 1 : 0), 0);
-    const taste = { me: tasteMe, crush: tasteCrush, any: tasteCount > 0, hasReligion: !!(tasteMe.religion || tasteCrush.religion) };
+    const tasteMe = buildTaste(p.me), tasteCrush = buildTaste(p.crush);
+    const tasteCount = TASTE_KEYS.reduce((n, k) => n + (tasteMe[k] ? 1 : 0) + (tasteCrush[k] ? 1 : 0), 0)
+      + (tasteMe.foodSub.length ? 1 : 0) + (tasteCrush.foodSub.length ? 1 : 0);
+    const taste = { me: tasteMe, crush: tasteCrush, any: tasteCount > 0, hasReligion: !!(tasteMe.religion || tasteCrush.religion), hasSmoke: !!(tasteMe.smoke || tasteCrush.smoke) };
 
     const count = [meNick, meZ ? '1' : '', meBlood, meMbti, meReply, crushNick, crushZ ? '1' : '', crushBlood, crushMbti, crushReply, memo].filter(Boolean).length + (context !== DEFAULT_CONTEXT ? 1 : 0) + tasteCount;
     const entered = count > 0;
@@ -1459,9 +1520,10 @@
     /* 라이프스타일 취향 5줄 — 입력된 항목만 케미 한 줄 추가 (모두 모름이면 아무것도 안 바뀜) */
     if (taste.any) {
       [
-        tasteDrinkLine(tasteMe.drink, tasteCrush.drink, meName, crushName),
+        tasteDrinkLine(tasteMe, tasteCrush, meName, crushName),
+        tasteSmokeLine(tasteMe, tasteCrush, meName, crushName),
         tasteCoffeeLine(tasteMe.coffee, tasteCrush.coffee, meName, crushName),
-        tasteFoodLine(tasteMe.food, tasteCrush.food, meName, crushName),
+        tasteFoodLine(tasteMe, tasteCrush, meName, crushName),
         tasteAnimalLine(tasteMe.animal, tasteCrush.animal, meName, crushName),
         tasteReligionLine(tasteMe.religion, tasteCrush.religion, meName, crushName)
       ].forEach(ln => { if (ln) lines.push(ln); });
@@ -2450,7 +2512,7 @@
     return rows;
   }
 
-  /* 추천 데이트 동선 — 라이프스타일 취향(술·커피·식성·동물)이 입력됐을 때만 스마트 조정 */
+  /* 추천 데이트 동선 — 라이프스타일 취향(술 빈도·주량·흡연·커피·식성 메뉴·동물)이 입력됐을 때만 스마트 조정 */
   function buildTasteRoute(baseRoute, p, ans) {
     const route = baseRoute.map(st => ({ t: st.t, s: st.s }));
     const T = p && p.taste;
@@ -2461,10 +2523,12 @@
     const anyVal = (k, v) => me[k] === v || cr[k] === v;
     const whoOf = k => (me[k] ? p.meName : p.crushName);
 
-    /* 술 — 안 마시는 분이 있으면 칵테일바를 추천하지 않는다 */
+    /* 술 — 안 마시는 분이 있으면 칵테일바를 추천하지 않는다. 빈도·주량으로 페이스 팁 */
     const noDrink = anyVal('drink', '안 마심');
     const bothNoDrink = both('drink', '안 마심');
-    const bothDrink = both('drink', '술 OK');
+    const dMe = isDrinker(me.drink), dCr = isDrinker(cr.drink);
+    const bothDrink = dMe && dCr;
+    const heavy = me.drink === '주 3회+' || cr.drink === '주 3회+';
     if (ans.place === 'night') {
       if (noDrink) {
         route[3].t = bothNoDrink ? '야경 카페·논알콜 바' : '조용한 카페·논알콜 바';
@@ -2475,12 +2539,24 @@
       } else if (bothDrink) {
         route[3].t = '조용한 칵테일바·카페';
         route[3].s = '가볍게 한 잔하며 여운 정리(과음은 NO) — 약 40분';
-        notes.push('🍷 둘 다 술 OK — 마지막 코스를 칵테일바로 잡았어요');
+        notes.push('🍷 둘 다 술을 마시는 편 — 마지막 코스를 칵테일바로 잡았어요');
       }
     } else if (noDrink) {
       notes.push('🍷 술 안 마시는 분이 있어 술집·바 없이 코스를 짰어요');
     } else if (bothDrink) {
-      notes.push('🍷 둘 다 술 OK — 코스 마무리에 가볍게 한 잔 곁들여도 좋아요');
+      notes.push('🍷 둘 다 술을 마시는 편 — 코스 마무리에 가볍게 한 잔 곁들여도 좋아요');
+    }
+    if (noDrink && heavy) {
+      notes.push('🍷 한쪽은 주 3회+ · 한쪽은 안 마심 — 오늘은 논알콜로 페이스를 맞춰 주고, 마시더라도 한두 잔만 가볍게!');
+      if (ans.place === 'night' && route[3].t.indexOf('논알콜') >= 0) route[3].s = '논알콜 칵테일로 분위기만, 술은 상대 페이스에 — 약 40분';
+    } else if (bothDrink) {
+      if (me.drink === '주 3회+' && cr.drink === '주 3회+') notes.push('🍷 둘 다 주 3회+ — 만나서까지 과음은 쉬고, 한두 잔 + 안주 중심으로 가볍게! 다음날 일정 비워 두기');
+      else if (heavy) notes.push('🍷 한쪽이 주 3회+ — 오늘은 상대 페이스에 맞춰 한두 잔으로 가볍게!');
+      const capNote = drinkCapRoute(me.drinkCap, cr.drinkCap);
+      if (capNote) notes.push(capNote);
+    } else if (me.drinkCap || cr.drinkCap) {
+      const cWho = me.drinkCap ? p.meName : p.crushName;
+      notes.push('🍷 ' + cWho + ' 주량 ' + (me.drinkCap || cr.drinkCap) + ' — 잔은 각자 페이스대로, 상대는 논알콜로 맞춰요');
     }
 
     /* 커피·음료 */
@@ -2514,13 +2590,24 @@
       else if (mixCoffee) { route[3].s = '커피·차 둘 다 있는 카페에서 쉬며 사진 정리 — 약 40분'; notes.push('☕🍵 커피·차 둘 다 있는 카페에서 쉬어요'); }
     }
 
-    /* 식성 */
+    /* 식성 — 카테고리 + 세부 메뉴 + 식성 포인트(맵·해산물)까지 반영 */
     const fMe = me.food, fCr = cr.food;
+    const pMe = me.foodPoint, pCr = cr.foodPoint;
+    const excludeSeafood = pMe === '해산물·회 X' || pCr === '해산물·회 X';
+    const keepSub = s => !(excludeSeafood && SEAFOOD_SUBS.indexOf(s) >= 0);
+    const sMe = (me.foodSub || []).filter(keepSub), sCr = (cr.foodSub || []).filter(keepSub);
+    const allSubs = [];
+    sMe.concat(sCr).forEach(s => { if (allSubs.indexOf(s) < 0) allSubs.push(s); });
+    const commonSubs = sMe.filter(s => sCr.indexOf(s) >= 0);
+    const mapTip = ((pMe === '맵찔이' && pCr === '맵부심') || (pMe === '맵부심' && pCr === '맵찔이'))
+      ? '맵찔이 × 맵부심 — 마라탕·불닭 대신 순한 메뉴도 있는 곳으로!' : '';
+    const seafoodTip = excludeSeafood ? '한쪽은 해산물·회 X — 초밥·횟집은 피하기!' : '';
     if (ans.place === 'cafe') {
       if (fMe === '디저트·카페' || fCr === '디저트·카페') {
-        route[3].t = '디저트 카페로 2차';
-        route[3].s = '시그니처 디저트·음료 한 잔으로 마무리 — 약 40분';
-        notes.push('🍰 디저트·카페 취향 — 2차는 시그니처 디저트가 있는 카페로');
+        const dSubs = (fMe === '디저트·카페' ? sMe : []).concat(fCr === '디저트·카페' ? sCr : []).slice(0, 3);
+        route[3].t = '디저트 카페로 2차' + (dSubs.length ? ' · ' + dSubs.join('·') : '');
+        route[3].s = '시그니처 디저트·음료 한 잔으로 마무리' + (seafoodTip ? ' (초밥·횟집은 피하기!)' : '') + ' — 약 40분';
+        notes.push('🍰 디저트·카페 취향 — 2차는 ' + (dSubs.length ? dSubs.join('·') + ' 메뉴가 있는 카페로' : '시그니처 디저트가 있는 카페로'));
       }
     } else if (ans.place === 'night' || ans.place === 'active') {
       const mealIdx = ans.place === 'night' ? 1 : 2;
@@ -2528,29 +2615,34 @@
       const dur = ans.place === 'night' ? '약 1시간 30분' : '약 1시간';
       if (fMe && fCr) {
         if (fMe === fCr) {
-          route[mealIdx].t = mealWord + ' 맛집 · ' + fMe;
-          route[mealIdx].s = FOOD_SAME[fMe] + ' — ' + dur;
-          notes.push('🍽️ 둘 다 ' + fMe + ' — ' + fMe + ' 메뉴로 코스를 맞췄어요');
+          route[mealIdx].t = mealWord + ' 맛집 · ' + fMe + (allSubs.length ? ' (' + allSubs.slice(0, 3).join('·') + ')' : '');
+          route[mealIdx].s = FOOD_SAME[fMe] + (commonSubs.length ? ' 둘 다 ' + commonSubs.join('·') + ' 좋아하니 그 메뉴로 바로!' : (allSubs.length ? ' 오늘은 ' + allSubs.slice(0, 2).join('·') + ' 중 골라 보기.' : '')) + ' — ' + dur;
+          notes.push('🍽️ 둘 다 ' + fMe + ' — ' + (allSubs.length ? allSubs.slice(0, 3).join('·') + ' 메뉴로 코스를 맞췄어요' : fMe + ' 메뉴로 코스를 맞췄어요'));
         } else {
-          route[mealIdx].t = mealWord + ' 맛집 · ' + fMe + '×' + fCr;
-          route[mealIdx].s = FOOD_PAIR[[fMe, fCr].sort().join('×')] + ' — ' + dur;
-          notes.push('🍽️ ' + fMe + '×' + fCr + ' — 두 취향 다 즐길 수 있는 곳으로');
+          route[mealIdx].t = mealWord + ' 맛집 · ' + fMe + '×' + fCr + (allSubs.length ? ' (' + allSubs.slice(0, 3).join('·') + ')' : '');
+          let tip = FOOD_PAIR[[fMe, fCr].sort().join('×')];
+          if (sMe.length && sCr.length) tip += ' 첫 데이트라면 ' + sMe[0] + '·' + sCr[0] + '처럼 1순위 메뉴를 미리 하나씩 골라 두면 주문이 빨라요.';
+          else if (allSubs.length) tip += ' ' + allSubs[0] + ' 메뉴가 있는 곳도 후보로!';
+          route[mealIdx].s = tip + ' — ' + dur;
+          notes.push('🍽️ ' + fMe + '×' + fCr + ' — ' + (allSubs.length ? allSubs.slice(0, 3).join('·') + '까지 넣어 두 취향 다 즐길 수 있는 곳으로' : '두 취향 다 즐길 수 있는 곳으로'));
         }
       } else if (fMe || fCr) {
-        const vF = fMe || fCr;
-        route[mealIdx].t = mealWord + ' 맛집 · ' + vF + ' 선호';
-        route[mealIdx].s = whoOf('food') + ' 취향에 맞춘 ' + vF + ' 쪽으로, 상대 메뉴는 미리 한 번 물어보기 — ' + dur;
-        notes.push('🍽️ ' + whoOf('food') + josa(whoOf('food'), '은', '는') + ' ' + vF + '파 — ' + vF + ' 위주로 코스를 잡았어요');
+        const vF = fMe || fCr, subs = fMe ? sMe : sCr;
+        route[mealIdx].t = mealWord + ' 맛집 · ' + vF + (subs.length ? ' (' + subs.slice(0, 3).join('·') + ')' : '') + ' 선호';
+        route[mealIdx].s = whoOf('food') + ' 취향에 맞춘 ' + (subs.length ? subs.slice(0, 2).join('·') + ' 쪽으로' : vF + ' 쪽으로') + ', 상대 메뉴는 미리 한 번 물어보기 — ' + dur;
+        notes.push('🍽️ ' + whoOf('food') + josa(whoOf('food'), '은', '는') + ' ' + vF + (subs.length ? '(' + subs.slice(0, 3).join('·') + ')' : '') + '파 — ' + vF + ' 위주로 코스를 잡았어요');
       }
     }
+    if (mapTip) notes.push('🌶️ ' + mapTip);
+    if (seafoodTip) notes.push('🐟 ' + seafoodTip + ' (초밥·횟집 제외)');
 
     /* 동물 취향 — 코스에 반려동물 관련 스팟 후보를 살짝 얹는다 */
-    const hasReptile = anyVal('animal', '파충류·특수');
+    const hasReptile = anyVal('animal', '특수동물');
     const hasCat = anyVal('animal', '고양이');
     const hasDog = anyVal('animal', '강아지');
     if (hasReptile) {
-      if (ans.place === 'cafe') { route[1].t = '근처 전시·편집숍 (+ 파충류·특수동물 체험 카페)'; route[1].s = '둘 다 신기해할 전시·체험 공간 위주로 — 약 1시간'; }
-      else if (ans.place === 'active') { route[1].s = '둘 다 처음인 것 + 파충류·특수동물 체험 카페도 후보로 — 약 1시간'; }
+      if (ans.place === 'cafe') { route[1].t = '근처 전시·편집숍 (+ 특수동물 체험 카페)'; route[1].s = '둘 다 신기해할 전시·체험 공간 위주로 — 약 1시간'; }
+      else if (ans.place === 'active') { route[1].s = '둘 다 처음인 것 + 특수동물 체험 카페도 후보로 — 약 1시간'; }
     } else if (hasCat) {
       if (ans.place === 'cafe') { route[1].t = '근처 전시·편집숍 또는 고양이 카페'; route[1].s = '고양이 카페가 있으면 들러 냥이 구경 — 약 1시간'; }
       else if (ans.place === 'active') { route[0].s = '가벼운 옷차림으로, 근처 고양이 카페도 코스에 — 약 1시간'; }
@@ -2562,9 +2654,18 @@
       const aSet = [];
       if (hasDog) aSet.push('강아지');
       if (hasCat) aSet.push('고양이');
-      if (hasReptile) aSet.push('파충류·특수');
+      if (hasReptile) aSet.push('특수동물');
       const spot = hasReptile ? '체험·전시 카페' : hasCat ? '고양이 카페' : '애견 동반 카페·산책';
       notes.push((hasReptile ? '🦎 ' : hasCat ? '🐱 ' : '🐶 ') + aSet.join('·') + ' 취향 — ' + spot + (ans.place === 'night' ? josa(spot, '이', '가') + ' 근처에 있으면 들러 보세요' : josa(spot, '을', '를') + ' 코스에 넣어 봤어요'));
+    }
+
+    /* 흡연 — 중립적인 자리·매너 배려 한 줄 */
+    const smokerVals = [me.smoke, cr.smoke].filter(v => v === '전자담배' || v === '연초');
+    if (smokerVals.length) {
+      const uniq = smokerVals.filter((v, i) => smokerVals.indexOf(v) === i);
+      const ci = ans.place === 'cafe' ? 0 : 3;
+      route[ci].s = route[ci].s.replace(/ — 약 /, ' · 야외 자리 있으면 OK — 약 ');
+      notes.push('🚬 ' + uniq.join('·') + ' — 식후 짧게 피울 수 있는 야외 자리·흡연구역이 가까운 곳으로 잡으면 매끄러워요');
     }
 
     return { route, notes };
@@ -2953,8 +3054,45 @@
 
   /* ───────────── 선택 프로필 UI ───────────── */
   function newProfile() {
-    const emptyTaste = () => ({ drink: '', coffee: '', food: '', animal: '', religion: '' });
+    const emptyTaste = () => ({ drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' });
     return { me: Object.assign({ nick: '', year: '', blood: '', mbti: '', reply: '' }, emptyTaste()), crush: Object.assign({ nick: '', year: '', blood: '', mbti: '', reply: '' }, emptyTaste()), context: DEFAULT_CONTEXT, memo: '' };
+  }
+  /* 라이프스타일 취향 블록(나·상대 공통 마크업) */
+  function tasteBlockHtml(who) {
+    const isMe = who === 'me', w = isMe ? '내' : '상대';
+    const chip = (v, label, cls) => '<button type="button" class="chip taste-chip' + (cls ? ' ' + cls : '') + '" data-v="' + esc(v) + '" aria-pressed="' + (v === '' ? 'true' : 'false') + '">' + label + '</button>';
+    const skip = '<button type="button" class="chip chip-skip taste-chip" data-v="" aria-pressed="true">모름</button>';
+    const row = (k, aria, btns) => '<div class="chip-row wrap taste-chips" role="group" aria-label="' + w + ' ' + aria + '" data-ptaste="' + who + '" data-k="' + k + '">' + btns + '</div>';
+    const fld = (label, inner, extra) => '<div class="p-field"' + (extra || '') + '><span class="p-lbl">' + label + '</span>' + inner + '</div>';
+    return '<div class="taste-who"><span class="p-ava ' + (isMe ? 'coral' : 'sage') + '" aria-hidden="true">' + (isMe ? '나' : '상') + '</span><span class="taste-who-txt">' + (isMe ? '나' : '상대') + '</span></div>' +
+      fld('음주 빈도', row('drink', '음주 빈도', chip('안 마심', '🚫 안 마심') + chip('가끔(한두 잔)', '가끔(한두 잔)') + chip('주 1~2회', '주 1~2회') + chip('주 3회+', '주 3회+') + skip)) +
+      fld('주량 <small>소주 기준 · 술 마시는 분만</small>', row('drinkCap', '주량', chip('반병↓', '반병↓') + chip('1병 정도', '1병 정도') + chip('1.5병+', '1.5병+') + skip), ' data-capwrap="' + who + '" hidden') +
+      fld('흡연', row('smoke', '흡연', chip('비흡연', '비흡연') + chip('전자담배', '전자담배') + chip('연초', '연초') + skip)) +
+      fld('커피·음료', row('coffee', '커피·음료', chip('커피 러버', '☕ 커피 러버') + chip('차·논커피', '🍵 차·논커피') + skip)) +
+      fld('식성 <small>카테고리 → 인기 메뉴 최대 3개</small>', row('food', '식성', chip('한식', '한식') + chip('양식', '양식') + chip('일식', '일식') + chip('중식', '중식') + chip('디저트·카페', '디저트·카페') + skip) + '<div class="taste-sub" data-foodsub="' + who + '" hidden></div>') +
+      fld('식성 포인트', row('foodPoint', '식성 포인트', chip('맵찔이', '맵찔이') + chip('맵부심', '맵부심') + chip('해산물·회 X', '해산물·회 X') + chip('가리는 거 없음', '가리는 거 없음') + skip)) +
+      fld('동물 취향', row('animal', '동물 취향', chip('강아지', '🐶 강아지') + chip('고양이', '🐱 고양이') + chip('특수동물', '🦎 특수동물') + skip)) +
+      fld('종교', row('religion', '종교', chip('무교', '무교') + chip('기독교', '기독교') + chip('천주교', '천주교') + chip('불교', '불교') + chip('기타', '기타') + skip));
+  }
+  function renderTasteBlocks() {
+    $$('#tasteSec [data-taste-block]').forEach(el => { el.innerHTML = tasteBlockHtml(el.dataset.tasteBlock); });
+  }
+  /* 식성 카테고리를 누르면 아래에 펼쳐지는 인기 세부 메뉴 (최대 3개) */
+  function foodSubHtml(who) {
+    const p = state.profile[who];
+    const cat = TASTE_OPTS.food.indexOf(p.food) >= 0 ? p.food : '';
+    if (!cat) return '';
+    const subs = FOOD_SUBS[cat] || [];
+    const sel = Array.isArray(p.foodSub) ? p.foodSub : [];
+    const excl = p.foodPoint === '해산물·회 X';
+    return '<div class="taste-sub-head"><span>' + esc(cat) + ' 인기 메뉴</span><small>최대 3개 · ' + sel.length + '/3</small></div>' +
+      '<div class="chip-row wrap taste-chips taste-sub-chips" role="group" aria-label="' + (who === 'me' ? '내' : '상대') + ' ' + esc(cat) + ' 세부 메뉴">' +
+      subs.map(s => {
+        const off = excl && SEAFOOD_SUBS.indexOf(s) >= 0;
+        const on = !off && sel.indexOf(s) >= 0;
+        return '<button type="button" class="chip sub-chip" data-sub="' + esc(s) + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '>' + esc(s) + '</button>';
+      }).join('') + '</div>' +
+      (excl ? '<p class="taste-sub-note">해산물·회 X 선택 중 — 초밥·회 메뉴는 빼고 골라요.</p>' : '');
   }
   function renderProfileChips() {
     const p = state.profile;
@@ -2969,6 +3107,12 @@
     $$('#profileBody [data-ptaste]').forEach(row => {
       const who = row.dataset.ptaste, k = row.dataset.k;
       $$('.chip', row).forEach(b => b.setAttribute('aria-pressed', String((p[who][k] || '') === (b.dataset.v || ''))));
+    });
+    $$('#profileBody [data-capwrap]').forEach(el => { el.hidden = !isDrinker(p[el.dataset.capwrap].drink); });
+    $$('#profileBody [data-foodsub]').forEach(el => {
+      const html = foodSubHtml(el.dataset.foodsub);
+      el.innerHTML = html;
+      el.hidden = !html;
     });
     $$('#ctxRow [data-ctx]').forEach(b => b.setAttribute('aria-pressed', String(p.context === b.dataset.ctx)));
   }
@@ -2997,8 +3141,8 @@
   }
   function fillProfileSample() {
     state.profile = {
-      me: { nick: '민수', year: '1993', blood: 'A', mbti: 'ENFP', reply: '칼답형', drink: '술 OK', coffee: '커피 러버', food: '한식', animal: '강아지', religion: '무교' },
-      crush: { nick: '지연', year: '1995', blood: 'O', mbti: 'ISTJ', reply: '여유형', drink: '안 마심', coffee: '차·논커피', food: '양식', animal: '파충류·특수', religion: '기독교' },
+      me: { nick: '민수', year: '1993', blood: 'A', mbti: 'ENFP', reply: '칼답형', drink: '주 1~2회', drinkCap: '1병 정도', smoke: '비흡연', coffee: '커피 러버', food: '한식', foodSub: ['비빔밥', '삼겹살·고기'], foodPoint: '맵부심', animal: '강아지', religion: '무교' },
+      crush: { nick: '지연', year: '1995', blood: 'O', mbti: 'ISTJ', reply: '여유형', drink: '가끔(한두 잔)', drinkCap: '반병↓', smoke: '비흡연', coffee: '차·논커피', food: '양식', foodSub: ['파스타', '브런치'], foodPoint: '맵찔이', animal: '특수동물', religion: '기독교' },
       context: '맞선', memo: ''
     };
     syncProfileUI();
@@ -3062,11 +3206,31 @@
         updateProfileToggle();
         return;
       }
+      const schip = e.target.closest('[data-foodsub] .sub-chip');
+      if (schip) {
+        if (schip.disabled) return;
+        const box = schip.closest('[data-foodsub]');
+        const who = box.dataset.foodsub, val = schip.dataset.sub;
+        const cur = Array.isArray(state.profile[who].foodSub) ? state.profile[who].foodSub.slice() : [];
+        const i = cur.indexOf(val);
+        if (i >= 0) cur.splice(i, 1);
+        else if (cur.length >= 3) { toast('인기 메뉴는 최대 3개까지 고를 수 있어요'); return; }
+        else cur.push(val);
+        state.profile[who].foodSub = cur;
+        renderProfileChips();
+        updateProfileToggle();
+        return;
+      }
       const tchip = e.target.closest('[data-ptaste] .chip');
       if (tchip) {
         const row = tchip.closest('[data-ptaste]');
         const who = row.dataset.ptaste, k = row.dataset.k, val = tchip.dataset.v || '';
         state.profile[who][k] = (val && state.profile[who][k] !== val) ? val : '';
+        if (k === 'drink' && !isDrinker(state.profile[who].drink)) state.profile[who].drinkCap = '';
+        if (k === 'food') state.profile[who].foodSub = [];
+        if (k === 'foodPoint' && state.profile[who].foodPoint === '해산물·회 X') {
+          state.profile[who].foodSub = (state.profile[who].foodSub || []).filter(s => SEAFOOD_SUBS.indexOf(s) < 0);
+        }
         renderProfileChips();
         updateProfileToggle();
         return;
@@ -3148,6 +3312,7 @@
   function init() {
     try { state.unlocked = localStorage.getItem(BETA_KEY) === '1'; } catch (e) {}
     initProfileSelects();
+    renderTasteBlocks();
     syncProfileUI();
     renderAnswers();
     bindEvents();
@@ -3159,7 +3324,7 @@
   else init();
 
   // 디버그·검증용 (읽기 전용)
-  window.__dm = { analyzeImage, computeResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildTasteRoute, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX };
+  window.__dm = { analyzeImage, computeResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildTasteRoute, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX, TASTE_OPTS, FOOD_SUBS };
 })();
 </script>
 <script data-goatcounter="https://saju2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
