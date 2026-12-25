@@ -201,8 +201,26 @@
     margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 3px;
   }
   .slot-cap .role { font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--esp); white-space: nowrap; }
-  .slot-cap .state { font-size: 10.5px; font-weight: 700; color: var(--muted-2); white-space: nowrap; }
-  .slot-cap .state.on { color: var(--coral-deep); }
+  /* v2.4.1 · '사진 없이 진행' 토글 버튼 (사진이 없을 때 누르는 실제 버튼) */
+  .slot-cap .state-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 0 13px; border-radius: 99px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
+    color: var(--coral-deep); background: var(--coral-soft);
+    border: 1.5px solid rgba(232, 106, 74, 0.48);
+    box-shadow: 0 3px 10px rgba(232, 106, 74, 0.16);
+    white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .slot-cap .state-pill:active { transform: scale(0.96); }
+  .slot-cap .state-pill:focus-visible { outline: 3px solid rgba(232, 106, 74, 0.36); outline-offset: 2px; }
+  .slot-cap .state-pill[aria-pressed="true"],
+  .slot-cap .state-pill:disabled {
+    color: var(--sage-deep); background: var(--sage-soft); border-color: var(--sage-line);
+    box-shadow: 0 3px 10px rgba(46, 125, 91, 0.12);
+  }
+  .slot-cap .state-pill:disabled { cursor: default; box-shadow: none; }
+  .slot-cap .state-pill[aria-pressed="true"]:focus-visible { outline-color: rgba(46, 125, 91, 0.4); }
   .photo-foot {
     margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
@@ -297,6 +315,9 @@
   .pair-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
   .pair-avatar.sage-ring { box-shadow: 0 6px 16px rgba(60, 32, 18, 0.16), 0 0 0 3px var(--sage-soft); }
   .pair-avatar.coral-ring { box-shadow: 0 6px 16px rgba(60, 32, 18, 0.16), 0 0 0 3px var(--coral-soft); }
+  /* v2.4.1 · 사진 없이 진행한 쪽의 중립 아바타 자리표시 */
+  .pair-avatar.no-photo { display: flex; align-items: center; justify-content: center; color: rgba(36, 28, 24, 0.30); background: repeating-linear-gradient(135deg, #FBF2E7 0 8px, #F5E9DB 8px 16px); }
+  .pair-avatar.no-photo svg { width: 54%; height: 54%; }
   .pair-link { font-size: 22px; color: var(--coral); line-height: 1; padding: 0 2px; }
   .pair-names { display: flex; justify-content: center; gap: 24px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .pair-names span { max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -367,6 +388,14 @@
   .pal-person { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .pal-person .ava { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; background: var(--cream-2); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(60, 32, 18, 0.12); }
   .pal-person .ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .pal-person .ava.np-ava { display: flex; align-items: center; justify-content: center; color: rgba(36, 28, 24, 0.30); }
+  .pal-person .ava.np-ava svg { width: 62%; height: 62%; }
+  .pal-col.np { background: #FBF7F1; border-style: dashed; border-color: var(--line-strong); }
+  .np-pal-note { margin: 12px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  /* v2.4.1 · 사진 없이 진행 안내 카드 */
+  .rcard.np-note { background: #FBF7F1; border-style: dashed; border-color: var(--line-strong); }
+  .rcard.np-note .rcard-sub { margin-top: 7px; }
+  .noscore { margin: 16px 0 0; padding: 12px 14px; border-radius: 16px; background: var(--cream-2); border: 1px dashed var(--line-strong); font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--esp-2); text-align: left; }
   .pal-person .who { min-width: 0; }
   .pal-person .who b { display: block; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pal-person .who span { display: block; font-size: 10px; font-weight: 700; color: var(--coral-deep); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -747,7 +776,20 @@
   .step-pill.active.done .sp-no { background: var(--coral); }
   .step-pill.active.done .sp-txt b::after { color: var(--coral-deep); }
   .step-arrow { flex: none; font-size: 13px; color: var(--muted-2); font-weight: 800; }
-  .steps-hint { margin: 8px 2px 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+  /* v2.4.1 · 좌우 스와이프 안내를 눈에 띄는 배너로 강화 */
+  .steps-hint {
+    margin: 10px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 14px; border-radius: 99px; text-align: center;
+    background: linear-gradient(135deg, var(--coral-soft) 0%, #FFF4E4 100%);
+    border: 1.5px solid rgba(232, 106, 74, 0.42);
+    box-shadow: 0 4px 12px rgba(232, 106, 74, 0.10);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--esp); line-height: 1.35;
+  }
+  .steps-hint .sh-arrow { flex: none; font-size: 15px; font-weight: 900; line-height: 1; color: var(--coral-deep); }
+  .steps-hint .sh-arrow.l { animation: shNudgeL 1.5s ease-in-out infinite; }
+  .steps-hint .sh-arrow.r { animation: shNudgeR 1.5s ease-in-out infinite; }
+  @keyframes shNudgeL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+  @keyframes shNudgeR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 
   /* 두 입력 패널을 가로 스크롤 스냅 컨테이너에 나란히 배치 (세로 스크롤은 페이지가 담당) */
   .pane-scroller {
@@ -833,7 +875,7 @@
     <div class="hero">
       <div class="eyebrow">MY STYLE × YOUR STYLE</div>
       <h1>나랑 잘 맞는 사람<br><em>테스트</em></h1>
-      <p class="tagline">내 사진 한 장으로 <b>내 스타일 결과</b>를 먼저 보고, 상대방(이상형) 사진을 넣으면 <b>서로의 스타일·색감 케미</b>와 커플룩 추천까지 알려드려요.</p>
+      <p class="tagline">내 사진 한 장(또는 <b>사진 없이</b>)으로 <b>내 스타일 결과</b>를 먼저 보고, 상대방(이상형) 사진을 넣으면 <b>서로의 스타일·색감 케미</b>와 커플룩 추천까지 알려드려요.</p>
     </div>
 
     <div class="privacy" role="note">
@@ -854,7 +896,7 @@
       <span class="sp-txt"><b>상대방 스타일</b><small>상대방 사진 · 케미</small></span>
     </button>
   </nav>
-  <p class="steps-hint" id="stepsHint">↔️ 좌우로 밀거나 탭해서 순서를 자유롭게 바꿔요</p>
+  <p class="steps-hint" id="stepsHint"><span class="sh-arrow l" aria-hidden="true">←</span><span>좌우로 밀거나 탭해서 넘겨요</span><span class="sh-arrow r" aria-hidden="true">→</span></p>
 
   <!-- ═════════ 입력 폼 ═════════ -->
   <form id="form" novalidate autocomplete="off">
@@ -874,7 +916,7 @@
           <span class="sec-no">1</span>
           <h2 class="sec-title" id="tPhoto">내 사진</h2>
         </div>
-        <p class="sec-hint"><b>전신이든 얼굴·상반신 사진이든 상관없어요!</b> 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
+        <p class="sec-hint"><b>전신이든 얼굴·상반신 사진이든 상관없어요!</b> 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b> 사진이 없으면 아래 <b>‘사진 없이 진행’</b>을 누르면 취향 3문항만으로 볼 수 있어요.</p>
 
         <div class="photo-pair single">
           <div class="slot-wrap">
@@ -888,7 +930,7 @@
             </div>
             <div class="slot-cap">
               <span class="role">내 사진</span>
-              <span class="state" id="stateMe">사진 없음</span>
+              <button type="button" class="state-pill" id="stateMe" data-skip="me" aria-pressed="false">사진 없이 진행</button>
             </div>
             <input type="file" id="fileMe" accept="image/*" hidden>
           </div>
@@ -1004,7 +1046,7 @@
 
       <div class="cta-wrap">
         <button type="submit" class="cta" id="btnGoMy"><span class="ic">✨</span> 내 스타일 결과 보기</button>
-        <p class="cta-sub">내 사진 한 장 + 터치 3문항이면 바로 나와요 · 상대방은 나중에 넣어도 OK</p>
+        <p class="cta-sub">내 사진(또는 사진 없이 진행) + 터치 3문항이면 바로 나와요 · 상대방은 나중에 넣어도 OK</p>
       </div>
     </div>
 
@@ -1022,7 +1064,7 @@
           <span class="sec-no">1</span>
           <h2 class="sec-title" id="tPhotoCrush">상대방(이상형) 사진</h2>
         </div>
-        <p class="sec-hint"><b>얼굴 사진이든 전신 사진이든 상관없어요!</b> 주선자한테 받은 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b></p>
+        <p class="sec-hint"><b>얼굴 사진이든 전신 사진이든 상관없어요!</b> 주선자한테 받은 잘 나온 사진 한 장이면 충분해요. 사진은 기기 밖으로 나가지 않고, <b>외모·얼굴 평가 없이 색감·분위기만 봐요.</b> 상대 사진이 없으면 아래 <b>‘사진 없이 진행’</b>을 누르면 프로필만으로 볼 수 있어요.</p>
 
         <div class="photo-pair single">
           <div class="slot-wrap">
@@ -1036,7 +1078,7 @@
             </div>
             <div class="slot-cap">
               <span class="role">상대방 사진</span>
-              <span class="state" id="stateCrush">사진 없음</span>
+              <button type="button" class="state-pill" id="stateCrush" data-skip="crush" aria-pressed="false">사진 없이 진행</button>
             </div>
             <input type="file" id="fileCrush" accept="image/*" hidden>
           </div>
@@ -1130,7 +1172,7 @@
 
       <div class="cta-wrap">
         <button type="submit" class="cta" id="btnGoMatch"><span class="ic">✨</span> 상대방 스타일 결과 보기</button>
-        <p class="cta-sub" id="btnGoMatchSub">내 스타일 없이도 <b>상대방 사진 한 장</b>으로 바로 볼 수 있어요 · 프로필은 선택 입력</p>
+        <p class="cta-sub" id="btnGoMatchSub">내 스타일 없이도 <b>상대방 사진 한 장</b>(또는 사진 없이 진행)으로 바로 볼 수 있어요 · 프로필은 선택 입력</p>
         <button type="button" class="cta-ghost" id="btnToMyResult">← 내 스타일로 가기</button>
       </div>
     </div>
@@ -1231,6 +1273,8 @@
   /* ───────────── 상태 ───────────── */
   const state = {
     photos: { me: null, crush: null },   // { src, img, stats }
+    skip: { me: false, crush: false },   // v2.4.1 · '사진 없이 진행' 토글
+
     answers: { mood: null, hair: null, place: null },
     profile: { me: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '', drink: '', drinkCap: '', smoke: '', coffee: '', food: '', foodSub: [], foodPoint: '', animal: '', religion: '' }, context: '소개팅', memo: '' },
     myResult: null,
@@ -2156,6 +2200,106 @@
   ];
   function gradeOf(score) { return GRADES.find(g => score >= g.min) || GRADES[GRADES.length - 1]; }
 
+  /* ══════════════════════════════════════════════════════════════════
+     v2.4.1 · 사진 없이 진행 모드 (취향·프로필 기준)
+     - 사진이 없는 쪽의 색감(웜·쿨 톤·팔레트)은 절대 지어내지 않는다.
+     - 취향 3문항 + 선택 프로필(혈액형·띠·MBTI·연락·라이프스타일)만으로 정리한다.
+     ══════════════════════════════════════════════════════════════════ */
+  const AVATAR_PH = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="23" r="10"/><path d="M12 54c2.5-11.5 10.5-17 20-17s17.5 5.5 20 17"/></svg>';
+  const MOOD_VIBE = { minimal: 'minimal', casual: 'casual', dandy: 'dandy', street: 'street' };
+  const NO_PHOTO_MY_TIP = {
+    minimal: '<b>화이트 셔츠 + 차콜 팬츠</b>에 세이지 가방 하나 — 무채색 3색이라 어떤 옷장에도 잘 붙는 미니멀 조합이에요.',
+    casual: '<b>오트밀 니트 + 데님</b>에 올리브 모자나 크로스백 — 힘 뺀 캐주얼에 포인트를 주는 조합이에요.',
+    dandy: '<b>크림 니트 + 네이비 재킷</b>에 로즈핑크 스카프 한 조각 — 단정하면서 사랑스러운 댄디 조합이에요.',
+    street: '<b>그레이 후드집업 + 오렌지 레드 스니커즈</b> — 담백한 베이스 위에 컬러 한 방으로 힙하게.'
+  };
+  const NO_PHOTO_MY_BLURB = {
+    minimal: '깔끔한 무채색과 단정한 실루엣을 좋아하는 취향이에요 — 미니멀·클린 스타일이 잘 맞아요.',
+    casual: '힘 뺀 편안함을 좋아하는 취향이에요 — 데님·면 소재의 내추럴·캐주얼이 잘 어울려요.',
+    dandy: '단정한 클래식과 사랑스러운 포인트를 좋아하는 취향이에요 — 댄디·클래식 스타일을 추천해요.',
+    street: '개성 있는 대비를 좋아하는 취향이에요 — 오버핏·스니커즈의 스트릿·힙 스타일이 잘 맞아요.'
+  };
+  const GRADES_TASTE = [
+    { min: 90, label: '천생 케미', emoji: '💞', blurb: '취향과 성향이 찰떡으로 맞는 조합이에요.' },
+    { min: 80, label: '찰떡 케미', emoji: '💘', blurb: '한 끗만 맞추면 대화가 술술 풀리는 조합이에요.' },
+    { min: 70, label: '잘 어울려요', emoji: '💛', blurb: '서로의 취향을 조금만 빌려오면 금세 잘 맞는 조합이에요.' },
+    { min: 60, label: '포인트만 맞추면 OK', emoji: '✨', blurb: '한 가지 취향만 맞춰도 금세 통하는 조합이에요.' },
+    { min: 0,  label: '색다른 매력의 조합', emoji: '🌈', blurb: '취향이 달라서 오히려 서로의 매력이 눈에 띄는 조합이에요.' }
+  ];
+  function gradeTasteOf(score) { return GRADES_TASTE.find(g => score >= g.min) || GRADES_TASTE[GRADES_TASTE.length - 1]; }
+  const BLOOD_SCORE = { 'A-A': 84, 'A-B': 86, 'A-O': 90, 'A-AB': 82, 'B-B': 80, 'B-O': 86, 'B-AB': 82, 'O-O': 88, 'O-AB': 80, 'AB-AB': 84 };
+  /* 사진 없이(또는 한쪽만) 진행할 때 쓰는 프로필·생활 취향 케미 점수 — 입력된 항목만 반영 */
+  function profileChemParts(prof) {
+    const p = prof || state.profile;
+    const me = p.me, cr = p.crush;
+    const parts = [];
+    const bloodMe = normBlood(me.blood), bloodCr = normBlood(cr.blood);
+    if (bloodMe && bloodCr) {
+      const k = [bloodMe, bloodCr].sort((x, y) => BLOOD_ORDER.indexOf(x) - BLOOD_ORDER.indexOf(y)).join('-');
+      parts.push({ group: 'traits', key: 'blood', score: BLOOD_SCORE[k] || 82 });
+    }
+    const zMe = zodiacInfoOf(me.year), zCr = zodiacInfoOf(cr.year);
+    if (zMe && zCr) {
+      const a = zMe.idx, b = zCr.idx;
+      const has = arr => (arr[0] === a && arr[1] === b) || (arr[0] === b && arr[1] === a);
+      let s;
+      if (a === b) s = 84;
+      else if (ZODIAC_YUKHAP.some(has)) s = 92;
+      else if (ZODIAC_SAMHAP.some(g => g.includes(a) && g.includes(b))) s = 86;
+      else if (ZODIAC_CHUNG.some(has)) s = 68;
+      else s = 78;
+      parts.push({ group: 'traits', key: 'zodiac', score: s });
+    }
+    const mMe = normMbti(me.mbti), mCr = normMbti(cr.mbti);
+    if (mMe && mCr) {
+      let same = 0;
+      for (let i = 0; i < 4; i++) if (mMe[i] === mCr[i]) same++;
+      parts.push({ group: 'traits', key: 'mbti', score: mMe === mCr ? 88 : [70, 74, 80, 86][same] });
+    }
+    const rMe = normReply(me.reply), rCr = normReply(cr.reply);
+    if (rMe && rCr) parts.push({ group: 'traits', key: 'reply', score: rMe === rCr ? 86 : 76 });
+
+    const tMe = buildTaste(me), tCr = buildTaste(cr);
+    if (tMe.drink && tCr.drink) {
+      const dM = isDrinker(tMe.drink), dC = isDrinker(tCr.drink);
+      let s;
+      if (tMe.drink === tCr.drink) s = 88;
+      else if (dM !== dC) s = (tMe.drink === '주 3회+' || tCr.drink === '주 3회+') ? 68 : 76;
+      else s = 80;
+      parts.push({ group: 'taste', key: 'drink', score: s });
+    }
+    if (tMe.smoke && tCr.smoke) {
+      let s;
+      if (tMe.smoke === tCr.smoke) s = tMe.smoke === '비흡연' ? 90 : 85;
+      else if (tMe.smoke === '비흡연' || tCr.smoke === '비흡연') s = (tMe.smoke === '전자담배' || tCr.smoke === '전자담배') ? 76 : 70;
+      else s = 80;
+      parts.push({ group: 'taste', key: 'smoke', score: s });
+    }
+    if (tMe.coffee && tCr.coffee) parts.push({ group: 'taste', key: 'coffee', score: tMe.coffee === tCr.coffee ? 90 : 78 });
+    if (tMe.food && tCr.food) {
+      let s = tMe.food === tCr.food ? 90 : 80;
+      const common = (tMe.foodSub || []).filter(x => (tCr.foodSub || []).indexOf(x) >= 0);
+      if (common.length) s = Math.min(95, s + 4);
+      parts.push({ group: 'taste', key: 'food', score: s });
+    }
+    if (tMe.animal && tCr.animal) parts.push({ group: 'taste', key: 'animal', score: tMe.animal === tCr.animal ? 90 : 80 });
+    if (tMe.religion && tCr.religion) {
+      const s = tMe.religion === tCr.religion ? 88 : (tMe.religion === '무교' || tCr.religion === '무교' ? 84 : 78);
+      parts.push({ group: 'taste', key: 'religion', score: s });
+    }
+    const avg = g => {
+      const arr = parts.filter(x => x.group === g);
+      if (!arr.length) return null;
+      return Math.round(arr.reduce((n, x) => n + x.score, 0) / arr.length);
+    };
+    const traits = avg('traits'), taste = avg('taste');
+    let score = null;
+    if (traits != null && taste != null) score = Math.round((traits + taste) / 2);
+    else if (traits != null) score = traits;
+    else if (taste != null) score = taste;
+    return { score, traits, taste, count: parts.length };
+  }
+
   function headlineOf(a, b) {
     const pair = [a.tone, b.tone].sort().join('-');
     if (pair === 'warm-warm') return '둘 다 웜톤 — 나란히 서면 필터가 필요 없어요';
@@ -2257,81 +2401,170 @@
   };
 
   function computeResult(mePhoto, crushPhoto, ans, prof) {
-    const A = mePhoto.stats, B = crushPhoto.stats;
+    const hasMe = !!mePhoto, hasCr = !!crushPhoto;
+    const full = hasMe && hasCr;
+    const A = hasMe ? mePhoto.stats : null, B = hasCr ? crushPhoto.stats : null;
     const profileInfo = buildProfile(prof || state.profile);
+    const profChem = profileChemParts(prof || state.profile);
 
-    const tScore = tonePairScore(A.tone, B.tone);
-    const bScore = 100 - Math.min(1, Math.abs(A.brightness - B.brightness) / 0.30) * 42;
-    const sScore = 100 - Math.min(1, Math.abs(A.sat - B.sat) / 0.26) * 36;
-    const colorScore = Math.round(clamp(0.45 * tScore + 0.30 * bScore + 0.25 * sScore, 40, 98));
+    const moodScore = hasCr ? TASTE_MATRIX[ans.mood][B.vibe] : null;
+    const hairScore = hasCr ? HAIR_MATRIX[ans.hair][B.vibe] : null;
+    const placeScore = hasCr ? placeScoreOf(ans.place, B) : null;
+    let colorScore = null;
+    if (full) {
+      const tScore = tonePairScore(A.tone, B.tone);
+      const bScore = 100 - Math.min(1, Math.abs(A.brightness - B.brightness) / 0.30) * 42;
+      const sScore = 100 - Math.min(1, Math.abs(A.sat - B.sat) / 0.26) * 36;
+      colorScore = Math.round(clamp(0.45 * tScore + 0.30 * bScore + 0.25 * sScore, 40, 98));
+    }
+    const profileScore = profChem.score;
 
-    const moodScore = TASTE_MATRIX[ans.mood][B.vibe];
-    const hairScore = HAIR_MATRIX[ans.hair][B.vibe];
-    const placeScore = placeScoreOf(ans.place, B);
+    /* 종합 케미 — 사진 두 장이 다 있으면 기존 공식 그대로, 하나라도 없으면 있는 지표만으로 재정규화 */
+    let overall = null;
+    if (full) {
+      overall = clamp(Math.round(0.50 * colorScore + 0.25 * moodScore + 0.10 * hairScore + 0.15 * placeScore), 52, 98);
+    } else {
+      const comps = [];
+      if (moodScore != null) comps.push([moodScore, 0.45]);
+      if (placeScore != null) comps.push([placeScore, 0.25]);
+      if (hairScore != null) comps.push([hairScore, 0.15]);
+      if (profileScore != null) comps.push([profileScore, hasCr ? 0.15 : 1.0]);
+      if (comps.length) {
+        const wsum = comps.reduce((n, c) => n + c[1], 0);
+        overall = clamp(Math.round(comps.reduce((n, c) => n + c[0] * c[1], 0) / wsum), 52, 98);
+      }
+    }
+    const grade = overall != null ? (full ? gradeOf(overall) : gradeTasteOf(overall)) : null;
 
-    const overall = clamp(Math.round(0.50 * colorScore + 0.25 * moodScore + 0.10 * hairScore + 0.15 * placeScore), 52, 98);
-    const grade = gradeOf(overall);
-
-    const recRaw = REC[B.tone][ans.mood];
+    /* 추천 데이트 룩 — 상대 사진이 있으면 상대 톤 기준, 없으면 내 톤(내 사진이 있을 때) 또는 뉴트럴 기준 */
+    let recRaw, recTip, recTag;
+    if (hasCr) {
+      recRaw = REC[B.tone][ans.mood];
+      recTip = recRaw.tip;
+      recTag = MOOD_LABEL[ans.mood] + ' 취향 · ' + TONE_LABEL[B.tone] + ' 상대';
+    } else if (hasMe) {
+      recRaw = REC[A.tone][ans.mood];
+      recTip = '<b>' + recRaw.base[0] + '</b> 니트·셔츠에 <b>' + recRaw.point[0] + '</b> 포인트, <b>' + recRaw.accent[0] + '</b> 소품으로 마무리하면 내 <b>' + TONE_LABEL[A.tone] + '</b> 톤이 가장 살아나요. 좋아하는 <b>' + MOOD_LABEL[ans.mood] + '</b> 분위기에 맞춘 조합이에요. 상대 사진을 넣으면 상대 무드에 맞춘 커플 룩도 추천해 드려요.';
+      recTag = MOOD_LABEL[ans.mood] + ' 취향 · 내 ' + TONE_LABEL[A.tone];
+    } else {
+      recRaw = REC.neutral[ans.mood];
+      recTip = NO_PHOTO_MY_TIP[ans.mood];
+      recTag = MOOD_LABEL[ans.mood] + ' 취향 · 취향 기준';
+    }
     const rec = {
       base: { role: '베이스', name: recRaw.base[0], hex: recRaw.base[1] },
       point: { role: '포인트', name: recRaw.point[0], hex: recRaw.point[1] },
       accent: { role: '액센트', name: recRaw.accent[0], hex: recRaw.accent[1] },
-      tip: recRaw.tip,
+      tip: recTip,
       moodLabel: MOOD_LABEL[ans.mood]
     };
 
     const placeMeta = PLACES[ans.place];
+    const placeToneKey = hasCr ? B.tone : (hasMe ? A.tone : 'neutral');
     const place = {
       emoji: placeMeta.emoji, label: placeMeta.label, title: placeMeta.title,
-      tip: placeMeta.tips[B.tone]
+      tip: placeMeta.tips[placeToneKey]
     };
 
     const r = {
-      me: mePhoto, crush: crushPhoto, answers: Object.assign({}, ans),
-      overall, colorScore, moodScore, hairScore, placeScore,
-      grade, rec, place,
+      me: mePhoto || null, crush: crushPhoto || null, hasMePhoto: hasMe, hasCrushPhoto: hasCr,
+      answers: Object.assign({}, ans),
+      overall, colorScore, moodScore, hairScore, placeScore, profileScore,
+      grade, rec, recTag, place,
       hairTip: HAIR_TIPS[ans.hair],
-      toneLabel: TONE_LABEL[B.tone],
-      headline: headlineOf(A, B),
-      blurb: grade.blurb,
+      toneLabel: hasCr ? TONE_LABEL[B.tone] : (hasMe ? TONE_LABEL[A.tone] : '사진 없이'),
       profileInfo, meName: profileInfo.meName, crushName: profileInfo.crushName
     };
 
-    /* 3줄 분석 */
-    const pair = [A.tone, B.tone].sort().join('-');
-    const dom = B.palette[0] || { name: '포인트 컬러' };
-    let l1;
-    if (pair === 'warm-warm') l1 = '둘 다 <b>웜톤</b> — 나란히 서면 카메라가 알아서 필터 걸어주는 색감이에요.';
-    else if (pair === 'cool-cool') l1 = '둘 다 <b>쿨톤</b> — 차분하게 정돈돼서 전시회·카페에서 빛나는 색감이에요.';
-    else if (pair === 'cool-warm') l1 = '웜톤과 쿨톤이 만났어요. 상대의 <b>' + dom.name + '</b>에 뉴트럴 한 조각을 얹으면 오히려 선명해져요.';
-    else if (pair === 'neutral-neutral') l1 = '둘 다 <b>뉴트럴</b> — 무채색 안에서 재질과 밝기로 승부하는 깔끔한 조합이에요.';
-    else l1 = '한쪽이 <b>뉴트럴</b>이라 어떤 색과도 부딪히지 않아요. 포인트 컬러 한 스푼이면 충분해요.';
-    if (Math.abs(A.brightness - B.brightness) >= 0.2) l1 += ' 밝기 차이도 커서 <b>대비</b>가 살아나요.';
-
-    const guess = VIBE_GUESS[B.vibe];
+    const meLead = profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님' : '당신';
     const crushLead = profileInfo.crushNick ? '<b>' + esc(profileInfo.crushNick) + '</b>님은 ' : '이 사람은 ';
-    const l2 = crushLead + '<b>' + TONE_WORD[B.tone] + ' ' + B.toneLabel + '</b>의 <b>' + B.vibeName + '</b> 무드 — <b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요.';
+    const crushLeadShort = profileInfo.crushNick ? '<b>' + esc(profileInfo.crushNick) + '</b>님' : '상대';
 
-    const meLead = profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님이 고른 ' : '당신이 고른 ';
-    let l3;
-    if (moodScore >= 75) {
-      l3 = meLead + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대의 무드가 <b>' + moodScore + '%</b> 겹쳐요. 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+    let headline, blurb, lines, axes;
+
+    if (full) {
+      headline = headlineOf(A, B);
+      blurb = grade.blurb;
+      const pair = [A.tone, B.tone].sort().join('-');
+      const dom = B.palette[0] || { name: '포인트 컬러' };
+      let l1;
+      if (pair === 'warm-warm') l1 = '둘 다 <b>웜톤</b> — 나란히 서면 카메라가 알아서 필터 걸어주는 색감이에요.';
+      else if (pair === 'cool-cool') l1 = '둘 다 <b>쿨톤</b> — 차분하게 정돈돼서 전시회·카페에서 빛나는 색감이에요.';
+      else if (pair === 'cool-warm') l1 = '웜톤과 쿨톤이 만났어요. 상대의 <b>' + dom.name + '</b>에 뉴트럴 한 조각을 얹으면 오히려 선명해져요.';
+      else if (pair === 'neutral-neutral') l1 = '둘 다 <b>뉴트럴</b> — 무채색 안에서 재질과 밝기로 승부하는 깔끔한 조합이에요.';
+      else l1 = '한쪽이 <b>뉴트럴</b>이라 어떤 색과도 부딪히지 않아요. 포인트 컬러 한 스푼이면 충분해요.';
+      if (Math.abs(A.brightness - B.brightness) >= 0.2) l1 += ' 밝기 차이도 커서 <b>대비</b>가 살아나요.';
+
+      const guess = VIBE_GUESS[B.vibe];
+      const l2 = crushLead + '<b>' + TONE_WORD[B.tone] + ' ' + B.toneLabel + '</b>의 <b>' + B.vibeName + '</b> 무드 — <b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요.';
+
+      const meLead2 = profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님이 고른 ' : '당신이 고른 ';
+      let l3;
+      if (moodScore >= 75) {
+        l3 = meLead2 + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대의 무드가 <b>' + moodScore + '%</b> 겹쳐요. 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+      } else {
+        l3 = (profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님의 ' : '당신의 ') + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대 무드의 겹침은 <b>' + moodScore + '%</b> — 그래서 오히려 새로운 자극이 돼요. <b>' + rec.base.name + '</b>로 톤을 맞추고 <b>' + rec.point.name + '</b>로 포인트를 주세요.';
+      }
+      lines = [l1, l2, l3];
+
+      const note1 = pair === 'warm-warm' ? '웜톤 × 웜톤 · 따뜻한 색끼리 안정적으로 어울려요'
+        : pair === 'cool-cool' ? '쿨톤 × 쿨톤 · 차분한 색끼리 깔끔하게 어울려요'
+        : pair === 'cool-warm' ? '웜톤 × 쿨톤 · 포인트 컬러로 이어주면 좋아요'
+        : pair === 'neutral-neutral' ? '뉴트럴 × 뉴트럴 · 밝기 차이로 리듬을 줘요'
+        : '뉴트럴이 한쪽에 있어 어떤 색과도 편하게 어울려요';
+      axes = [
+        { name: '색감 조화', val: colorScore, color: '#E86A4A', note: note1 },
+        { name: '취향 겹침', val: moodScore, color: '#2E7D5B', note: (profileInfo.meNick ? profileInfo.meNick + '님이 고른' : '내가 고른') + ' 「' + MOOD_LABEL[ans.mood] + '」 취향 ↔ ' + (profileInfo.crushNick ? profileInfo.crushNick + '님의' : '상대의') + ' 「' + B.vibeName + '」 무드' },
+        { name: '데이트 무드', val: placeScore, color: '#D9902A', note: PLACES[ans.place].label + ' 무드 ↔ 상대 사진의 ' + B.brightLabel + '·' + B.satLabel + ' 스타일' }
+      ];
+      r.axisNotes = { color: axes[0].note, mood: axes[1].note, place: axes[2].note };
     } else {
-      l3 = (profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님의 ' : '당신의 ') + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대 무드의 겹침은 <b>' + moodScore + '%</b> — 그래서 오히려 새로운 자극이 돼요. <b>' + rec.base.name + '</b>로 톤을 맞추고 <b>' + rec.point.name + '</b>로 포인트를 주세요.';
+      axes = [];
+      if (hasCr) {
+        /* 내 사진만 없음 — 내 취향 3문항 × 상대 사진(색감·무드) */
+        headline = '내 ' + MOOD_LABEL[ans.mood] + ' 취향이 만난 ' + TONE_WORD[B.tone] + ' ' + B.toneLabel + ' · ' + B.vibeName;
+        const guess = VIBE_GUESS[B.vibe];
+        const l1 = '내 사진은 없어서 <b>내 색감(웜·쿨 톤·팔레트) 분석은 건너뛰고</b>, 내가 고른 <b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 ' + crushLead + '<b>' + TONE_WORD[B.tone] + ' ' + B.toneLabel + '</b> · <b>' + B.vibeName + '</b> 무드를 비교했어요.';
+        const l2 = crushLead + '<b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요. 내 <b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대 무드의 겹침은 <b>' + moodScore + '%</b> — 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+        const l3 = meLead + ' 사진은 아직 없어요 — 사진을 넣으면 <b>색감 조화(웜·쿨 톤·대표 3색)</b>까지 더한 케미가 열려요.' + (profileInfo.entered ? ' 프로필 케미는 아래 <b>프로필 케미 보너스</b>에서 확인해요.' : '');
+        lines = [l1, l2, l3];
+        axes.push({ name: '취향 겹침', val: moodScore, color: '#2E7D5B', note: '내가 고른 「' + MOOD_LABEL[ans.mood] + '」 취향 ↔ ' + crushLeadShort + '의 「' + B.vibeName + '」 무드 (상대 사진 기준)' });
+        axes.push({ name: '데이트 무드', val: placeScore, color: '#D9902A', note: PLACES[ans.place].label + ' 무드 ↔ 상대 사진의 ' + B.brightLabel + '·' + B.satLabel + ' 스타일' });
+        axes.push({ name: '헤어 취향', val: hairScore, color: '#8C6BB1', note: '내가 고른 「' + HAIR_LABEL[ans.hair] + '」 헤어 ↔ ' + crushLeadShort + '의 「' + B.vibeName + '」 무드' });
+        if (profileScore != null) axes.push({ name: '프로필 케미', val: profileScore, color: '#E86A4A', note: '혈액형·띠·MBTI·연락·생활 취향 프로필 기준 (사진 색감 제외)' });
+      } else if (hasMe) {
+        /* 상대 사진만 없음 — 내 사진 스타일 + 프로필 케미 */
+        headline = '내 ' + TONE_WORD[A.tone] + ' ' + A.toneLabel + ' 스타일 × 사진 없이 본 ' + profileInfo.crushName + ' 프로필';
+        const kinds = profileInfo.lines.map(x => x.k).filter(Boolean).join(' · ');
+        const l1 = '상대 사진은 없어서 <b>상대 색감·무드 분석은 건너뛰었어요.</b> ' + (profileInfo.entered ? '대신 넣어 주신 <b>프로필</b> 기준으로 케미를 정리했어요.' : '상대 프로필도 아직 비어 있어요 — 별명·혈액형·MBTI·취향 중 하나만 넣어도 케미가 열려요.');
+        const l2 = '내 사진 속 스타일은 <b>' + TONE_WORD[A.tone] + ' ' + A.toneLabel + '</b>의 <b>' + A.vibeName + '</b> 무드 — 고른 <b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+        const l3 = profileInfo.entered
+          ? '프로필에 <b>' + esc(kinds) + '</b> 정보가 들어와 있어요 — 자세한 내용은 아래 <b>프로필 케미 보너스</b> 카드에서 확인해요. 상대 사진을 넣으면 <b>색감·무드 케미</b>까지 열려요.'
+          : '상대 별명·생년월일(띠)·혈액형·MBTI·연락 스타일·취향을 넣으면 <b>프로필 케미 점수</b>가 열려요. 상대 사진을 넣으면 <b>색감·무드 케미</b>까지 더해져요.';
+        lines = [l1, l2, l3];
+      } else {
+        /* 둘 다 사진 없음 — 취향 3문항 + 프로필 기준 */
+        headline = '사진 없이 취향·프로필로 본 케미';
+        const l1 = '사진 없이 진행해서 <b>사진 색감 분석은 건너뛰었어요.</b> 내가 고른 <b>' + MOOD_LABEL[ans.mood] + ' · ' + HAIR_LABEL[ans.hair] + ' 헤어 · ' + placeMeta.label + '</b> 취향' + (profileInfo.entered ? '과 프로필' : '') + '만으로 정리했어요.';
+        const l2 = overall != null
+          ? '넣어 주신 프로필 기준 케미는 <b>' + overall + '%</b> — 자세한 항목은 아래 <b>프로필 케미 보너스</b> 카드에서 확인해요.'
+          : '아직 상대 정보(프로필)가 비어 있어 <b>케미 점수는 열리지 않았어요.</b> 상대 별명·혈액형·MBTI·취향 중 하나만 넣어도 케미가 열려요.';
+        const l3 = '데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b> — 좋아하는 <b>' + MOOD_LABEL[ans.mood] + '</b> 분위기에 맞춘 무난한 조합이에요. 사진을 넣으면 <b>색감 조화</b>까지 더해져요.';
+        lines = [l1, l2, l3];
+      }
+      if (!hasCr) {
+        if (profChem.traits != null) axes.push({ name: '성향 케미', val: profChem.traits, color: '#E86A4A', note: '혈액형·띠·MBTI·연락 스타일 프로필 기준' });
+        if (profChem.taste != null) axes.push({ name: '생활 취향 케미', val: profChem.taste, color: '#2E7D5B', note: '술·흡연·커피·식성·동물·종교 취향 프로필 기준' });
+      }
+      blurb = overall != null
+        ? grade.blurb
+        : '사진 없이 진행했어요 — 취향·프로필 정보가 채워질수록 케미가 더 구체적으로 나와요.';
     }
-    r.lines = [l1, l2, l3];
 
-    const note1 = pair === 'warm-warm' ? '웜톤 × 웜톤 · 따뜻한 색끼리 안정적으로 어울려요'
-      : pair === 'cool-cool' ? '쿨톤 × 쿨톤 · 차분한 색끼리 깔끔하게 어울려요'
-      : pair === 'cool-warm' ? '웜톤 × 쿨톤 · 포인트 컬러로 이어주면 좋아요'
-      : pair === 'neutral-neutral' ? '뉴트럴 × 뉴트럴 · 밝기 차이로 리듬을 줘요'
-      : '뉴트럴이 한쪽에 있어 어떤 색과도 편하게 어울려요';
-    r.axisNotes = {
-      color: note1,
-      mood: (profileInfo.meNick ? profileInfo.meNick + '님이 고른' : '내가 고른') + ' 「' + MOOD_LABEL[ans.mood] + '」 취향 ↔ ' + (profileInfo.crushNick ? profileInfo.crushNick + '님의' : '상대의') + ' 「' + B.vibeName + '」 무드',
-      place: PLACES[ans.place].label + ' 무드 ↔ 상대 사진의 ' + B.brightLabel + '·' + B.satLabel + ' 스타일'
-    };
+    r.headline = headline;
+    r.blurb = blurb;
+    r.lines = lines;
+    r.axes = axes;
     return r;
   }
 
@@ -2354,8 +2587,37 @@
   };
 
   function computeMyResult(mePhoto, ans, prof) {
-    const A = mePhoto.stats;
     const profileInfo = buildMyProfile(prof || state.profile);
+    const placeMeta = PLACES[ans.place];
+
+    /* v2.4.1 · 사진 없이 진행 — 색감 분석은 건너뛰고 취향 3문항(+프로필)만으로 정리 */
+    if (!mePhoto) {
+      const vibeKey = MOOD_VIBE[ans.mood];
+      const V = VIBES[vibeKey];
+      const recRaw = REC.neutral[ans.mood];
+      const rec = {
+        base: { role: '베이스', name: recRaw.base[0], hex: recRaw.base[1] },
+        point: { role: '포인트', name: recRaw.point[0], hex: recRaw.point[1] },
+        accent: { role: '액센트', name: recRaw.accent[0], hex: recRaw.accent[1] },
+        moodLabel: MOOD_LABEL[ans.mood],
+        tip: NO_PHOTO_MY_TIP[ans.mood]
+      };
+      const place = { emoji: placeMeta.emoji, label: placeMeta.label, title: placeMeta.title, tip: placeMeta.tips.neutral };
+      const l1 = '사진 없이 진행해서 <b>사진 색감(웜·쿨 톤·팔레트) 분석은 건너뛰고</b>, 내가 고른 <b>취향 3문항</b>' + (profileInfo.entered ? '과 <b>프로필</b>' : '') + '만으로 정리했어요.';
+      const l2 = '무드로는 ' + VIBE_ME_LINE[vibeKey];
+      const l3 = '내가 고른 취향은 <b>' + MOOD_LABEL[ans.mood] + '</b> · <b>' + HAIR_LABEL[ans.hair] + '</b> 헤어 · <b>' + placeMeta.label + '</b> 데이트 — 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+      return {
+        noPhoto: true, photo: null, answers: Object.assign({}, ans), rec, place,
+        hairTip: HAIR_TIPS[ans.hair],
+        headline: MOOD_LABEL[ans.mood] + ' 취향 기반 — ' + V.name + ' 스타일',
+        blurb: NO_PHOTO_MY_BLURB[ans.mood],
+        lines: [l1, l2, l3], profileInfo,
+        name: profileInfo.name, meName: profileInfo.name, meNick: profileInfo.nick,
+        toneLabel: '취향 기준', vibe: V
+      };
+    }
+
+    const A = mePhoto.stats;
     const recRaw = REC[A.tone][ans.mood];
     const rec = {
       base: { role: '베이스', name: recRaw.base[0], hex: recRaw.base[1] },
@@ -2363,7 +2625,6 @@
       accent: { role: '액센트', name: recRaw.accent[0], hex: recRaw.accent[1] },
       moodLabel: MOOD_LABEL[ans.mood]
     };
-    const placeMeta = PLACES[ans.place];
     const place = { emoji: placeMeta.emoji, label: placeMeta.label, title: placeMeta.title, tip: placeMeta.tips[A.tone] };
     const headline = TONE_WORD[A.tone] + ' ' + A.toneLabel + '의 ' + A.vibeName + ' 스타일';
     const blurb = MY_BLURB[A.vibe];
@@ -2386,8 +2647,26 @@
 
   /* ───────────── 상대방 스타일 결과 (내 스타일 없이 먼저 볼 때) 계산 ───────────── */
   function computeCrushResult(crushPhoto, prof) {
-    const B = crushPhoto.stats;
     const profileInfo = buildCrushProfile(prof || state.profile);
+
+    /* v2.4.1 · 사진 없이 진행 — 상대 사진 색감 없이 프로필만으로 힌트 정리 */
+    if (!crushPhoto) {
+      const p = profileInfo;
+      const kinds = p.lines.map(x => x.k).filter(Boolean).join(' · ');
+      const l1 = '사진 없이 진행해서 <b>사진 색감(웜·쿨 톤·대표 3색) 분석은 건너뛰었어요.</b>' + (p.entered ? ' 대신 넣어 주신 <b>프로필</b>로 성향 힌트를 정리했어요.' : ' 프로필도 아직 비어 있어요 — 별명·생년월일(띠)·혈액형·MBTI·취향을 넣으면 성향 힌트가 채워져요.');
+      const l2 = p.entered
+        ? '프로필에 <b>' + esc(kinds) + '</b> 정보가 들어와 있어요 — 자세한 내용은 아래 <b>상대방 프로필</b> 카드에서 확인해요.'
+        : '상대방 별명·생년월일(띠)·혈액형·MBTI·연락 스타일·라이프스타일 취향 중 하나만 넣어도 여기에 정리돼요.';
+      const l3 = '상대 사진을 넣으면 <b>웜·쿨 톤·대표 3색·무드</b>까지 분석되고, <b>내 스타일</b>까지 넣으면 두 사람의 <b>케미 결과</b>까지 열려요.';
+      return {
+        noPhoto: true, photo: null,
+        headline: p.entered ? p.name + ' · 사진 없이 본 프로필 스타일 힌트' : '사진 없이 진행한 상대방 스타일',
+        blurb: p.entered ? '사진 색감 없이 프로필 정보만으로 정리한 힌트예요. 재미·참고용으로만 봐 주세요.' : '아직 상대방 정보가 비어 있어요. 프로필을 넣거나 사진을 추가하면 결과가 더 구체적으로 나와요.',
+        lines: [l1, l2, l3], profileInfo, name: p.name, nick: p.nick, toneLabel: '사진 없이'
+      };
+    }
+
+    const B = crushPhoto.stats;
     const doms = B.palette.map(c => c.name).join(' · ');
     const tune = B.brightLabel + ' · ' + B.satLabel;
     let l1;
@@ -2430,6 +2709,7 @@
     const img = await loadImage(src);
     const stats = analyzeImage(img);
     if (!stats) throw new Error('analyze failed');
+    state.skip[kind] = false;   // 사진을 넣으면 '사진 없이 진행' 해제
     state.photos[kind] = { src, img, stats };
     renderSlot(kind);
   }
@@ -2438,18 +2718,42 @@
     const img = kind === 'me' ? $('#imgMe') : $('#imgCrush');
     const slot = kind === 'me' ? $('#slotMe') : $('#slotCrush');
     const st = kind === 'me' ? $('#stateMe') : $('#stateCrush');
+    const skipped = !!state.skip[kind];
     if (p && p.stats) {
       img.src = p.src; img.hidden = false;
       slot.classList.add('has-photo');
-      st.textContent = p.stats.toneLabel + '·' + p.stats.vibeShort;
+      st.disabled = true;
+      st.setAttribute('aria-pressed', 'false');
+      st.textContent = '✓ 등록됨 · ' + p.stats.toneLabel + '·' + p.stats.vibeShort;
+      st.classList.add('on');
+    } else if (skipped) {
+      img.hidden = true; img.removeAttribute('src');
+      slot.classList.remove('has-photo');
+      st.disabled = false;
+      st.setAttribute('aria-pressed', 'true');
+      st.textContent = '사진 생략됨 ✓';
       st.classList.add('on');
     } else {
       img.hidden = true; img.removeAttribute('src');
       slot.classList.remove('has-photo');
-      st.textContent = '사진 없음';
+      st.disabled = false;
+      st.setAttribute('aria-pressed', 'false');
+      st.textContent = '사진 없이 진행';
       st.classList.remove('on');
     }
     if (typeof syncCtas === 'function') { syncCtas(); syncTabs(state.view); }
+  }
+  function toggleSkip(kind) {
+    if (state.photos[kind]) return;
+    state.skip[kind] = !state.skip[kind];
+    renderSlot(kind);
+    if (state.skip[kind]) {
+      toast(kind === 'me'
+        ? '사진 없이 진행할게요 — 취향 3문항으로 내 스타일을 봐요'
+        : '상대방 사진 없이 진행할게요 — 프로필·취향으로 케미를 봐요');
+    } else {
+      toast(kind === 'me' ? '내 사진을 넣고 진행할게요' : '상대방 사진을 넣고 진행할게요');
+    }
   }
   function removePhoto(kind) {
     state.photos[kind] = null;
@@ -2486,21 +2790,23 @@
     return false;
   }
   function validateMy() {
-    if (!state.photos.me) return flashInvalid($('#slotMe'), '먼저 내 사진을 넣어주세요 📷');
+    if (!state.photos.me && !state.skip.me) return flashInvalid($('#slotMe'), "먼저 내 사진을 넣거나 ‘사진 없이 진행’을 눌러주세요 📷");
     for (const q of ['mood', 'hair', 'place']) {
-      if (!state.answers[q]) return flashInvalid(document.querySelector('[data-qfield="' + q + '"]'), '빠진 질문 하나만 눌러주세요 👆');
+      if (!state.answers[q]) {
+        const msg = state.photos.me ? '빠진 질문 하나만 눌러주세요 👆' : '사진 없이 진행할 땐 취향 3문항을 모두 눌러주세요 👆';
+        return flashInvalid(document.querySelector('[data-qfield="' + q + '"]'), msg);
+      }
     }
     return true;
   }
   function myReady() {
-    return !!(state.photos.me && state.answers.mood && state.answers.hair && state.answers.place);
+    return !!((state.photos.me || state.skip.me) && state.answers.mood && state.answers.hair && state.answers.place);
   }
-  function crushReady() { return !!state.photos.crush; }
+  function crushReady() { return !!(state.photos.crush || state.skip.crush); }
   function validateCrush() {
-    if (!state.photos.crush) return flashInvalid($('#slotCrush'), '상대방(이상형) 사진을 넣어주세요 📷');
+    if (!state.photos.crush && !state.skip.crush) return flashInvalid($('#slotCrush'), "상대방 사진을 넣거나 ‘사진 없이 진행’을 눌러주세요 📷");
     return true;
   }
-
   function showAnalyzing(txt, sub) {
     $('#analyzingTxt').textContent = txt;
     $('#analyzingSub').textContent = sub;
@@ -2513,7 +2819,8 @@
     try {
       const r = computeMyResult(state.photos.me, state.answers);
       state.myResult = r;
-      showAnalyzing('내 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 내 스타일 무드 정리');
+      if (state.photos.me) showAnalyzing('내 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 내 스타일 무드 정리');
+      else showAnalyzing('내 취향을 정리하는 중…', '취향 3문항 → 헤어·장소 무드 → 추천 룩 색 조합');
       await sleep(900);
       $('#analyzing').hidden = true;
       renderMyResult(r);
@@ -2529,7 +2836,8 @@
     try {
       const r = computeResult(state.photos.me, state.photos.crush, state.answers);
       state.result = r;
-      showAnalyzing('두 사람의 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 스타일 케미 계산');
+      if (state.photos.me && state.photos.crush) showAnalyzing('두 사람의 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 스타일 케미 계산');
+      else showAnalyzing('취향·프로필 케미를 정리하는 중…', '사진 없이 진행한 쪽은 건너뛰고 → 취향·프로필 케미 계산');
       await sleep(920);
       $('#analyzing').hidden = true;
       renderResult(r);
@@ -2545,7 +2853,8 @@
     try {
       const r = computeCrushResult(state.photos.crush, state.profile);
       state.crushResult = r;
-      showAnalyzing('상대방 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 상대방 스타일 무드 정리');
+      if (state.photos.crush) showAnalyzing('상대방 스타일을 읽는 중…', '대표 색감 추출 → 웜·쿨 톤 읽기 → 상대방 스타일 무드 정리');
+      else showAnalyzing('상대방 프로필을 정리하는 중…', '프로필 항목 확인 → 성향·취향 힌트 정리 → 다음 단계 안내');
       await sleep(900);
       $('#analyzing').hidden = true;
       renderCrushResult(r);
@@ -2593,6 +2902,15 @@
   const C = 2 * Math.PI * 72;
 
   function palColHtml(who, p) {
+    if (!p || !p.stats) {
+      return '<div class="pal-col np">' +
+        '<div class="pal-person">' +
+          '<span class="ava np-ava">' + AVATAR_PH + '</span>' +
+          '<span class="who"><b>' + esc(who) + '</b><span>사진 없이 진행</span></span>' +
+        '</div>' +
+        '<p class="np-pal-note">사진을 넣지 않아 대표 3색·웜·쿨 톤은 분석하지 않았어요.</p>' +
+      '</div>';
+    }
     const st = p.stats;
     return '<div class="pal-col">' +
       '<div class="pal-person">' +
@@ -2663,35 +2981,51 @@
 
   function renderResult(r) {
     const betaOpen = state.unlocked;
+    const full = r.hasMePhoto && r.hasCrushPhoto;
+    const meAva = r.hasMePhoto
+      ? '<div class="pair-avatar coral-ring"><img src="' + r.me.src + '" alt="내 사진"></div>'
+      : '<div class="pair-avatar coral-ring no-photo" role="img" aria-label="내 사진 없이 진행">' + AVATAR_PH + '</div>';
+    const crAva = r.hasCrushPhoto
+      ? '<div class="pair-avatar sage-ring"><img src="' + r.crush.src + '" alt="상대방 사진"></div>'
+      : '<div class="pair-avatar sage-ring no-photo" role="img" aria-label="상대방 사진 없이 진행">' + AVATAR_PH + '</div>';
+    const meTag = r.hasMePhoto ? r.me.stats.toneLabel : '사진 없이';
+    const crTag = r.hasCrushPhoto ? r.crush.stats.toneLabel : '사진 없이';
+    const pastLabel = full ? '두 사람의 스타일 색감' : '취향·프로필로 본 케미';
+    const scoreBlock = r.overall != null
+      ? '<div class="score-ring-wrap">' +
+          '<svg viewBox="0 0 176 176" aria-hidden="true">' +
+            '<defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A63"/><stop offset="1" stop-color="#E86A4A"/></linearGradient></defs>' +
+            '<circle class="score-ring-bg" cx="88" cy="88" r="72"/>' +
+            '<circle class="score-ring-fg" id="scoreArc" cx="88" cy="88" r="72" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + C.toFixed(2) + '"/>' +
+          '</svg>' +
+          '<div class="score-center"><div class="num"><span id="scoreNum">0</span><small>%</small></div><div class="cap">' + (full ? 'STYLE CHEMISTRY' : 'TASTE CHEMISTRY') + '</div></div>' +
+        '</div>' +
+        '<div class="score-badge">' + r.grade.emoji + ' ' + esc(r.grade.label) + '</div>' +
+        '<div class="past-label">' + pastLabel + '</div>' +
+        '<div class="past-title">“' + esc(r.headline) + '”</div>' +
+        '<p class="past-blurb">' + esc(r.blurb) + '</p>'
+      : '<div class="score-badge">📝 사진 없이 · 프로필 기준</div>' +
+        '<div class="past-label">' + pastLabel + '</div>' +
+        '<div class="past-title">“' + esc(r.headline) + '”</div>' +
+        '<p class="past-blurb">' + esc(r.blurb) + '</p>' +
+        '<div class="noscore">아직 비교할 프로필 정보가 없어 점수는 계산하지 않았어요 — 상대 프로필(별명·혈액형·MBTI·취향)이나 상대 사진을 넣으면 케미 점수가 열려요.</div>';
+    const axesHtml = (r.axes && r.axes.length)
+      ? '<div class="axes">' + r.axes.map(a => axisHtml(a.name, a.val, a.color, a.note)).join('') + '</div>'
+      : '';
     const html =
     '<section class="hero-card">' +
       '<div class="pair-row">' +
-        '<div class="pair-avatar coral-ring"><img src="' + r.me.src + '" alt="내 사진"></div>' +
+        meAva +
         '<span class="pair-link">💘</span>' +
-        '<div class="pair-avatar sage-ring"><img src="' + r.crush.src + '" alt="상대방 사진"></div>' +
+        crAva +
       '</div>' +
-      '<div class="pair-names"><span>' + esc(r.meName) + ' · <b>' + r.me.stats.toneLabel + '</b></span><span>' + esc(r.crushName) + ' · <b>' + r.crush.stats.toneLabel + '</b></span></div>' +
-      '<div class="score-ring-wrap">' +
-        '<svg viewBox="0 0 176 176" aria-hidden="true">' +
-          '<defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A63"/><stop offset="1" stop-color="#E86A4A"/></linearGradient></defs>' +
-          '<circle class="score-ring-bg" cx="88" cy="88" r="72"/>' +
-          '<circle class="score-ring-fg" id="scoreArc" cx="88" cy="88" r="72" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + C.toFixed(2) + '"/>' +
-        '</svg>' +
-        '<div class="score-center"><div class="num"><span id="scoreNum">0</span><small>%</small></div><div class="cap">STYLE CHEMISTRY</div></div>' +
-      '</div>' +
-      '<div class="score-badge">' + r.grade.emoji + ' ' + esc(r.grade.label) + '</div>' +
-      '<div class="past-label">두 사람의 스타일 색감</div>' +
-      '<div class="past-title">“' + esc(r.headline) + '”</div>' +
-      '<p class="past-blurb">' + esc(r.blurb) + '</p>' +
-      '<div class="axes">' +
-        axisHtml('색감 조화', r.colorScore, '#E86A4A', r.axisNotes.color) +
-        axisHtml('취향 겹침', r.moodScore, '#2E7D5B', r.axisNotes.mood) +
-        axisHtml('데이트 무드', r.placeScore, '#D9902A', r.axisNotes.place) +
-      '</div>' +
+      '<div class="pair-names"><span>' + esc(r.meName) + ' · <b>' + meTag + '</b></span><span>' + esc(r.crushName) + ' · <b>' + crTag + '</b></span></div>' +
+      scoreBlock +
+      axesHtml +
     '</section>' +
 
     '<section class="rcard">' +
-      '<div class="rcard-head"><h3 class="rcard-title">💬 3줄 스타일 분석</h3><span class="tag">사진 색감 + 터치 3문항</span></div>' +
+      '<div class="rcard-head"><h3 class="rcard-title">💬 3줄 스타일 분석</h3><span class="tag">' + (full ? '사진 색감 + 터치 3문항' : '사진 없이 · 취향·프로필 기준') + '</span></div>' +
       '<div class="lines">' + r.lines.map((ln, i) =>
         '<div class="line-item"><span class="line-num">' + (i + 1) + '</span><span>' + ln + '</span></div>').join('') + '</div>' +
     '</section>' +
@@ -2699,12 +3033,12 @@
     profileCardHtml(r) +
 
     '<section class="rcard">' +
-      '<div class="rcard-head"><h3 class="rcard-title">🎨 스타일 팔레트</h3><span class="tag">사진 속 대표 3색</span></div>' +
-      '<div class="pal-grid">' + palColHtml(r.meName, r.me) + palColHtml(r.crushName, r.crush) + '</div>' +
+      '<div class="rcard-head"><h3 class="rcard-title">🎨 스타일 팔레트</h3><span class="tag">' + ((r.hasMePhoto || r.hasCrushPhoto) ? '사진 속 대표 3색' : '사진 없이 진행') + '</span></div>' +
+      '<div class="pal-grid' + (full ? '' : ' single') + '">' + palColHtml(r.meName, r.me) + palColHtml(r.crushName, r.crush) + '</div>' +
     '</section>' +
 
     '<section class="rcard">' +
-      '<div class="rcard-head"><h3 class="rcard-title">👔 추천 데이트 룩</h3><span class="tag">' + esc(r.rec.moodLabel) + ' 취향 · ' + r.toneLabel + ' 상대</span></div>' +
+      '<div class="rcard-head"><h3 class="rcard-title">👔 추천 데이트 룩</h3><span class="tag">' + esc(r.recTag) + '</span></div>' +
       '<div class="rec-swatches">' + recItemHtml(r.rec.base) + recItemHtml(r.rec.point) + recItemHtml(r.rec.accent) + '</div>' +
       '<div class="rec-tip">' + r.rec.tip + '</div>' +
       '<div class="hair-tip"><b>💇 헤어 포인트</b>' + esc(r.hairTip) + '</div>' +
@@ -2715,8 +3049,8 @@
       '<div class="place-box"><b>' + esc(r.place.title) + '</b>' + esc(r.place.tip) + '</div>' +
     '</section>' +
 
-    '<div class="share-row">' +
-      '<button type="button" class="btn btn-dark" data-act="save">📸 공유 카드 저장</button>' +
+    '<div class="share-row' + (full ? '' : ' single') + '">' +
+      (full ? '<button type="button" class="btn btn-dark" data-act="save">📸 공유 카드 저장</button>' : '') +
       '<button type="button" class="btn btn-light" data-act="share">🔗 공유하기</button>' +
     '</div>' +
 
@@ -2757,10 +3091,10 @@
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const apply = () => {
       const arc = $('#scoreArc');
-      if (arc) arc.style.strokeDashoffset = (C * (1 - r.overall / 100)).toFixed(2);
+      if (arc && r.overall != null) arc.style.strokeDashoffset = (C * (1 - r.overall / 100)).toFixed(2);
       $$('.axis-fill', body).forEach(f => { f.style.width = f.dataset.w + '%'; });
       const num = $('#scoreNum');
-      if (num) {
+      if (num && r.overall != null) {
         if (reduce) num.textContent = r.overall;
         else animateNum(num, r.overall, 950);
       }
@@ -2792,8 +3126,68 @@
   }
 
   function renderMyResult(r) {
-    const A = r.photo.stats;
     const p = r.profileInfo;
+    const nextStep =
+      state.photos.crush
+        ? '<div class="ns-title">💘 상대방 사진도 이미 들어와 있어요!</div>' +
+          '<p class="ns-desc">아래 <b>💘 케미 결과 보기</b>를 누르면 ' + (r.noPhoto ? '내 취향과 상대 사진을 비교한 <b>케미</b>' : '두 사람의 <b>스타일 색감 케미</b>') + '와 <b>990원 오픈 베타 무료 리포트</b>가 바로 열려요.</p>'
+        : state.skip.crush
+          ? '<div class="ns-title">💘 상대방은 사진 없이로 정해 뒀어요!</div>' +
+            '<p class="ns-desc">아래 <b>💘 케미 결과 보기</b>를 누르면 두 사람의 <b>취향·프로필 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 바로 열려요.</p>'
+          : '<div class="ns-title">💘 이제 상대방(이상형) 스타일 차례!</div>' +
+            '<p class="ns-desc">상대방 사진 한 장 또는 <b>사진 없이 진행</b>을 누르면 ' + (r.noPhoto ? '<b>취향·프로필 케미</b>' : '두 사람의 <b>스타일 색감 케미</b>') + '와 <b>990원 오픈 베타 무료 리포트</b>가 열려요.</p>';
+
+    /* v2.4.1 · 사진 없이 진행한 내 스타일 결과 — 색감·팔레트 대신 취향 기준으로 */
+    if (r.noPhoto) {
+      const V = r.vibe;
+      const chips = '<span class="pstat">사진 없이 진행</span><span class="pstat">취향 3문항 반영</span>' + (p.entered ? '<span class="pstat">프로필 반영</span>' : '');
+      const html =
+        '<section class="hero-card">' +
+          '<div class="pair-row"><div class="pair-avatar coral-ring no-photo" role="img" aria-label="내 사진 없이 진행">' + AVATAR_PH + '</div></div>' +
+          '<div class="pair-names"><span>' + esc(p.name) + ' · <b>사진 없이</b></span></div>' +
+          '<div class="score-badge">' + V.emoji + ' ' + esc(V.name) + ' 스타일</div>' +
+          '<div class="past-label">MY STYLE RESULT · 취향 기준</div>' +
+          '<div class="past-title">“' + esc(r.headline) + '”</div>' +
+          '<p class="past-blurb">' + esc(r.blurb) + '</p>' +
+          '<div class="pal-stats center">' + chips + '</div>' +
+        '</section>' +
+
+        '<section class="rcard np-note">' +
+          '<div class="rcard-head"><h3 class="rcard-title">📷 사진 없이 진행했어요</h3><span class="tag">취향·프로필 기준</span></div>' +
+          '<p class="rcard-sub">사진 색감(웜·쿨 톤·대표 3색) 분석은 건너뛰고, 고른 <b>취향 3문항</b>' + (p.entered ? '과 <b>내 프로필</b>' : '') + '만으로 내 스타일을 정리했어요. 사진을 넣으면 색감·톤 분석까지 더해져요.</p>' +
+        '</section>' +
+
+        '<section class="rcard">' +
+          '<div class="rcard-head"><h3 class="rcard-title">💬 내 스타일 3줄 분석</h3><span class="tag">취향 3문항 기준</span></div>' +
+          '<div class="lines">' + r.lines.map((ln, i) => '<div class="line-item"><span class="line-num">' + (i + 1) + '</span><span>' + ln + '</span></div>').join('') + '</div>' +
+        '</section>' +
+
+        '<section class="rcard">' +
+          '<div class="rcard-head"><h3 class="rcard-title">👔 내 추천 데이트 룩</h3><span class="tag">' + esc(r.rec.moodLabel) + ' 취향 · 취향 기준</span></div>' +
+          '<div class="rec-swatches">' + recItemHtml(r.rec.base) + recItemHtml(r.rec.point) + recItemHtml(r.rec.accent) + '</div>' +
+          '<div class="rec-tip">' + r.rec.tip + '</div>' +
+          '<div class="hair-tip"><b>💇 헤어 포인트</b>' + esc(r.hairTip) + '</div>' +
+        '</section>' +
+
+        '<section class="rcard">' +
+          '<div class="rcard-head"><h3 class="rcard-title">' + r.place.emoji + ' 내가 좋아하는 데이트 장소</h3><span class="tag">' + esc(r.place.label) + '</span></div>' +
+          '<div class="place-box"><b>' + esc(r.place.title) + '</b>' + esc(r.place.tip) + '</div>' +
+        '</section>' +
+
+        myProfileCardHtml(r) +
+
+        '<div class="share-row single">' +
+          '<button type="button" class="btn btn-light" data-myact="share">🔗 내 스타일 결과 공유</button>' +
+        '</div>' +
+
+        '<div class="next-step">' + nextStep + '</div>';
+
+      $('#myResultBody').innerHTML = html;
+      syncCtas();
+      return;
+    }
+
+    const A = r.photo.stats;
     const html =
       '<section class="hero-card">' +
         '<div class="pair-row"><div class="pair-avatar coral-ring"><img src="' + r.photo.src + '" alt="내 사진"></div></div>' +
@@ -2833,13 +3227,7 @@
         '<button type="button" class="btn btn-light" data-myact="share">🔗 내 스타일 결과 공유</button>' +
       '</div>' +
 
-      '<div class="next-step">' +
-        (crushReady()
-          ? '<div class="ns-title">💘 상대방 사진도 이미 들어와 있어요!</div>' +
-            '<p class="ns-desc">아래 <b>💘 케미 결과 보기</b>를 누르면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 바로 열려요.</p>'
-          : '<div class="ns-title">💘 이제 상대방(이상형) 스타일 차례!</div>' +
-            '<p class="ns-desc">상대방 사진 한 장만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요.</p>') +
-      '</div>';
+      '<div class="next-step">' + nextStep + '</div>';
 
     $('#myResultBody').innerHTML = html;
     syncCtas();
@@ -2869,8 +3257,48 @@
   }
 
   function renderCrushResult(r) {
-    const B = r.photo.stats;
     const p = r.profileInfo;
+
+    /* v2.4.1 · 상대방 사진 없이 진행한 단독 결과 — 프로필 기준 힌트 */
+    if (r.noPhoto) {
+      const html =
+        '<section class="hero-card">' +
+          '<div class="pair-row"><div class="pair-avatar sage-ring no-photo" role="img" aria-label="상대방 사진 없이 진행">' + AVATAR_PH + '</div></div>' +
+          '<div class="pair-names"><span>' + esc(p.name) + ' · <b>사진 없이</b></span></div>' +
+          '<div class="score-badge">📝 사진 없이 · 프로필 기준</div>' +
+          '<div class="past-label">PARTNER STYLE RESULT · 프로필 기준</div>' +
+          '<div class="past-title">“' + esc(r.headline) + '”</div>' +
+          '<p class="past-blurb">' + esc(r.blurb) + '</p>' +
+          '<div class="pal-stats center"><span class="pstat">사진 없이 진행</span>' + (p.entered ? '<span class="pstat">프로필 반영</span>' : '<span class="pstat">프로필 없음</span>') + '</div>' +
+        '</section>' +
+
+        '<section class="rcard">' +
+          '<div class="rcard-head"><h3 class="rcard-title">💬 상대방 스타일 3줄 분석</h3><span class="tag">사진 없이 · 프로필 기준</span></div>' +
+          '<div class="lines">' + r.lines.map((ln, i) => '<div class="line-item"><span class="line-num">' + (i + 1) + '</span><span>' + ln + '</span></div>').join('') + '</div>' +
+        '</section>' +
+
+        '<section class="rcard np-note">' +
+          '<div class="rcard-head"><h3 class="rcard-title">📷 사진 없이 진행했어요</h3><span class="tag">색감 분석 건너뜀</span></div>' +
+          '<p class="rcard-sub">상대방 사진 색감(웜·쿨 톤·대표 3색) 분석은 건너뛰었어요. 사진을 넣으면 색감·무드 분석이 열려요.</p>' +
+        '</section>' +
+
+        crushProfileCardHtml(r) +
+
+        '<div class="share-row single">' +
+          '<button type="button" class="btn btn-light" data-cract="share">🔗 상대방 스타일 결과 공유</button>' +
+        '</div>' +
+
+        '<div class="next-step">' +
+          '<div class="ns-title">💘 내 스타일까지 넣으면 케미가 열려요!</div>' +
+          '<p class="ns-desc">내 사진 한 장 또는 <b>사진 없이 진행</b> + 취향 3문항만 넣으면 두 사람의 <b>케미 결과</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요. 외모·얼굴 평가 없이 <b>색감·분위기</b>만 봐요.</p>' +
+        '</div>';
+
+      $('#crushResultBody').innerHTML = html;
+      syncCtas();
+      return;
+    }
+
+    const B = r.photo.stats;
     const html =
       '<section class="hero-card">' +
         '<div class="pair-row"><div class="pair-avatar sage-ring"><img src="' + r.photo.src + '" alt="상대방 사진"></div></div>' +
@@ -2900,7 +3328,7 @@
 
       '<div class="next-step">' +
         '<div class="ns-title">💘 내 스타일까지 넣으면 케미가 열려요!</div>' +
-        '<p class="ns-desc">내 사진 한 장 + 취향 3문항만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요. 외모·얼굴 평가 없이 <b>색감·분위기</b>만 봐요.</p>' +
+        '<p class="ns-desc">내 사진 한 장(또는 <b>사진 없이 진행</b>) + 취향 3문항만 넣으면 두 사람의 <b>스타일 색감 케미</b>와 <b>990원 오픈 베타 무료 리포트</b>가 열려요. 외모·얼굴 평가 없이 <b>색감·분위기</b>만 봐요.</p>' +
       '</div>';
 
     $('#crushResultBody').innerHTML = html;
@@ -3017,19 +3445,31 @@
   }
 
   function buildFirstPoints(r) {
-    const c = r.crush.stats, ans = r.answers, rec = r.rec;
-    const dom = c.palette[0] || { name: '대표 컬러' };
-    let p1;
-    if (c.tone === 'warm') {
-      p1 = '상대는 <b>웜톤</b>이에요. <b>' + esc(rec.base.name) + '·' + esc(dom.name) + '</b>처럼 따뜻한 색을 얼굴 가까이(상의·머플러)에 두면 “결이 맞는다”는 인상이 가장 빨리 와요.';
-    } else if (c.tone === 'cool') {
-      p1 = '상대는 <b>쿨톤</b>이에요. <b>' + esc(rec.base.name) + '·화이트</b>처럼 맑고 차분한 색을 위쪽에 두면 깔끔한 첫인상을 줘요.';
+    const c = r.crush ? r.crush.stats : null;
+    const ans = r.answers, rec = r.rec;
+    let p1, p2, p3;
+    if (c) {
+      const dom = c.palette[0] || { name: '대표 컬러' };
+      if (c.tone === 'warm') {
+        p1 = '상대는 <b>웜톤</b>이에요. <b>' + esc(rec.base.name) + '·' + esc(dom.name) + '</b>처럼 따뜻한 색을 얼굴 가까이(상의·머플러)에 두면 “결이 맞는다”는 인상이 가장 빨리 와요.';
+      } else if (c.tone === 'cool') {
+        p1 = '상대는 <b>쿨톤</b>이에요. <b>' + esc(rec.base.name) + '·화이트</b>처럼 맑고 차분한 색을 위쪽에 두면 깔끔한 첫인상을 줘요.';
+      } else {
+        p1 = '상대는 <b>뉴트럴</b>이에요. 무채색 <b>' + esc(rec.base.name) + '</b> 위에 <b>' + esc(rec.point.name) + '</b> 한 조각이면 어떤 색과도 부딪히지 않아요.';
+      }
+      p2 = '상대 사진은 <b>' + esc(c.vibeName) + ' ' + c.vibeEmoji + '</b> 무드 — ' + esc(BETA.vibeFirst[c.vibe]) + '. 내가 고른 <b>' + esc(MOOD_LABEL[ans.mood]) + '</b> 취향과의 겹침은 <b>' + r.moodScore + '%</b>' +
+        (r.moodScore >= 75 ? '라 자신 있게 가도 돼요.' : '니까 색으로 톤만 맞추고 대화로 채우면 돼요.');
     } else {
-      p1 = '상대는 <b>뉴트럴</b>이에요. 무채색 <b>' + esc(rec.base.name) + '</b> 위에 <b>' + esc(rec.point.name) + '</b> 한 조각이면 어떤 색과도 부딪히지 않아요.';
+      p1 = '상대 사진이 없어 상대의 웜·쿨 톤은 읽지 않았어요. 대신 내 취향에 맞춘 추천 룩 <b>' + esc(rec.base.name) + ' · ' + esc(rec.point.name) + '</b>로 톤을 맞추고' + (r.hasMePhoto ? ' 내 사진의 <b>' + esc(r.me.stats.toneLabel) + '</b> 톤을 살려 입으면 좋아요.' : ' 밝은 이너 한 조각을 더하면 첫인상이 살아나요.');
+      p2 = '상대 사진이 없어 상대 무드는 아직 읽지 않았어요. 내가 고른 <b>' + esc(MOOD_LABEL[ans.mood]) + '</b> 취향 — ' + esc(BETA.vibeFirst[ans.mood]) + '. 상대 사진이나 프로필을 넣으면 무드 겹침 점수까지 나와요.';
     }
-    const p2 = '상대 사진은 <b>' + esc(c.vibeName) + ' ' + c.vibeEmoji + '</b> 무드 — ' + esc(BETA.vibeFirst[c.vibe]) + '. 내가 고른 <b>' + esc(MOOD_LABEL[ans.mood]) + '</b> 취향과의 겹침은 <b>' + r.moodScore + '%</b>' +
-      (r.moodScore >= 75 ? '라 자신 있게 가도 돼요.' : '니까 색으로 톤만 맞추고 대화로 채우면 돼요.');
-    const p3 = '헤어 취향은 <b>' + esc(HAIR_LABEL[ans.hair]) + '</b> — ' + esc(BETA.hairFirst[ans.hair]) + '. 종합 케미는 <b>' + r.overall + '% · ' + esc(r.grade.label) + '</b> — 어깨 펴고 눈 맞춰 웃는 표정 하나가 마지막 한 끗을 채워요.';
+    if (r.overall != null) {
+      p3 = '헤어 취향은 <b>' + esc(HAIR_LABEL[ans.hair]) + '</b> — ' + esc(BETA.hairFirst[ans.hair]) + '. ' +
+        (c ? '종합 케미는 <b>' + r.overall + '% · ' + esc(r.grade.label) + '</b>' : '취향·프로필 기준 종합 케미는 <b>' + r.overall + '% · ' + esc(r.grade.label) + '</b>') +
+        ' — 어깨 펴고 눈 맞춰 웃는 표정 하나가 마지막 한 끗을 채워요.';
+    } else {
+      p3 = '헤어 취향은 <b>' + esc(HAIR_LABEL[ans.hair]) + '</b> — ' + esc(BETA.hairFirst[ans.hair]) + '. 프로필(혈액형·띠·MBTI·취향)을 넣으면 종합 케미 점수가 열려요.';
+    }
     return [
       { k: '컬러로 첫눈에 각인', t: p1 },
       { k: '무드로 통하기', t: p2 },
@@ -3039,7 +3479,7 @@
 
   function buildSeasonFits(r) {
     const b = r.rec.base, p = r.rec.point, a = r.rec.accent;
-    const tone = r.crush.stats.tone;
+    const tone = r.crush ? r.crush.stats.tone : (r.hasMePhoto ? r.me.stats.tone : 'neutral');
     const nowKey = seasonKeyOfMonth(new Date().getMonth() + 1);
     const rows = [
       { key: 'spring', when: '☀️ 봄·가을 낮', items: [
@@ -3231,17 +3671,17 @@
   }
 
   function betaReportHtml(r) {
-    const c = r.crush.stats, ans = r.answers;
+    const c = r.crush ? r.crush.stats : null, ans = r.answers;
     const p = r.profileInfo || buildProfile(state.profile);
     const ctx = p.ctx;
     const firstMeet = ['첫 만남', '소개팅', '맞선'].indexOf(p.context) >= 0;
-    const dom = c.palette[0] || { name: '대표 컬러' };
+    const dom = (c && c.palette[0]) || { name: '대표 컬러' };
     const now = new Date();
     const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
     const first = buildFirstPoints(r);
     const fits = buildSeasonFits(r);
     const routeBase = BETA.route[ans.place].map(st => ({ t: st[0], s: st[1] }));
-    if (ans.place === 'night') routeBase[2].s = esc(dom.name) + ' 컬러 옷과 나란히 서기 — 약 30분';
+    if (ans.place === 'night') routeBase[2].s = c ? (esc(dom.name) + ' 컬러 옷과 나란히 서기 — 약 30분') : (esc(r.rec.point.name) + ' 포인트 옷으로 야경 속에서도 눈에 띄기 — 약 30분');
     const tasteRoute = buildTasteRoute(routeBase, p, ans);
     const route = tasteRoute.route, routeNotes = tasteRoute.notes;
     const a = r.rec.accent;
@@ -3265,12 +3705,12 @@
       '<div class="route-step"><span class="route-no">' + (i + 1) + '</span><span class="route-txt"><b>' + esc(st.t) + '</b><span>' + esc(st.s) + '</span></span></div>'
     ).join('');
 
-    return '<div class="beta-banner"><span>🎉 정식 오픈 전 베타 기념! 오늘 눌러 주신 분께 무료로 전체 내용을 열어 드렸어요.<small>990원 심화 코디·데이트 리포트 · ' + dateStr + ' 오픈 베타판 · ' + esc(p.meName) + ' × ' + esc(p.crushName) + ' · ' + esc(p.context) + ' · 상대 ' + esc(c.toneLabel) + ' · ' + esc(c.vibeName) + ' · ' + esc(MOOD_LABEL[ans.mood]) + ' 취향</small></span></div>' +
+    return '<div class="beta-banner"><span>🎉 정식 오픈 전 베타 기념! 오늘 눌러 주신 분께 무료로 전체 내용을 열어 드렸어요.<small>990원 심화 코디·데이트 리포트 · ' + dateStr + ' 오픈 베타판 · ' + esc(p.meName) + ' × ' + esc(p.crushName) + ' · ' + esc(p.context) + ' · ' + (c ? ('상대 ' + esc(c.toneLabel) + ' · ' + esc(c.vibeName)) : (r.hasMePhoto ? ('내 ' + esc(r.me.stats.toneLabel) + ' · 사진 없이') : '사진 없이')) + ' · ' + esc(MOOD_LABEL[ans.mood]) + ' 취향</small></span></div>' +
 
     '<section class="beta-card">' +
       '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 01</span><span class="beta-index">첫인상</span></div>' +
       '<h4 class="beta-title">상대가 반할 확률 높은 첫인상 포인트 3가지</h4>' +
-      '<p class="beta-sub">상대 사진의 <b>웜·쿨 톤</b>과 <b>무드</b>, 내가 고른 취향을 함께 읽었어요.</p>' +
+      '<p class="beta-sub">' + (c ? '상대 사진의 <b>웜·쿨 톤</b>과 <b>무드</b>, 내가 고른 취향을 함께 읽었어요.' : '사진 없이 내가 고른 <b>취향</b>' + (p.entered ? '과 <b>프로필</b>' : '') + '만으로 정리했어요.') + '</p>' +
       '<div class="charm-list">' + firstHtml + '</div>' +
     '</section>' +
 
@@ -3284,12 +3724,12 @@
     '<section class="beta-card">' +
       '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 03</span><span class="beta-index">대화·매너</span></div>' +
       '<h4 class="beta-title">' + (firstMeet ? '첫 만남' : '오늘 데이트') + ' 대화·매너 치트키</h4>' +
-      '<p class="beta-sub">' + esc(p.context) + ' · ' + esc(c.vibeName) + ' 무드 · ' + esc(r.place.label) + ' 데이트 기준이에요.</p>' +
+      '<p class="beta-sub">' + esc(p.context) + ' · ' + (c ? esc(c.vibeName) + ' 무드' : esc(MOOD_LABEL[ans.mood]) + ' 취향') + ' · ' + esc(r.place.label) + ' 데이트 기준이에요.</p>' +
       '<div class="cheat-list">' +
-        '<div class="cheat"><span class="ci">💬</span><span><b>대화 치트키</b> — ' + esc(BETA.talk[c.vibe]) + '</span></div>' +
+        '<div class="cheat"><span class="ci">💬</span><span><b>대화 치트키</b> — ' + esc(BETA.talk[c ? c.vibe : ans.mood]) + '</span></div>' +
         '<div class="cheat"><span class="ci">🎯</span><span><b>매너 치트키</b> — ' + esc(BETA.manner[ans.place]) + '</span></div>' +
       '</div>' +
-      '<div class="avoid-box"><b>⚠️ 피해야 할 옷차림 1가지</b>' + esc(BETA.avoid[c.vibe]) + '</div>' +
+      '<div class="avoid-box"><b>⚠️ 피해야 할 옷차림 1가지</b>' + esc(BETA.avoid[c ? c.vibe : ans.mood]) + '</div>' +
     '</section>' +
 
     '<section class="beta-card">' +
@@ -3540,6 +3980,8 @@
   }
 
   function saveShareCard() {
+    const rr = state.result;
+    if (!rr || !rr.hasMePhoto || !rr.hasCrushPhoto) { toast('공유 카드는 사진 두 장을 넣었을 때 저장할 수 있어요'); return; }
     try {
       const cv = buildShareCard(state.result);
       cv.toBlob(blob => {
@@ -3575,7 +4017,10 @@
     if (!r) return;
     const p = r.profileInfo;
     const named = p && (p.meNick || p.crushNick);
-    let text = (named ? p.meName + ' × ' + p.crushName + ' ' : '우리 ') + '스타일 색감 케미 ' + r.overall + '% — ' + r.grade.label + '!';
+    const chemKind = (r.hasMePhoto && r.hasCrushPhoto) ? '스타일 색감 케미 ' : '취향·프로필 케미 ';
+    let text = r.overall != null
+      ? ((named ? p.meName + ' × ' + p.crushName + ' ' : '우리 ') + chemKind + r.overall + '% — ' + r.grade.label + '!')
+      : ((named ? p.meName + ' × ' + p.crushName + ' ' : '우리 ') + '취향·프로필 케미 — 사진 없이도 볼 수 있어요!');
     if (p && p.entered && p.lines.length) text += '\n' + stripTags(p.lines[0].html);
     text += '\n' + stripTags(r.lines[1]) + '\n나도 해보기 👉 ' + SHARE_URL;
     if (navigator.share) {
@@ -3588,8 +4033,8 @@
   async function shareMyResult() {
     const r = state.myResult;
     if (!r) return;
-    const A = r.photo.stats;
-    const text = '내 스타일 결과 — ' + r.headline + ' (' + A.toneLabel + ' · ' + A.vibeName + ')\n나랑 잘 맞는 사람 테스트 👉 ' + SHARE_URL;
+    const meta = r.noPhoto ? ('사진 없이 · ' + MOOD_LABEL[r.answers.mood] + ' 취향') : (r.photo.stats.toneLabel + ' · ' + r.photo.stats.vibeName);
+    const text = '내 스타일 결과 — ' + r.headline + ' (' + meta + ')\n나랑 잘 맞는 사람 테스트 👉 ' + SHARE_URL;
     if (navigator.share) {
       try { await navigator.share({ title: '나랑 잘 맞는 사람 테스트', text, url: SHARE_URL }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -3600,8 +4045,8 @@
   async function shareCrushResult() {
     const r = state.crushResult;
     if (!r) return;
-    const B = r.photo.stats;
-    const text = '상대방 스타일 결과 — ' + r.headline + ' (' + B.toneLabel + ' · ' + B.vibeName + ')\n나랑 잘 맞는 사람 테스트 👉 ' + SHARE_URL;
+    const meta = r.noPhoto ? '사진 없이 · 프로필 기준' : (r.photo.stats.toneLabel + ' · ' + r.photo.stats.vibeName);
+    const text = '상대방 스타일 결과 — ' + r.headline + ' (' + meta + ')\n나랑 잘 맞는 사람 테스트 👉 ' + SHARE_URL;
     if (navigator.share) {
       try { await navigator.share({ title: '나랑 잘 맞는 사람 테스트', text, url: SHARE_URL }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -3767,8 +4212,8 @@
     if (goMatch) goMatch.innerHTML = '<span class="ic">' + (myOk ? '💘' : '✨') + '</span> ' + (myOk ? '상대방·케미 결과 보기' : '상대방 스타일 결과 보기');
     const goMatchSub = $('#btnGoMatchSub');
     if (goMatchSub) goMatchSub.innerHTML = myOk
-      ? '내 스타일 준비 완료 — 상대방 사진 한 장이면 <b>두 사람 케미</b>가 열려요'
-      : '내 스타일 없이도 <b>상대방 사진 한 장</b>으로 바로 볼 수 있어요 · 프로필은 선택 입력';
+      ? '내 스타일 준비 완료 — 상대방 사진 한 장(또는 <b>사진 없이 진행</b>)이면 <b>두 사람 케미</b>가 열려요'
+      : '내 스타일 없이도 <b>상대방 사진 한 장</b>(또는 사진 없이 진행)으로 바로 볼 수 있어요 · 프로필은 선택 입력';
     const goStep2 = $('#btnGoStep2');
     if (goStep2) goStep2.innerHTML = crOk ? '💘 케미 결과 보기' : '💘 상대방 스타일 넣기';
     const crushNext = $('#btnCrushNext');
@@ -3866,6 +4311,7 @@
   }
   function resetAll() {
     state.photos = { me: null, crush: null };
+    state.skip = { me: false, crush: false };
     state.answers = { mood: null, hair: null, place: null };
     state.profile = newProfile();
     state.myResult = null;
@@ -3886,6 +4332,8 @@
     const form = $('#form');
 
     form.addEventListener('click', e => {
+      const skipBtn = e.target.closest('.state-pill');
+      if (skipBtn) { e.preventDefault(); toggleSkip(skipBtn.dataset.skip); return; }
       const rm = e.target.closest('.remove-btn');
       if (rm) { e.stopPropagation(); removePhoto(rm.dataset.kind); return; }
       const opt = e.target.closest('.q-opt');
@@ -4083,7 +4531,7 @@
   else init();
 
   // 디버그·검증용 (읽기 전용)
-  window.__dm = { analyzeImage, computeResult, computeMyResult, computeCrushResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildMyProfile, buildCrushProfile, myReady, crushReady, buildTasteRoute, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX, TASTE_OPTS, FOOD_SUBS };
+  window.__dm = { analyzeImage, computeResult, computeMyResult, computeCrushResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, buildMyProfile, buildCrushProfile, myReady, crushReady, buildTasteRoute, profileChemParts, gradeTasteOf, GRADES_TASTE, toggleSkip, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX, TASTE_OPTS, FOOD_SUBS };
 })();
 </script>
 <script data-goatcounter="https://saju2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
