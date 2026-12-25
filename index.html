@@ -4227,6 +4227,15 @@
     if (!sc || !sc.clientWidth) return 0;
     return Math.round(sc.scrollLeft / sc.clientWidth) >= 1 ? 1 : 0;
   }
+  function syncPaneHeight(view) {
+    const sc = $('#paneScroller');
+    const p1 = $('#panelStep1'), p2 = $('#panelStep2');
+    if (!sc || !p1 || !p2) return;
+    const active = view === 'step2' ? p2 : p1;
+    // 비활성(더 긴) 패널 때문에 빈 공간이 아래로 늘어나지 않도록 현재 탭 높이에 맞춤
+    const h = active.scrollHeight;
+    if (h > 0) sc.style.height = (h + 4) + 'px';
+  }
   function showView(view, opts) {
     const o = opts || {};
     state.view = view;
@@ -4241,6 +4250,7 @@
       const left = (view === 'step2' ? 1 : 0) * sc.clientWidth;
       if (o.smooth && !reduceMotion()) { progUntil = performance.now() + 520; sc.scrollTo({ left, behavior: 'smooth' }); }
       else { progUntil = 0; sc.scrollLeft = left; }
+      requestAnimationFrame(() => syncPaneHeight(view));
     } else {
       progUntil = 0;
     }
@@ -4256,16 +4266,24 @@
   }
   function initPaneScroller() {
     const sc = $('#paneScroller');
+    const p1 = $('#panelStep1'), p2 = $('#panelStep2');
     if (!sc) return;
+    if (typeof ResizeObserver !== 'undefined' && p1 && p2) {
+      const ro = new ResizeObserver(() => {
+        if (state.view === 'step1' || state.view === 'step2') syncPaneHeight(state.view);
+      });
+      ro.observe(p1); ro.observe(p2);
+    }
+    syncPaneHeight(state.view);
     let settle = null;
     sc.addEventListener('scroll', () => {
       if (state.view !== 'step1' && state.view !== 'step2') return;
       if (performance.now() < progUntil) return;
       const v = paneIndexOf() === 1 ? 'step2' : 'step1';
-      if (state.view !== v) { state.view = v; syncTabs(v); }
+      if (state.view !== v) { state.view = v; syncTabs(v); syncPaneHeight(v); }
       clearTimeout(settle);
       settle = setTimeout(() => {
-        if (state.view === 'step1' || state.view === 'step2') syncTabs(state.view);
+        if (state.view === 'step1' || state.view === 'step2') { syncTabs(state.view); syncPaneHeight(state.view); }
       }, 110);
     }, { passive: true });
     // 좌우 스와이프 보조: 스크롤 영역 밖(히어로·탭 아래 안내 등)에서 가로로 밀어도 탭이 넘어가도록
