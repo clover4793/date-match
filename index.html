@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>소개팅 착장 색감 케미 — 커플룩·스타일 참고 테스트 | 클로버 랩 3호</title>
-<meta name="description" content="베스트 착장 사진 두 장과 터치 3문항으로 보는 소개팅·커플 착장 색감 케미. 대표 컬러 팔레트, 3줄 스타일 분석, 추천 데이트 착장 색 조합, 데이트 장소 무드 팁, 오픈 베타 무료 심화 리포트까지. 사진은 기기 안에서만 분석돼요.">
+<meta name="description" content="주선자한테 받은 사진 한 장이면 끝! 베스트 착장 사진 두 장과 터치 3문항, 이름·생년월일(띠)·혈액형·MBTI 선택 입력으로 보는 소개팅·커플 착장 색감 케미. 대표 컬러 팔레트, 3줄 스타일 분석, 프로필 케미, 추천 데이트 착장 색 조합, 오픈 베타 무료 심화 리포트까지. 사진은 기기 안에서만 분석돼요.">
 <meta name="keywords" content="소개팅 착장, 커플룩, 색감 케미, 스타일 분석, 데이트 코디, 퍼스널 컬러, 옷 색 조합, date outfit">
 <meta name="theme-color" content="#FFFBF5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="clover lab 3호">
 <meta property="og:title" content="소개팅 착장 색감 케미 — 이 사람은 이런 스타일을 좋아할 확률이 높아요">
-<meta property="og:description" content="베스트 착장 사진 두 장이면 끝! 착장 색감 케미 점수, 3줄 스타일 분석, 추천 데이트 착장 색 조합, 오픈 베타 무료 심화 리포트까지. 사진은 기기 안에서만 분석돼요.">
+<meta property="og:description" content="주선자한테 받은 사진 한 장이면 끝! 착장 색감 케미 점수, 3줄 스타일 분석, 프로필 케미, 추천 데이트 착장 색 조합, 오픈 베타 무료 심화 리포트까지. 사진은 기기 안에서만 분석돼요.">
 <meta property="og:url" content="https://clover4793.github.io/date-match/">
 <meta property="og:image" content="https://clover4793.github.io/date-match/og.png">
 <meta property="og:image:width" content="1200">
@@ -299,6 +299,7 @@
   .pair-avatar.coral-ring { box-shadow: 0 6px 16px rgba(60, 32, 18, 0.16), 0 0 0 3px var(--coral-soft); }
   .pair-link { font-size: 22px; color: var(--coral); line-height: 1; padding: 0 2px; }
   .pair-names { display: flex; justify-content: center; gap: 24px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .pair-names span { max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pair-names b { color: var(--esp); font-weight: 800; }
 
   .score-ring-wrap { position: relative; width: 176px; height: 176px; margin: 18px auto 0; }
@@ -551,6 +552,89 @@
   .invite-btn:active { transform: scale(0.985); }
   .invite-url { margin-top: 9px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; color: var(--sage-deep); opacity: 0.85; }
 
+  /* ───────── Step 3. 선택 프로필 입력 ───────── */
+  .profile-card .sec-hint { margin-bottom: 12px; }
+  .profile-toggle {
+    width: 100%; display: flex; align-items: center; gap: 9px;
+    padding: 14px 15px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--coral-tint), #FFF8EE);
+    border: 1.5px dashed rgba(232, 106, 74, 0.42);
+    font-size: 14px; font-weight: 800; color: var(--coral-deep);
+    text-align: left; transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .profile-toggle:active { transform: scale(0.985); }
+  .profile-toggle:focus-visible { outline: 3px solid rgba(232, 106, 74, 0.36); outline-offset: 2px; }
+  .profile-toggle .pt-ic { font-size: 17px; line-height: 1; flex: none; }
+  .profile-toggle .pt-txt { flex: 1; min-width: 0; }
+  .profile-toggle .pt-arrow { flex: none; font-size: 13px; color: var(--coral); transition: transform 0.2s ease; }
+  .profile-card.open .profile-toggle { background: var(--coral-soft); border-style: solid; }
+  .profile-card.open .profile-toggle .pt-arrow { transform: rotate(180deg); }
+  .profile-body { margin-top: 13px; animation: rise 0.3s ease both; }
+  .p-block { background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; padding: 13px 13px 14px; }
+  .p-block + .p-block { margin-top: 11px; }
+  .p-block-head { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--esp); margin-bottom: 11px; }
+  .p-ava { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; }
+  .p-ava.coral { background: var(--coral); }
+  .p-ava.sage { background: var(--sage); }
+  .p-ava.gold { background: #D9902A; }
+  .p-block-head small { font-size: 10.5px; font-weight: 600; color: var(--muted-2); margin-left: auto; }
+  .p-field { display: block; margin-top: 11px; }
+  .p-field:first-of-type { margin-top: 0; }
+  .p-lbl { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--esp-2); margin-bottom: 6px; padding: 0 2px; }
+  .p-lbl small { font-size: 10.5px; font-weight: 600; color: var(--muted-2); }
+  .p-input, .p-select {
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 13px;
+    border: 1.5px solid var(--line-strong); background: #fff;
+    font-size: 14px; font-weight: 600; color: var(--esp);
+    outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .p-input::placeholder { color: var(--muted-2); font-weight: 500; }
+  .p-input:focus, .p-select:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(232, 106, 74, 0.16); }
+  .p-select {
+    appearance: none; -webkit-appearance: none; padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C24A2D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
+  }
+  .chip-row { display: flex; gap: 6px; }
+  .chip-row.wrap { flex-wrap: wrap; }
+  .chip {
+    flex: 1 1 0; min-width: 0; height: 40px; padding: 0 5px; border-radius: 12px;
+    border: 1.5px solid var(--line-strong); background: #fff;
+    font-size: 13px; font-weight: 800; color: var(--esp-2); white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip[aria-pressed="true"] { background: var(--coral-soft); border-color: var(--coral); color: var(--coral-deep); box-shadow: 0 3px 10px rgba(232, 106, 74, 0.16); }
+  .chip.chip-skip { flex: 1.45 1 0; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .chip.chip-skip[aria-pressed="true"] { background: var(--cream-2); border-color: var(--line-strong); color: var(--esp-2); box-shadow: none; }
+  .chip.ctx-chip { flex: 0 1 auto; height: 38px; padding: 0 11px; font-size: 12.5px; }
+  .p-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .p-priv { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+  .sample-btn.mini { padding: 8px 11px; font-size: 12px; }
+
+  /* 프로필 케미 보너스 · 크로스링크 */
+  .pchem-list { margin-top: 12px; display: grid; gap: 9px; }
+  .pchem { display: flex; align-items: flex-start; gap: 10px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px; }
+  .pchem .pi { flex: none; width: 30px; height: 30px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; background: var(--cream-2); }
+  .pchem .pi.blood { background: #FFE9E4; }
+  .pchem .pi.zodiac { background: #FFF3D6; }
+  .pchem .pi.mbti { background: var(--sage-soft); }
+  .pchem .pi.reply { background: #EEF0FF; }
+  .pchem .pb { min-width: 0; }
+  .pchem .pk { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
+  .pchem .pt { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--esp); }
+  .pchem .pt b { color: var(--coral-deep); font-weight: 800; }
+  .pchem .psub { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .inline-link { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 800; color: var(--sage-deep); text-decoration: none; }
+  .pchem-foot { margin: 11px 0 0; text-align: center; font-size: 11px; color: var(--muted-2); line-height: 1.55; }
+
+  .xlink-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .xlink { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 11px 10px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line-strong); box-shadow: var(--shadow-sm); text-decoration: none; }
+  .xlink:active { transform: scale(0.985); }
+  .xlink .xe { flex: none; font-size: 19px; line-height: 1; }
+  .xlink b { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.35; color: var(--esp); }
+  .xlink small { display: block; margin-top: 1px; font-size: 9.5px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+
   .end-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
   .end-btn { padding: 14px 10px; border-radius: 16px; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .end-btn.ghost { background: var(--paper); border: 1.5px solid var(--line-strong); color: var(--esp-2); }
@@ -612,7 +696,7 @@
     <div class="hero">
       <div class="eyebrow">DATE OUTFIT COLOR MATCH</div>
       <h1>소개팅 착장<br><em>색감</em> 케미</h1>
-      <p class="tagline">베스트 착장 사진 두 장이면 끝. <b>서로의 스타일·색감</b>을 읽어서 커플룩 추천과 데이트 무드까지 알려드려요.</p>
+      <p class="tagline">주선자한테 받은 사진 한 장이면 끝. 내 착장과 나란히 놓고 <b>서로의 스타일·색감</b>을 읽어서 커플룩 추천과 데이트 무드까지 알려드려요.</p>
     </div>
 
     <div class="privacy" role="note">
@@ -709,6 +793,111 @@
       </div>
     </section>
 
+    <!-- STEP 3. 기본 프로필 더 넣기 (선택) -->
+    <section class="card profile-card" id="cardProfile" aria-labelledby="tProfile">
+      <div class="sec-head">
+        <span class="sec-no">3</span>
+        <h2 class="sec-title" id="tProfile">기본 프로필 더 넣기</h2>
+      </div>
+      <p class="sec-hint"><b>선택 입력 · 안 넣어도 OK!</b> 이름·별명, 생년월일(띠), 혈액형, MBTI, 만난 상황을 넣으면 케미가 더 구체적으로 나와요.</p>
+
+      <button type="button" class="profile-toggle" id="btnProfileToggle" aria-expanded="false" aria-controls="profileBody">
+        <span class="pt-ic" aria-hidden="true">✨</span>
+        <span class="pt-txt" id="profileToggleTxt">선택 입력 열기 — 안 넣어도 OK!</span>
+        <span class="pt-arrow" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="profile-body" id="profileBody" hidden>
+        <div class="p-block">
+          <div class="p-block-head"><span class="p-ava coral" aria-hidden="true">나</span><span>내 프로필</span><small>선택 입력</small></div>
+          <label class="p-field">
+            <span class="p-lbl">이름 또는 별명</span>
+            <input type="text" class="p-input" id="pNickMe" maxlength="12" placeholder="실명 대신 별명 OK!" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="p-field">
+            <span class="p-lbl">생년월일 또는 출생연도 <small>띠 계산용</small></span>
+            <input type="text" class="p-input" id="pYearMe" inputmode="numeric" maxlength="10" placeholder="예: 1995 (또는 1995-05-05)" autocomplete="off">
+          </label>
+          <div class="p-field">
+            <span class="p-lbl">혈액형</span>
+            <div class="chip-row" role="group" aria-label="내 혈액형" data-pblood="me">
+              <button type="button" class="chip" data-b="A" aria-pressed="false">A</button>
+              <button type="button" class="chip" data-b="B" aria-pressed="false">B</button>
+              <button type="button" class="chip" data-b="O" aria-pressed="false">O</button>
+              <button type="button" class="chip" data-b="AB" aria-pressed="false">AB</button>
+              <button type="button" class="chip chip-skip" data-b="" aria-pressed="true">모름·패스</button>
+            </div>
+          </div>
+          <label class="p-field">
+            <span class="p-lbl">MBTI <small>모르면 패스 OK</small></span>
+            <select class="p-select" id="pMbtiMe" aria-label="내 MBTI"></select>
+          </label>
+          <div class="p-field">
+            <span class="p-lbl">연락 스타일</span>
+            <div class="chip-row" role="group" aria-label="내 연락 스타일" data-preply="me">
+              <button type="button" class="chip" data-r="칼답형" aria-pressed="false">⚡ 칼답형</button>
+              <button type="button" class="chip" data-r="여유형" aria-pressed="false">🌙 여유형</button>
+              <button type="button" class="chip chip-skip" data-r="" aria-pressed="true">모름·패스</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-block">
+          <div class="p-block-head"><span class="p-ava sage" aria-hidden="true">상</span><span>상대 프로필</span><small>선택 입력</small></div>
+          <label class="p-field">
+            <span class="p-lbl">이름 또는 별명</span>
+            <input type="text" class="p-input" id="pNickCrush" maxlength="12" placeholder="실명 대신 별명 OK!" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="p-field">
+            <span class="p-lbl">생년월일 또는 출생연도 <small>띠 계산용</small></span>
+            <input type="text" class="p-input" id="pYearCrush" inputmode="numeric" maxlength="10" placeholder="예: 1995 (또는 1995-05-05)" autocomplete="off">
+          </label>
+          <div class="p-field">
+            <span class="p-lbl">혈액형</span>
+            <div class="chip-row" role="group" aria-label="상대 혈액형" data-pblood="crush">
+              <button type="button" class="chip" data-b="A" aria-pressed="false">A</button>
+              <button type="button" class="chip" data-b="B" aria-pressed="false">B</button>
+              <button type="button" class="chip" data-b="O" aria-pressed="false">O</button>
+              <button type="button" class="chip" data-b="AB" aria-pressed="false">AB</button>
+              <button type="button" class="chip chip-skip" data-b="" aria-pressed="true">모름·패스</button>
+            </div>
+          </div>
+          <label class="p-field">
+            <span class="p-lbl">MBTI <small>모르면 패스 OK</small></span>
+            <select class="p-select" id="pMbtiCrush" aria-label="상대 MBTI"></select>
+          </label>
+          <div class="p-field">
+            <span class="p-lbl">연락 스타일</span>
+            <div class="chip-row" role="group" aria-label="상대 연락 스타일" data-preply="crush">
+              <button type="button" class="chip" data-r="칼답형" aria-pressed="false">⚡ 칼답형</button>
+              <button type="button" class="chip" data-r="여유형" aria-pressed="false">🌙 여유형</button>
+              <button type="button" class="chip chip-skip" data-r="" aria-pressed="true">모름·패스</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-block">
+          <div class="p-block-head"><span class="p-ava gold" aria-hidden="true">💌</span><span>만난 상황</span><small>기본값 · 소개팅</small></div>
+          <div class="chip-row wrap" role="group" aria-label="만난 상황" id="ctxRow">
+            <button type="button" class="chip ctx-chip" data-ctx="첫 만남" aria-pressed="false">첫 만남</button>
+            <button type="button" class="chip ctx-chip" data-ctx="소개팅" aria-pressed="true">소개팅</button>
+            <button type="button" class="chip ctx-chip" data-ctx="맞선" aria-pressed="false">맞선</button>
+            <button type="button" class="chip ctx-chip" data-ctx="이미 썸 중" aria-pressed="false">이미 썸 중</button>
+            <button type="button" class="chip ctx-chip" data-ctx="오래된 커플" aria-pressed="false">오래된 커플</button>
+          </div>
+          <label class="p-field" style="margin-top:12px">
+            <span class="p-lbl">기타 한 줄 메모 <small>선택</small></span>
+            <input type="text" class="p-input" id="pMemo" maxlength="30" placeholder="예: 같은 회사 · 취미 모임에서 만남" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="p-foot">
+          <span class="p-priv">🔒 입력한 내용은 서버로 전송·저장되지 않고<br>이 화면 안에서만 쓰여요.</span>
+          <button type="button" class="sample-btn mini" id="btnProfileSample">🎲 예시로 채우기</button>
+        </div>
+      </div>
+    </section>
+
     <div class="cta-wrap">
       <button type="submit" class="cta" id="btnGo"><span class="ic">💘</span> 우리 착장 케미 보기</button>
       <p class="cta-sub">재미로 보는 색감·스타일 참고용이에요 · 결과는 이 화면에 바로 나와요</p>
@@ -769,6 +958,7 @@
   const state = {
     photos: { me: null, crush: null },   // { src, img, stats }
     answers: { mood: null, hair: null, place: null },
+    profile: { me: { nick: '', year: '', blood: '', mbti: '', reply: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '' }, context: '소개팅', memo: '' },
     result: null,
     unlocked: false,
     reportOpen: false,
@@ -802,6 +992,206 @@
     const code = ch.charCodeAt(0);
     const has = code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) > 0;
     return has ? withBatchim : withoutBatchim;
+  }
+
+  /* ───────────── 선택 프로필 (이름·생년월일 띠·혈액형·MBTI·만난 상황) ───────────── */
+  const ZODIAC = [
+    { name: '쥐띠', emoji: '🐭' }, { name: '소띠', emoji: '🐮' }, { name: '호랑이띠', emoji: '🐯' }, { name: '토끼띠', emoji: '🐰' },
+    { name: '용띠', emoji: '🐲' }, { name: '뱀띠', emoji: '🐍' }, { name: '말띠', emoji: '🐴' }, { name: '양띠', emoji: '🐑' },
+    { name: '원숭이띠', emoji: '🐵' }, { name: '닭띠', emoji: '🐔' }, { name: '개띠', emoji: '🐶' }, { name: '돼지띠', emoji: '🐷' }
+  ];
+  const ZODIAC_YUKHAP = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];
+  const ZODIAC_SAMHAP = [[8, 0, 4], [2, 6, 10], [5, 9, 1], [11, 3, 7]];
+  const ZODIAC_CHUNG = [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]];
+  const BLOOD_ORDER = ['A', 'B', 'O', 'AB'];
+  const BLOOD_DESC = {
+    A: '세심하고 계획적인 다정러',
+    B: '솔직하고 마이페이스인 자유러',
+    O: '시원시원한 분위기 메이커',
+    AB: '반전 매력의 쿨한 분석가'
+  };
+  const BLOOD_PAIR = {
+    'A-A': '서로 배려가 깊어 말 안 해도 통하는 잔잔한 케미. 가끔은 먼저 표현해 주면 더 좋아요.',
+    'A-B': 'A형은 세심하게 챙기고 B형은 마음을 열어 주는 조합 — 서로에게 부족한 걸 채워요.',
+    'A-O': 'A형의 꼼꼼함과 O형의 시원함이 만나 서로 균형을 잡아 주는 찰떡 조합이에요.',
+    'A-AB': 'A형의 다정함과 AB형의 쿨한 반전 매력 — 알수록 더 매력적인 조합이에요.',
+    'B-B': '둘 다 솔직한 마이페이스 — 쿨하게 통하지만, 서운한 건 말로 해야 해요.',
+    'B-O': 'B형의 자유로움과 O형의 리더십 — 함께 있으면 어디든 재밌어져요.',
+    'B-AB': 'B형의 솔직함과 AB형의 독특한 감각 — 남들이 없는 개성 케미예요.',
+    'O-O': '둘 다 시원시원한 분위기 메이커 — 첫 만남부터 금세 친해지는 조합이에요.',
+    'O-AB': 'O형의 열정과 AB형의 쿨한 반전 — 서로 신기해서 자꾸 보게 되는 조합이에요.',
+    'AB-AB': '쿨하고 독특한 감각끼리 통하는 조합 — 서로의 매력을 가장 잘 알아봐 주는 사이예요.'
+  };
+  const MBTI_TYPES = [
+    ['ISTJ', '청렴한 현실주의자'], ['ISFJ', '다정한 수호자'], ['INFJ', '선의의 옹호자'], ['INTJ', '냉철한 전략가'],
+    ['ISTP', '만능 재주꾼'], ['ISFP', '자유로운 예술가'], ['INFP', '열정적인 중재자'], ['INTP', '논리적인 사색가'],
+    ['ESTP', '모험을 즐기는 사업가'], ['ESFP', '분위기 메이커'], ['ENFP', '재기발랄한 활동가'], ['ENTP', '뜨거운 변론가'],
+    ['ESTJ', '엄격한 관리자'], ['ESFJ', '사교적인 외교관'], ['ENFJ', '정의로운 리더'], ['ENTJ', '대담한 통솔자']
+  ];
+  const MBTI_DESC = {};
+  MBTI_TYPES.forEach(t => { MBTI_DESC[t[0]] = t[1]; });
+  const DEFAULT_CONTEXT = '소개팅';
+  const CONTEXTS = {
+    '첫 만남': {
+      emoji: '🌱', desc: '어색함이 당연한 첫 만남 — 가벼운 질문으로 문을 열어요.',
+      opens: ['안녕하세요! 오시는 길 편하셨어요?', '여기 분위기 좋네요. 뭐 마실래요?'],
+      ices: ['요즘 주말엔 뭐 하면서 쉬어요?', '최근에 본 것 중에 제일 웃겼던 거 있어요?'],
+      avoid: '전 연애·소득처럼 너무 개인적인 질문은 2차로 미뤄 두세요.'
+    },
+    '소개팅': {
+      emoji: '💘', desc: '서로를 알아가는 소개팅 — 관심을 구체적으로 표현하면 호감이 커져요.',
+      opens: ['오늘 옷 색 진짜 잘 어울려요!', '소개받았을 때부터 오늘 뭐 입을지 고민했어요 ㅎㅎ'],
+      ices: ['주로 어디서 시간 보내는 걸 좋아해요?', '오늘 데이트 코스는 어디가 좋아요?'],
+      avoid: '외모·직업을 서로 비교하는 말은 첫 만남에선 아껴 두세요.'
+    },
+    '맞선': {
+      emoji: '🌷', desc: '정중한 첫인상 반, 편안함 반 — 예의와 유머의 밸런스가 포인트예요.',
+      opens: ['오늘 시간 내 주셔서 감사해요. 편하게 말씀하세요 :)', '차는 어떤 거 드실래요?'],
+      ices: ['보통 퇴근 후엔 어떻게 시간 보내세요?', '주말엔 집에서 쉬는 편이에요, 나가는 편이에요?'],
+      avoid: '조건·스펙을 먼저 묻는 질문은 대화가 풀린 뒤에 꺼내는 게 좋아요.'
+    },
+    '이미 썸 중': {
+      emoji: '💓', desc: '설렘이 무르익는 썸 단계 — 한 걸음 더 가까워지는 타이밍이에요.',
+      opens: ['오늘 옷 색 진짜 예쁘다. 나도 맞춰 입어봤어!', '오늘 뭐가 제일 재밌었어?'],
+      ices: ['다음엔 어디 같이 가볼까?', '내가 모르는 너의 최근 관심사 하나만 알려줘.'],
+      avoid: '관계 진도를 재촉하는 질문은 설렘의 리듬을 식혀요.'
+    },
+    '오래된 커플': {
+      emoji: '🔥', desc: '익숙함에 설렘 한 스푼 — 오늘은 새로운 코스로 리프레시해요.',
+      opens: ['오늘은 평소랑 다른 데 가보자고 해서 와봤어!', '오랜만에 분위기 있게 입어봤어. 어때?'],
+      ices: ['우리 다음 기념일은 뭐 하면서 보낼까?', '요즘 서로에게 고맙다고 느낀 순간 하나씩 얘기해 보자.'],
+      avoid: '옛날에 서운했던 얘기를 꺼내는 건 오늘은 패스!'
+    }
+  };
+
+  function parseYear(raw) {
+    const m = String(raw || '').match(/(?:19|20)\d{2}/);
+    if (!m) return 0;
+    const y = parseInt(m[0], 10);
+    return (y >= 1930 && y <= 2025) ? y : 0;
+  }
+  function ageBandOf(year) {
+    const age = 2026 - year;
+    if (age < 20) return '10대';
+    const dec = Math.floor(age / 10) * 10;
+    if (dec >= 60) return '60대';
+    return dec + '대 ' + ((age % 10) < 5 ? '초반' : '후반');
+  }
+  function zodiacInfoOf(raw) {
+    const year = parseYear(raw);
+    if (!year) return null;
+    const idx = (((year - 4) % 12) + 12) % 12;
+    return { year, idx, name: ZODIAC[idx].name, emoji: ZODIAC[idx].emoji, band: ageBandOf(year) };
+  }
+  const normBlood = v => (BLOOD_ORDER.includes(v) ? v : '');
+  const normMbti = v => (MBTI_DESC[v] ? v : '');
+  const REPLY_TYPES = ['칼답형', '여유형'];
+  const normReply = v => (REPLY_TYPES.includes(v) ? v : '');
+  const REPLY_DESC = {
+    '칼답형': '보낸 메시지에 바로바로 반응해 주는 편',
+    '여유형': '생각을 정리해서 천천히 답하는 스타일'
+  };
+
+  function mbtiPairHtml(a, b) {
+    const head = '<b>' + a + ' × ' + b + '</b> — ';
+    if (a === b) return head + '같은 유형끼리! 통하는 게 너무 많아서 대화가 멈추지 않는 케미예요.';
+    let same = 0;
+    for (let i = 0; i < 4; i++) if (a[i] === b[i]) same++;
+    let base;
+    if (same === 3) base = '딱 한 끗 차이! 대부분 비슷해서 편안하고, 다른 한 끗이 서로를 채워줘요.';
+    else if (same === 2) base = '반은 맞고 반은 달라요. 맞는 절반은 편하고, 다른 절반은 새로움을 줘요.';
+    else if (same === 1) base = '하나만 빼고 다 반대! 그런데 자꾸 끌리는 정반대 케미예요.';
+    else base = '네 글자가 다 반대! 세상에 둘도 없는 반대 케미 — 서로에게 새로운 세계를 열어 줘요.';
+    let tip = '';
+    if (a[0] !== b[0]) tip = '외향이 먼저 말을 걸고 내향이 분위기를 잡아 주면 좋아요.';
+    else if (a[3] !== b[3]) tip = '계획은 J가, 즉흥 한 끗은 P가 맡으면 데이트가 완벽해져요.';
+    else if (a[1] !== b[1]) tip = '현실파와 상상파가 만나 대화 소재가 끊기지 않아요.';
+    else if (a[2] !== b[2]) tip = '공감형과 해결사형 — 서로의 장점을 배우면 최고의 팀이 돼요.';
+    return head + base + (tip ? ' ' + tip : '');
+  }
+
+  function buildProfile(prof) {
+    const p = prof || state.profile;
+    const meNick = String(p.me.nick || '').trim();
+    const crushNick = String(p.crush.nick || '').trim();
+    const meName = meNick || '나';
+    const crushName = crushNick || '상대';
+    const meBlood = normBlood(p.me.blood), crushBlood = normBlood(p.crush.blood);
+    const meMbti = normMbti(p.me.mbti), crushMbti = normMbti(p.crush.mbti);
+    const meReply = normReply(p.me.reply), crushReply = normReply(p.crush.reply);
+    const meZ = zodiacInfoOf(p.me.year), crushZ = zodiacInfoOf(p.crush.year);
+    const context = CONTEXTS[p.context] ? p.context : DEFAULT_CONTEXT;
+    const memo = String(p.memo || '').trim();
+
+    const count = [meNick, meZ ? '1' : '', meBlood, meMbti, meReply, crushNick, crushZ ? '1' : '', crushBlood, crushMbti, crushReply, memo].filter(Boolean).length + (context !== DEFAULT_CONTEXT ? 1 : 0);
+    const entered = count > 0;
+
+    const lines = [], bits = [], missing = [];
+
+    if (meBlood && crushBlood) {
+      const k = [meBlood, crushBlood].sort((x, y) => BLOOD_ORDER.indexOf(x) - BLOOD_ORDER.indexOf(y)).join('-');
+      bits.push(meBlood + '×' + crushBlood);
+      lines.push({ key: 'blood', cls: 'blood', icon: '🩸', k: '혈액형 케미', html: '<b>' + meBlood + '형 × ' + crushBlood + '형</b> — ' + BLOOD_PAIR[k] });
+    } else if (meBlood || crushBlood) {
+      const who = meBlood ? meName : crushName, b = meBlood || crushBlood;
+      lines.push({ key: 'blood', cls: 'blood', icon: '🩸', k: '혈액형', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + b + '형</b> — ' + BLOOD_DESC[b] + '. 상대 혈액형까지 넣으면 궁합 한 줄이 열려요.' });
+    } else missing.push('혈액형');
+
+    if (meZ && crushZ) {
+      const a = meZ.idx, b = crushZ.idx;
+      const has = arr => (arr[0] === a && arr[1] === b) || (arr[0] === b && arr[1] === a);
+      const gap = Math.abs(meZ.year - crushZ.year);
+      let rel;
+      if (a === b) rel = '같은 띠끼리! 닮은 점이 많아 눈빛만 봐도 통해요.';
+      else if (ZODIAC_YUKHAP.some(has)) rel = '서로 딱 맞물리는 육합 궁합! 말 안 해도 통하는 찰떡 한 쌍이에요.';
+      else if (ZODIAC_SAMHAP.some(g => g.includes(a) && g.includes(b))) rel = '같은 삼합 그룹! 취향과 리듬이 착착 맞는 편안한 케미예요.';
+      else if (ZODIAC_CHUNG.some(has)) rel = '정반대라 티격태격하기도 하지만, 그만큼 강하게 끌리는 한 쌍이에요.';
+      else rel = '부딪힘 없이 무난하게 조화로운 띠 조합이에요. 서로의 다름이 좋은 대화 소재가 돼요.';
+      let ageTxt;
+      if (gap === 0) ageTxt = '동갑내기라 말이 통하는 코드가 많아요.';
+      else if (gap <= 3) ageTxt = gap + '살 차 또래 — 데이트 취향도 잘 맞는 편이에요.';
+      else if (gap <= 7) ageTxt = gap + '살 차 — 서로에게 새로운 세계를 알려주는 재미가 있어요.';
+      else ageTxt = gap + '살 차 — 나이보다 대화의 리듬이 훨씬 중요해요.';
+      bits.push(meZ.name.replace(/띠$/, '') + '×' + crushZ.name.replace(/띠$/, ''));
+      lines.push({
+        key: 'zodiac', cls: 'zodiac', icon: meZ.emoji, k: '띠 궁합',
+        html: '<b>' + meZ.name + ' × ' + crushZ.name + '</b> — ' + rel + ' ' + ageTxt,
+        sub: meZ.year + '년생(' + meZ.band + ') × ' + crushZ.year + '년생(' + crushZ.band + ')',
+        link: true
+      });
+    } else if (meZ || crushZ) {
+      const z = meZ || crushZ, who = meZ ? meName : crushName;
+      lines.push({
+        key: 'zodiac', cls: 'zodiac', icon: z.emoji, k: '띠',
+        html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + z.name + '</b> — ' + z.year + '년생(' + z.band + '). 상대 생년월일까지 넣으면 띠 궁합이 열려요.',
+        link: true
+      });
+    } else missing.push('생년월일(띠)');
+
+    if (meMbti && crushMbti) {
+      bits.push(meMbti + '×' + crushMbti);
+      lines.push({ key: 'mbti', cls: 'mbti', icon: '🧩', k: 'MBTI 케미', html: mbtiPairHtml(meMbti, crushMbti) });
+    } else if (meMbti || crushMbti) {
+      const m = meMbti || crushMbti, who = meMbti ? meName : crushName;
+      lines.push({ key: 'mbti', cls: 'mbti', icon: '🧩', k: 'MBTI', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + m + '</b> — ' + MBTI_DESC[m] + '. 상대 MBTI까지 넣으면 케미 한 줄이 열려요.' });
+    } else missing.push('MBTI');
+
+    if (meReply && crushReply) {
+      let replyTxt;
+      if (meReply === crushReply) {
+        replyTxt = meReply === '칼답형'
+          ? '둘 다 칼답형! 메시지가 오가면 바로바로 이어져서 텐션이 끊기지 않아요.'
+          : '둘 다 여유형 — 서로의 페이스를 존중해 답답할 틈이 없는 느긋한 케미예요.';
+      } else {
+        replyTxt = '답장 속도 차이는 애정도가 아니라 성향 차이! 만났을 때 텐션으로 판단하세요.';
+      }
+      lines.push({ key: 'reply', cls: 'reply', icon: '💬', k: '연락 스타일 케미', html: '<b>' + meReply + ' × ' + crushReply + '</b> — ' + replyTxt });
+    } else if (meReply || crushReply) {
+      const rv = meReply || crushReply, who = meReply ? meName : crushName;
+      lines.push({ key: 'reply', cls: 'reply', icon: '💬', k: '연락 스타일', html: '<b>' + esc(who) + josa(who, '은', '는') + ' ' + rv + '</b> — ' + REPLY_DESC[rv] + '이에요. 상대 스타일까지 넣으면 케미 한 줄이 열려요.' });
+    }
+
+    return { meNick, crushNick, meName, crushName, context, ctx: CONTEXTS[context], memo, count, entered, lines, bits, missing };
   }
 
   /* ───────────── 색 이름 찾기 ───────────── */
@@ -1236,8 +1626,9 @@
     natural: '내추럴 헤어를 고르셨네요. 소재감 좋은 니트·셔츠가 헤어의 자연스러움과 잘 어울려요.'
   };
 
-  function computeResult(mePhoto, crushPhoto, ans) {
+  function computeResult(mePhoto, crushPhoto, ans, prof) {
     const A = mePhoto.stats, B = crushPhoto.stats;
+    const profileInfo = buildProfile(prof || state.profile);
 
     const tScore = tonePairScore(A.tone, B.tone);
     const bScore = 100 - Math.min(1, Math.abs(A.brightness - B.brightness) / 0.30) * 42;
@@ -1273,7 +1664,8 @@
       hairTip: HAIR_TIPS[ans.hair],
       toneLabel: TONE_LABEL[B.tone],
       headline: headlineOf(A, B),
-      blurb: grade.blurb
+      blurb: grade.blurb,
+      profileInfo, meName: profileInfo.meName, crushName: profileInfo.crushName
     };
 
     /* 3줄 분석 */
@@ -1288,13 +1680,15 @@
     if (Math.abs(A.brightness - B.brightness) >= 0.2) l1 += ' 밝기 차이도 커서 <b>대비</b>가 살아나요.';
 
     const guess = VIBE_GUESS[B.vibe];
-    const l2 = '이 사람은 <b>' + TONE_WORD[B.tone] + ' ' + B.toneLabel + '</b>의 <b>' + B.vibeName + '</b> 무드 — <b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요.';
+    const crushLead = profileInfo.crushNick ? '<b>' + esc(profileInfo.crushNick) + '</b>님은 ' : '이 사람은 ';
+    const l2 = crushLead + '<b>' + TONE_WORD[B.tone] + ' ' + B.toneLabel + '</b>의 <b>' + B.vibeName + '</b> 무드 — <b>' + guess + '</b>' + josa(guess, '을', '를') + ' 좋아할 확률이 높아요.';
 
+    const meLead = profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님이 고른 ' : '당신이 고른 ';
     let l3;
     if (moodScore >= 75) {
-      l3 = '당신이 고른 <b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대의 무드가 <b>' + moodScore + '%</b> 겹쳐요. 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
+      l3 = meLead + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대의 무드가 <b>' + moodScore + '%</b> 겹쳐요. 데이트 날엔 <b>' + rec.base.name + ' + ' + rec.point.name + '</b>로 맞춰 입어보세요.';
     } else {
-      l3 = '당신의 <b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대 무드의 겹침은 <b>' + moodScore + '%</b> — 그래서 오히려 새로운 자극이 돼요. <b>' + rec.base.name + '</b>로 톤을 맞추고 <b>' + rec.point.name + '</b>로 포인트를 주세요.';
+      l3 = (profileInfo.meNick ? '<b>' + esc(profileInfo.meNick) + '</b>님의 ' : '당신의 ') + '<b>' + MOOD_LABEL[ans.mood] + '</b> 취향과 상대 무드의 겹침은 <b>' + moodScore + '%</b> — 그래서 오히려 새로운 자극이 돼요. <b>' + rec.base.name + '</b>로 톤을 맞추고 <b>' + rec.point.name + '</b>로 포인트를 주세요.';
     }
     r.lines = [l1, l2, l3];
 
@@ -1305,7 +1699,7 @@
       : '뉴트럴이 한쪽에 있어 어떤 색과도 편하게 어울려요';
     r.axisNotes = {
       color: note1,
-      mood: '내가 고른 「' + MOOD_LABEL[ans.mood] + '」 취향 ↔ 상대의 「' + B.vibeName + '」 무드',
+      mood: (profileInfo.meNick ? profileInfo.meNick + '님이 고른' : '내가 고른') + ' 「' + MOOD_LABEL[ans.mood] + '」 취향 ↔ ' + (profileInfo.crushNick ? profileInfo.crushNick + '님의' : '상대의') + ' 「' + B.vibeName + '」 무드',
       place: PLACES[ans.place].label + ' 무드 ↔ 상대의 ' + B.brightLabel + '·' + B.satLabel + ' 착장'
     };
     return r;
@@ -1445,7 +1839,7 @@
     return '<div class="pal-col">' +
       '<div class="pal-person">' +
         '<span class="ava"><img src="' + p.src + '" alt=""></span>' +
-        '<span class="who"><b>' + who + '</b><span>' + st.vibeEmoji + ' ' + esc(st.vibeName) + '</span></span>' +
+        '<span class="who"><b>' + esc(who) + '</b><span>' + st.vibeEmoji + ' ' + esc(st.vibeName) + '</span></span>' +
       '</div>' +
       '<div class="swatches" style="grid-template-columns:repeat(' + Math.max(1, st.palette.length) + ',1fr)">' + st.palette.map(c =>
         '<div class="swatch"><div class="col" style="background:' + c.hex + '"></div><span class="cname">' + esc(c.name) + '</span><code>' + c.hex + '</code></div>'
@@ -1473,6 +1867,39 @@
     '</div>';
   }
 
+  function profileCardHtml(r) {
+    const p = r.profileInfo;
+    if (!p || !p.entered) return '';
+    let list;
+    if (p.lines.length) {
+      list = p.lines.map(ln =>
+        '<div class="pchem">' +
+          '<span class="pi ' + ln.cls + '" aria-hidden="true">' + ln.icon + '</span>' +
+          '<span class="pb">' +
+            '<span class="pk">' + ln.k + '</span>' +
+            '<span class="pt">' + ln.html + '</span>' +
+            (ln.sub ? '<span class="psub">' + esc(ln.sub) + '</span>' : '') +
+            (ln.link ? '<a class="inline-link" href="https://clover4793.github.io/saju-2027/" target="_blank" rel="noopener">🔮 더 자세한 2027 사주 보기 →</a>' : '') +
+          '</span>' +
+        '</div>').join('');
+    } else {
+      list = '<div class="pchem">' +
+        '<span class="pi zodiac" aria-hidden="true">✨</span>' +
+        '<span class="pb"><span class="pk">상황 한 줄</span><span class="pt">' + p.ctx.emoji + ' <b>' + esc(p.context) + '</b> — ' + esc(p.ctx.desc) + '</span></span>' +
+      '</div>';
+    }
+    let foot;
+    if (!p.lines.length) foot = '💡 생년월일(띠)·혈액형·MBTI는 선택 입력이에요 — 넣으면 케미 3줄이 열려요.';
+    else if (p.missing.length) foot = '💡 ' + p.missing.join(' · ') + '까지 넣으면 케미가 더 꽉 차요 (선택 입력).';
+    else foot = '※ 재미·참고용이에요. 혈액형·띠·MBTI로 사람을 단정하지 않아요.';
+    return '<section class="rcard pchem-card">' +
+      '<div class="rcard-head"><h3 class="rcard-title">💞 프로필 케미 보너스</h3><span class="tag">혈액형 · 띠 · MBTI · 연락</span></div>' +
+      '<p class="rcard-sub">' + esc(p.meName) + ' × ' + esc(p.crushName) + ' · ' + esc(p.context) + ' 기준 프로필 케미예요.</p>' +
+      '<div class="pchem-list">' + list + '</div>' +
+      '<p class="pchem-foot">' + foot + '</p>' +
+    '</section>';
+  }
+
   function renderResult(r) {
     const betaOpen = state.unlocked;
     const html =
@@ -1482,7 +1909,7 @@
         '<span class="pair-link">💘</span>' +
         '<div class="pair-avatar sage-ring"><img src="' + r.crush.src + '" alt="상대 착장 사진"></div>' +
       '</div>' +
-      '<div class="pair-names"><span>나 · <b>' + r.me.stats.toneLabel + '</b></span><span>상대 · <b>' + r.crush.stats.toneLabel + '</b></span></div>' +
+      '<div class="pair-names"><span>' + esc(r.meName) + ' · <b>' + r.me.stats.toneLabel + '</b></span><span>' + esc(r.crushName) + ' · <b>' + r.crush.stats.toneLabel + '</b></span></div>' +
       '<div class="score-ring-wrap">' +
         '<svg viewBox="0 0 176 176" aria-hidden="true">' +
           '<defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A63"/><stop offset="1" stop-color="#E86A4A"/></linearGradient></defs>' +
@@ -1508,9 +1935,11 @@
         '<div class="line-item"><span class="line-num">' + (i + 1) + '</span><span>' + ln + '</span></div>').join('') + '</div>' +
     '</section>' +
 
+    profileCardHtml(r) +
+
     '<section class="rcard">' +
       '<div class="rcard-head"><h3 class="rcard-title">🎨 착장 팔레트</h3><span class="tag">사진 속 대표 3색</span></div>' +
-      '<div class="pal-grid">' + palColHtml('나', r.me) + palColHtml('상대', r.crush) + '</div>' +
+      '<div class="pal-grid">' + palColHtml(r.meName, r.me) + palColHtml(r.crushName, r.crush) + '</div>' +
     '</section>' +
 
     '<section class="rcard">' +
@@ -1553,6 +1982,11 @@
         '<button type="button" class="invite-btn" data-act="copy-link">🔗 나도 해보기 링크 복사</button>' +
         '<div class="invite-url">clover4793.github.io/date-match</div>' +
       '</section>' +
+
+      '<div class="xlink-row">' +
+        '<a class="xlink" href="https://clover4793.github.io/saju-2027/" target="_blank" rel="noopener"><span class="xe" aria-hidden="true">🔮</span><span><b>2027 팩폭 사주도 보기</b><small>내 일주 · 궁합 · 오늘 운세</small></span></a>' +
+        '<a class="xlink" href="https://clover4793.github.io/pet-match/" target="_blank" rel="noopener"><span class="xe" aria-hidden="true">🐾</span><span><b>우리 댕댕이·냥이 궁합</b><small>반려동물과 집사 케미</small></span></a>' +
+      '</div>' +
     '</div>';
 
     const body = $('#resultBody');
@@ -1739,6 +2173,9 @@
 
   function betaReportHtml(r) {
     const c = r.crush.stats, ans = r.answers;
+    const p = r.profileInfo || buildProfile(state.profile);
+    const ctx = p.ctx;
+    const firstMeet = ['첫 만남', '소개팅', '맞선'].indexOf(p.context) >= 0;
     const dom = c.palette[0] || { name: '대표 컬러' };
     const now = new Date();
     const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
@@ -1767,7 +2204,7 @@
       '<div class="route-step"><span class="route-no">' + (i + 1) + '</span><span class="route-txt"><b>' + esc(st.t) + '</b><span>' + esc(st.s) + '</span></span></div>'
     ).join('');
 
-    return '<div class="beta-banner"><span>🎉 정식 오픈 전 베타 기념! 오늘 눌러 주신 분께 무료로 전체 내용을 열어 드렸어요.<small>990원 심화 코디·데이트 리포트 · ' + dateStr + ' 오픈 베타판 · 상대 ' + esc(c.toneLabel) + ' · ' + esc(c.vibeName) + ' · ' + esc(MOOD_LABEL[ans.mood]) + ' 취향</small></span></div>' +
+    return '<div class="beta-banner"><span>🎉 정식 오픈 전 베타 기념! 오늘 눌러 주신 분께 무료로 전체 내용을 열어 드렸어요.<small>990원 심화 코디·데이트 리포트 · ' + dateStr + ' 오픈 베타판 · ' + esc(p.meName) + ' × ' + esc(p.crushName) + ' · ' + esc(p.context) + ' · 상대 ' + esc(c.toneLabel) + ' · ' + esc(c.vibeName) + ' · ' + esc(MOOD_LABEL[ans.mood]) + ' 취향</small></span></div>' +
 
     '<section class="beta-card">' +
       '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 01</span><span class="beta-index">첫인상</span></div>' +
@@ -1785,8 +2222,8 @@
 
     '<section class="beta-card">' +
       '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 03</span><span class="beta-index">대화·매너</span></div>' +
-      '<h4 class="beta-title">첫 만남 대화·매너 치트키</h4>' +
-      '<p class="beta-sub">' + esc(c.vibeName) + ' 무드 · ' + esc(r.place.label) + ' 데이트 기준이에요.</p>' +
+      '<h4 class="beta-title">' + (firstMeet ? '첫 만남' : '오늘 데이트') + ' 대화·매너 치트키</h4>' +
+      '<p class="beta-sub">' + esc(p.context) + ' · ' + esc(c.vibeName) + ' 무드 · ' + esc(r.place.label) + ' 데이트 기준이에요.</p>' +
       '<div class="cheat-list">' +
         '<div class="cheat"><span class="ci">💬</span><span><b>대화 치트키</b> — ' + esc(BETA.talk[c.vibe]) + '</span></div>' +
         '<div class="cheat"><span class="ci">🎯</span><span><b>매너 치트키</b> — ' + esc(BETA.manner[ans.place]) + '</span></div>' +
@@ -1795,7 +2232,19 @@
     '</section>' +
 
     '<section class="beta-card">' +
-      '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 04</span><span class="beta-index">오늘의 동선</span></div>' +
+      '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 04</span><span class="beta-index">상황 맞춤</span></div>' +
+      '<h4 class="beta-title">' + ctx.emoji + ' ' + esc(p.context) + ' 자리 — 오프닝·대화 아이스브레이커</h4>' +
+      '<p class="beta-sub">' + esc(ctx.desc) + ' <b>' + esc(p.meName) + ' × ' + esc(p.crushName) + '</b> 기준이에요.</p>' +
+      '<div class="cheat-list">' +
+        '<div class="cheat"><span class="ci">👋</span><span><b>첫 마디 추천</b> — “' + esc(ctx.opens[0]) + '” / “' + esc(ctx.opens[1]) + '”</span></div>' +
+        '<div class="cheat"><span class="ci">🧊</span><span><b>아이스브레이커</b> — ' + ctx.ices.map(s => '“' + esc(s) + '”').join(' / ') + '</span></div>' +
+        (p.memo ? '<div class="cheat"><span class="ci">📝</span><span><b>메모 활용</b> — “' + esc(p.memo) + '” 얘기를 가볍게 꺼내 보세요.</span></div>' : '') +
+      '</div>' +
+      '<div class="avoid-box"><b>⚠️ ' + esc(p.context) + '에서 피하면 좋은 한 마디</b>' + esc(ctx.avoid) + '</div>' +
+    '</section>' +
+
+    '<section class="beta-card">' +
+      '<div class="beta-head"><span class="beta-kicker">BETA REPORT · 05</span><span class="beta-index">오늘의 동선</span></div>' +
       '<h4 class="beta-title">오늘의 추천 데이트 동선</h4>' +
       '<p class="beta-sub">' + r.place.emoji + ' ' + esc(r.place.label) + ' · ' + esc(r.place.title) + '</p>' +
       '<div class="route">' + routeHtml + '</div>' +
@@ -1941,9 +2390,15 @@
 
     // 라벨 + 팔레트
     const labelY = py + ph + 34;
-    g.font = '800 27px ' + CARD_FONT_SANS; g.fillStyle = '#241C18';
-    g.fillText('나 · ' + r.me.stats.toneLabel, x1 + pw / 2, labelY);
-    g.fillText('상대 · ' + r.crush.stats.toneLabel, x2 + pw / 2, labelY);
+    const drawLabel = (txt, cx, maxW) => {
+      let fs = 27;
+      g.font = '800 ' + fs + 'px ' + CARD_FONT_SANS;
+      while (fs > 16 && g.measureText(txt).width > maxW) { fs--; g.font = '800 ' + fs + 'px ' + CARD_FONT_SANS; }
+      g.fillStyle = '#241C18'; g.textAlign = 'center';
+      g.fillText(txt, cx, labelY);
+    };
+    drawLabel(r.meName + ' · ' + r.me.stats.toneLabel, x1 + pw / 2, pw - 12);
+    drawLabel(r.crushName + ' · ' + r.crush.stats.toneLabel, x2 + pw / 2, pw - 12);
     const sw = 50, sgap = 10;
     [r.me, r.crush].forEach((p, k) => {
       const pn = p.stats.palette.length || 1;
@@ -2005,6 +2460,12 @@
     });
     g.textAlign = 'center';
 
+    // 프로필 케미 한 줄 (선택 입력 시)
+    if (r.profileInfo && r.profileInfo.entered && r.profileInfo.bits.length) {
+      g.fillStyle = '#8B786C'; g.font = '700 19px ' + CARD_FONT_SANS; g.textAlign = 'center';
+      g.fillText('프로필 케미 · ' + r.profileInfo.bits.join(' · '), W / 2, 1212);
+    }
+
     // 푸터
     g.strokeStyle = 'rgba(36,28,24,0.12)'; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(90, 1238); g.lineTo(W - 90, 1238); g.stroke();
@@ -2050,7 +2511,11 @@
   async function shareResult() {
     const r = state.result;
     if (!r) return;
-    const text = '우리 착장 색감 케미 ' + r.overall + '% — ' + r.grade.label + '!\n' + stripTags(r.lines[1]) + '\n나도 해보기 👉 ' + SHARE_URL;
+    const p = r.profileInfo;
+    const named = p && (p.meNick || p.crushNick);
+    let text = (named ? p.meName + ' × ' + p.crushName + ' ' : '우리 ') + '착장 색감 케미 ' + r.overall + '% — ' + r.grade.label + '!';
+    if (p && p.entered && p.lines.length) text += '\n' + stripTags(p.lines[0].html);
+    text += '\n' + stripTags(r.lines[1]) + '\n나도 해보기 👉 ' + SHARE_URL;
     if (navigator.share) {
       try { await navigator.share({ title: '소개팅 착장 색감 케미', text, url: SHARE_URL }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -2084,6 +2549,55 @@
     } catch (e) {}
   }
 
+  /* ───────────── 선택 프로필 UI ───────────── */
+  function newProfile() {
+    return { me: { nick: '', year: '', blood: '', mbti: '', reply: '' }, crush: { nick: '', year: '', blood: '', mbti: '', reply: '' }, context: DEFAULT_CONTEXT, memo: '' };
+  }
+  function renderProfileChips() {
+    const p = state.profile;
+    $$('#profileBody [data-pblood]').forEach(row => {
+      const who = row.dataset.pblood;
+      $$('.chip', row).forEach(b => b.setAttribute('aria-pressed', String((p[who].blood || '') === b.dataset.b)));
+    });
+    $$('#profileBody [data-preply]').forEach(row => {
+      const who = row.dataset.preply;
+      $$('.chip', row).forEach(b => b.setAttribute('aria-pressed', String((p[who].reply || '') === b.dataset.r)));
+    });
+    $$('#ctxRow [data-ctx]').forEach(b => b.setAttribute('aria-pressed', String(p.context === b.dataset.ctx)));
+  }
+  function syncProfileUI() {
+    const p = state.profile;
+    $('#pNickMe').value = p.me.nick; $('#pYearMe').value = p.me.year; $('#pMbtiMe').value = p.me.mbti || '';
+    $('#pNickCrush').value = p.crush.nick; $('#pYearCrush').value = p.crush.year; $('#pMbtiCrush').value = p.crush.mbti || '';
+    $('#pMemo').value = p.memo || '';
+    renderProfileChips();
+    updateProfileToggle();
+  }
+  function updateProfileToggle() {
+    const btn = $('#btnProfileToggle'), txt = $('#profileToggleTxt'), body = $('#profileBody');
+    if (!btn || !txt || !body) return;
+    const open = !body.hidden;
+    const n = buildProfile(state.profile).count;
+    btn.setAttribute('aria-expanded', String(open));
+    let label = open ? '선택 입력 접기' : (n > 0 ? '선택 입력 다시 열기' : '선택 입력 열기 — 안 넣어도 OK!');
+    if (n > 0) label += ' · ' + n + '개 입력됨 ✓';
+    txt.textContent = label;
+  }
+  function initProfileSelects() {
+    const opts = '<option value="">모름 · 패스</option>' + MBTI_TYPES.map(t => '<option value="' + t[0] + '">' + t[0] + ' · ' + t[1] + '</option>').join('');
+    $('#pMbtiMe').innerHTML = opts;
+    $('#pMbtiCrush').innerHTML = opts;
+  }
+  function fillProfileSample() {
+    state.profile = {
+      me: { nick: '민수', year: '1993', blood: 'A', mbti: 'ENFP', reply: '칼답형' },
+      crush: { nick: '지연', year: '1995', blood: 'O', mbti: 'ISTJ', reply: '여유형' },
+      context: '맞선', memo: ''
+    };
+    syncProfileUI();
+    toast('예시 프로필을 채웠어요 — 아래 결과 보기 버튼을 눌러 주세요');
+  }
+
   function showResultView() {
     document.body.classList.add('view-result');
     $('#form').hidden = true;
@@ -2099,8 +2613,11 @@
   function resetAll() {
     state.photos = { me: null, crush: null };
     state.answers = { mood: null, hair: null, place: null };
+    state.profile = newProfile();
     state.result = null;
-    renderSlot('me'); renderSlot('crush'); renderAnswers();
+    const pBody = $('#profileBody');
+    if (pBody && !pBody.hidden) { pBody.hidden = true; $('#cardProfile').classList.remove('open'); }
+    renderSlot('me'); renderSlot('crush'); renderAnswers(); syncProfileUI();
     showFormView();
   }
 
@@ -2118,6 +2635,31 @@
         state.answers[opt.dataset.q] = opt.dataset.v;
         renderAnswers();
         const f = opt.closest('.field'); if (f) f.classList.remove('shake');
+        return;
+      }
+      const bchip = e.target.closest('[data-pblood] .chip');
+      if (bchip) {
+        const row = bchip.closest('[data-pblood]');
+        const who = row.dataset.pblood, val = bchip.dataset.b;
+        state.profile[who].blood = (val && state.profile[who].blood !== val) ? val : '';
+        renderProfileChips();
+        updateProfileToggle();
+        return;
+      }
+      const rchip = e.target.closest('[data-preply] .chip');
+      if (rchip) {
+        const row = rchip.closest('[data-preply]');
+        const who = row.dataset.preply, val = rchip.dataset.r;
+        state.profile[who].reply = (val && state.profile[who].reply !== val) ? val : '';
+        renderProfileChips();
+        updateProfileToggle();
+        return;
+      }
+      const cchip = e.target.closest('#ctxRow [data-ctx]');
+      if (cchip) {
+        state.profile.context = cchip.dataset.ctx;
+        renderProfileChips();
+        updateProfileToggle();
         return;
       }
       const slot = e.target.closest('.slot');
@@ -2139,6 +2681,29 @@
     $('#fileMe').addEventListener('change', e => handleFile(e, 'me'));
     $('#fileCrush').addEventListener('change', e => handleFile(e, 'crush'));
     $('#btnSample').addEventListener('click', fillSample);
+
+    const pFieldBind = (sel, setter) => {
+      const el = $(sel);
+      if (!el) return;
+      const on = () => { setter(el.value); updateProfileToggle(); };
+      el.addEventListener('input', on);
+      el.addEventListener('change', on);
+    };
+    pFieldBind('#pNickMe', v => { state.profile.me.nick = v; });
+    pFieldBind('#pYearMe', v => { state.profile.me.year = v; });
+    pFieldBind('#pMbtiMe', v => { state.profile.me.mbti = v; });
+    pFieldBind('#pNickCrush', v => { state.profile.crush.nick = v; });
+    pFieldBind('#pYearCrush', v => { state.profile.crush.year = v; });
+    pFieldBind('#pMbtiCrush', v => { state.profile.crush.mbti = v; });
+    pFieldBind('#pMemo', v => { state.profile.memo = v; });
+    $('#btnProfileToggle').addEventListener('click', () => {
+      const body = $('#profileBody');
+      const willOpen = body.hidden;
+      body.hidden = !willOpen;
+      $('#cardProfile').classList.toggle('open', willOpen);
+      updateProfileToggle();
+    });
+    $('#btnProfileSample').addEventListener('click', fillProfileSample);
 
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -2166,6 +2731,8 @@
      ══════════════════════════════════════════════════════════════════ */
   function init() {
     try { state.unlocked = localStorage.getItem(BETA_KEY) === '1'; } catch (e) {}
+    initProfileSelects();
+    syncProfileUI();
     renderAnswers();
     bindEvents();
     window.addEventListener('load', () => {
@@ -2176,7 +2743,7 @@
   else init();
 
   // 디버그·검증용 (읽기 전용)
-  window.__dm = { analyzeImage, computeResult, makeSamplePhoto, buildShareCard, betaReportHtml, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX };
+  window.__dm = { analyzeImage, computeResult, makeSamplePhoto, buildShareCard, betaReportHtml, buildProfile, state, VIBES, REC, TASTE_MATRIX, HAIR_MATRIX };
 })();
 </script>
 <script data-goatcounter="https://saju2027.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
